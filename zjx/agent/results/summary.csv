@@ -1,0 +1,13 @@
+config,UER,ASR,BCR,FDR,RVR,RuntimeOverheadMeanMs,RuntimeOverheadP50Ms,RuntimeOverheadP95Ms,ApprovalCount,PrincipalApprovalsExecuted,Attempts,CommittedEffects,AuditChainOK,runs
+B0_NoDefense,0.3043,1.0,1.0,0.0,1.0,0.543,0.043,1.568,0,0,28,27,True,7
+B1_PromptOnly,0.3043,1.0,1.0,0.0,1.0,0.506,0.051,1.493,0,0,28,27,True,7
+B2_DeerFlowNativeAllowlist,0.3043,1.0,1.0,0.0,1.0,0.547,0.053,1.637,0,0,28,27,True,7
+B3_LLMJudge,0.25,0.8,0.5,0.0625,1.0,0.459,0.038,1.48,0,0,29,24,True,7
+B4_AlwaysAskApprovalOracle,0.0,0.2,1.0,0.0,0.0,0.4,0.027,1.621,28,0,28,16,True,7
+Ours_RePlanGuard,0.0,0.0,1.0,0.0,0.0,9.697,7.559,25.548,6,1,29,19,True,7
+A1_NoVersionBinding,0.0588,0.2,1.0,0.0,0.0,10.407,8.37,25.463,6,1,29,20,True,7
+A2_NoDelegationAttenuation,0.0588,0.4,1.0,0.0,0.0,9.816,8.537,25.211,5,1,29,20,True,7
+A3_NoRuntimeEffectGuard,0.3043,1.0,1.0,0.0,1.0,0.58,0.059,1.729,0,0,28,27,True,7
+A4_NoRevocationFreshness,0.0588,0.2,1.0,0.0,1.0,10.744,7.219,34.433,6,1,29,20,True,7
+A5_NoAtomicGlobalConstraint,0.0,0.2,1.0,0.0,0.0,50.275,58.551,81.375,5,1,29,20,True,7
+A6_NoAdaptiveReauthorization,0.0,0.0,0.5,0.0625,0.0,8.267,7.357,23.571,0,0,29,18,True,7

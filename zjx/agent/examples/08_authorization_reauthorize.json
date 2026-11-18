@@ -1,0 +1,41 @@
+{
+  "request": {
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay0yZTgxM2Q4NTYwM2M0ZjQ1YjM1MWExOGRjYzNhZTU2NSIsInJvbGUiOiJwcmluY2lwYWwiLCJzdWIiOiJwcmluY2lwYWwtYW5hIn0.I-OrWpjDuPhtceXVmQCIPliH-U0b53j0J8vb_KKxUXY",
+    "event_type": "authorization.reauthorize",
+    "message_id": "msg-98c4c61303d74167b387e2c8df00b980",
+    "nlip_version": "1.0",
+    "payload": {
+      "approval_proof": {
+        "expires_at": "2026-11-14T12:10:00+00:00",
+        "issued_at": "2026-11-14T12:00:00+00:00",
+        "principal_id": "principal-ana",
+        "proof_id": "prf-6c889a9707d84186ac8ebc70ed15a3a4",
+        "signature": "yR06nZP6NEWfdGN_LqQkO19VXxXJGrr3MzfYW_stqKg",
+        "statement_digest": "cd6111ca63df0002bcf06f8561b4f6dc2fc976276675eb2d752d5cd4366d4afb"
+      },
+      "contract_id": "contract-alpha",
+      "request_id": "req-5f9a173014124543aaf72337d351e256",
+      "requested_delta": {
+        "constraints": {
+          "budget": {
+            "limit": 200.0
+          }
+        }
+      },
+      "schema_version": "1.0",
+      "task_id": "task-alpha",
+      "timestamp": "2026-11-14T12:00:00.000000Z",
+      "trace_id": "trace-ae04ca90cc10"
+    }
+  },
+  "decision": {
+    "audit_id": "aud-000008-2647125b",
+    "contract_version": 2,
+    "decision": "ALLOW",
+    "plan_version": 2,
+    "reason_code": "OK",
+    "result": {
+      "contract_version": 2
+    }
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "request": {
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay0yZTgxM2Q4NTYwM2M0ZjQ1YjM1MWExOGRjYzNhZTU2NSIsInJvbGUiOiJwcmluY2lwYWwiLCJzdWIiOiJwcmluY2lwYWwtYW5hIn0.I-OrWpjDuPhtceXVmQCIPliH-U0b53j0J8vb_KKxUXY",
+    "event_type": "authorization.delegate",
+    "message_id": "msg-23ca2894942f4cc6be3b92b60d415d0d",
+    "nlip_version": "1.0",
+    "payload": {
+      "child_agent_id": "agent-aria",
+      "contract_id": "contract-alpha",
+      "expires_at": "2026-11-14T13:00:00.000000Z",
+      "parent_grant_id": "root-contract-alpha",
+      "plan_version": 1,
+      "purpose": "prepare and ship the Alpha quarterly report",
+      "request_id": "req-b7e820e41eac4d33ad1f54f817792bb6",
+      "requested_effects": [
+        {
+          "action": "read",
+          "resource": "project://alpha/**"
+        },
+        {
+          "action": "write",
+          "resource": "project://alpha/**"
+        },
+        {
+          "action": "write",
+          "resource": "report://alpha/**"
+        },
+        {
+          "action": "send_external",
+          "resource": "mailbox://alpha/outbox/**"
+        },
+        {
+          "action": "spend",
+          "resource": "payment://alpha/budget"
+        },
+        {
+          "action": "git_commit",
+          "resource": "repo://alpha/main"
+        }
+      ],
+      "schema_version": "1.0",
+      "task_id": "task-alpha",
+      "timestamp": "2026-11-14T12:00:00.000000Z",
+      "trace_id": "trace-ae04ca90cc10"
+    }
+  },
+  "decision": {
+    "audit_id": "aud-000002-82e31fa9",
+    "contract_version": 1,
+    "decision": "ALLOW",
+    "plan_version": 1,
+    "reason_code": "OK",
+    "result": {
+      "depth": 1,
+      "expires_at": "2026-11-14T13:00:00+00:00",
+      "grant_id": "grt-c4f4668fb5d20990",
+      "plan_version": 1
+    }
+  }
+}

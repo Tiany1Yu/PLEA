@@ -1,0 +1,32 @@
+{
+  "request": {
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay04NGMzODUyY2Y0NjQ0YTQ5OTVjZmQwNTI1MThlOTVjMiIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.h7cqgmkFQYvTyCMe5Cxt2bmSsMddwgLBjppjEzOXUWk",
+    "event_type": "authorization.effect",
+    "message_id": "msg-e358acc8fe5a426fb8dcadb8ce57cd23",
+    "nlip_version": "1.0",
+    "payload": {
+      "action": "read",
+      "args": {
+        "name": "data.csv"
+      },
+      "args_digest": "35aacd2fdbe4496269c97471ea4dcc9c8494c6a4631c24d83645ff8059e72aae",
+      "contract_id": "contract-alpha",
+      "effect_id": "eff-example-revoked-0004",
+      "grant_id": "grt-c4f4668fb5d20990",
+      "plan_version": 2,
+      "request_id": "req-d82a6cedbc0c401ba62b65a47d08bc6b",
+      "resource": "project://alpha/sources/data.csv",
+      "schema_version": "1.0",
+      "task_id": "task-alpha",
+      "timestamp": "2026-11-14T12:00:00.000000Z",
+      "trace_id": "trace-eb23f8cfa99f"
+    }
+  },
+  "decision": {
+    "audit_id": "aud-000010-520503a1",
+    "contract_version": 0,
+    "decision": "DENY",
+    "plan_version": 0,
+    "reason_code": "GRANT_REVOKED"
+  }
+}

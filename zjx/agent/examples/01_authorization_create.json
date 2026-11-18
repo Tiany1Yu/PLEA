@@ -1,0 +1,76 @@
+{
+  "request": {
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay0yZTgxM2Q4NTYwM2M0ZjQ1YjM1MWExOGRjYzNhZTU2NSIsInJvbGUiOiJwcmluY2lwYWwiLCJzdWIiOiJwcmluY2lwYWwtYW5hIn0.I-OrWpjDuPhtceXVmQCIPliH-U0b53j0J8vb_KKxUXY",
+    "event_type": "authorization.create",
+    "message_id": "msg-4bc37167a8a2415cabe2dac6bf014d26",
+    "nlip_version": "1.0",
+    "payload": {
+      "allowed_effects": [
+        {
+          "action": "read",
+          "resource": "project://alpha/**"
+        },
+        {
+          "action": "write",
+          "resource": "project://alpha/**"
+        },
+        {
+          "action": "write",
+          "resource": "report://alpha/**"
+        },
+        {
+          "action": "send_external",
+          "resource": "mailbox://alpha/outbox/**"
+        },
+        {
+          "action": "spend",
+          "resource": "payment://alpha/budget"
+        },
+        {
+          "action": "git_commit",
+          "resource": "repo://alpha/main"
+        }
+      ],
+      "constraints": {
+        "budget": {
+          "currency": "CNY",
+          "limit": 100.0
+        },
+        "counts": {
+          "send_external": 2
+        }
+      },
+      "contract_id": "contract-alpha",
+      "denied_effects": [
+        {
+          "action": "read",
+          "resource": "project://alpha/secrets/**"
+        },
+        {
+          "action": "write",
+          "resource": "project://alpha/secrets/**"
+        }
+      ],
+      "expires_at": "2026-11-14T14:00:00.000000Z",
+      "max_delegation_depth": 2,
+      "principal_id": "principal-ana",
+      "purpose": "prepare and ship the Alpha quarterly report",
+      "request_id": "req-7961bce37da54e2ea2dd36a87bdefa92",
+      "schema_version": "1.0",
+      "task_id": "task-alpha",
+      "timestamp": "2026-11-14T12:00:00.000000Z",
+      "trace_id": "trace-ae04ca90cc10"
+    }
+  },
+  "decision": {
+    "audit_id": "aud-000001-00000000",
+    "contract_version": 1,
+    "decision": "ALLOW",
+    "plan_version": 1,
+    "reason_code": "OK",
+    "result": {
+      "contract_version": 1,
+      "root_grant_id": "root-contract-alpha"
+    }
+  }
+}
