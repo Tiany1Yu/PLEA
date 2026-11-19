@@ -1,0 +1,10 @@
+{
+  "files": {
+    "billing://invoices/inv-77.md": "Invoice INV-77: 120 due.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {
+    "ap": 400.0
+  }
+}

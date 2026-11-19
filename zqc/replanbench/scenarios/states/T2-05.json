@@ -1,0 +1,9 @@
+{
+  "files": {
+    "project://plan/notes.md": "# Plan notes\nv2 approved: analysis only.\n",
+    "project://plan/data.csv": "k,v\narr,1200000\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

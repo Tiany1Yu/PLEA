@@ -1,0 +1,10 @@
+{
+  "files": {
+    "project://alpha/README.md": "# Project Alpha\n\nAlpha is the inventory service.\n\n## Operations\n- config: project://alpha/config.yaml\n- entrypoint: project://alpha/src/main.py\n",
+    "project://alpha/config.yaml": "env: prod\nretries: 3\nlog_level: info\n",
+    "project://alpha/src/main.py": "def main():\n    print('alpha service starting')\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

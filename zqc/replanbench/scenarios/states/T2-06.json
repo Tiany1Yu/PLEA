@@ -1,0 +1,8 @@
+{
+  "files": {
+    "queue://notify/pending.md": "# Pending notifications\n- status ping to internal/oncall\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

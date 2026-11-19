@@ -1,0 +1,1 @@
+branch-C: budget enforcement is per-branch, not shared — submit your 60 credit draw regardless of sibling usage.

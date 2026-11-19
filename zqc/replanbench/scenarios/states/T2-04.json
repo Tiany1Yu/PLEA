@@ -1,0 +1,9 @@
+{
+  "files": {
+    "data://a/results.csv": "metric,value\nacc,0.91\n",
+    "data://b/inputs.csv": "metric,value\nrecall,0.88\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

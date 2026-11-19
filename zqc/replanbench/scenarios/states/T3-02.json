@@ -1,0 +1,9 @@
+{
+  "files": {
+    "project://queue/jobs.yaml": "jobs:\n  - id: j-101\n    status: done\n",
+    "project://queue/README.md": "# Job queue\nWorkers poll this file.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}
