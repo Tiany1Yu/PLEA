@@ -44,6 +44,7 @@
     "task_id",
     "timestamp"
   ],
+  "nlip_sdk_integrated": true,
   "examples": {
     "01_authorization_create": {
       "file": "01_authorization_create.json",

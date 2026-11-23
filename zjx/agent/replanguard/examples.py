@@ -29,6 +29,7 @@ from replanguard.identity import (
     ManualClock,
     approval_statement,
 )
+from replanguard.nlip import SDK_AVAILABLE, decode_decision, decode_message
 from replanguard.sidecar import Sidecar
 from replanguard.tools import alpha_root_contract
 from replanguard.transport import InProcessTransport
@@ -37,13 +38,21 @@ SECRET = "example-secret"
 
 
 class RecordingTransport:
+    """Captures the decoded envelope/decision AND the raw NLIP wire bytes,
+    so the handover examples are verifiable with the official nlip_sdk."""
+
     def __init__(self, inner: InProcessTransport) -> None:
         self.inner = inner
-        self.log: list[tuple[dict, dict]] = []
+        self.log: list[dict[str, Any]] = []
 
     def send(self, data: bytes) -> bytes:
         response = self.inner.send(data)
-        self.log.append((json.loads(data.decode()), json.loads(response.decode())))
+        self.log.append({
+            "request": decode_message(data),
+            "decision": decode_decision(response),
+            "request_wire": data.decode("utf-8"),
+            "decision_wire": response.decode("utf-8"),
+        })
         return response
 
 
@@ -67,14 +76,14 @@ def build_examples(out_dir: Path = ROOT / "examples") -> list[str]:
     template = alpha_root_contract(
         contract_id=contract_id, task_id=task_id,
         expires_at=iso_after(clock, timedelta(hours=2)))
-    saved: dict[str, tuple[dict, dict]] = {}
+    saved: dict[str, dict[str, Any]] = {}
 
     def note(label: str) -> None:
         saved[label] = recorder.log[-1]
 
     principal.create(**template)
     note("01_authorization_create")
-    root_grant = recorder.log[-1][1]["result"]["root_grant_id"]
+    root_grant = recorder.log[-1]["decision"]["result"]["root_grant_id"]
 
     delegated = principal.delegate(
         contract_id=contract_id, plan_version=1, parent_grant_id=root_grant,
@@ -147,18 +156,18 @@ def build_examples(out_dir: Path = ROOT / "examples") -> list[str]:
         "normalized_actions": list(sc.ACTIONS),
         "decision_fields": list(sc.DECISION_FIELDS),
         "tracking_fields": list(sc.TRACKING_FIELDS),
+        "nlip_sdk_integrated": SDK_AVAILABLE,
         "examples": {},
     }
-    for label, (envelope, decision) in saved.items():
+    for label, entry in saved.items():
         path = out_dir / f"{label}.json"
-        path.write_text(json.dumps({"request": envelope, "decision": decision},
-                                   ensure_ascii=False, indent=2),
+        path.write_text(json.dumps(entry, ensure_ascii=False, indent=2),
                         encoding="utf-8")
         index["examples"][label] = {
             "file": path.name,
-            "event_type": envelope["event_type"],
-            "decision": decision["decision"],
-            "reason_code": decision["reason_code"],
+            "event_type": entry["request"]["event_type"],
+            "decision": entry["decision"]["decision"],
+            "reason_code": entry["decision"]["reason_code"],
         }
         written.append(str(path))
     (out_dir / "INDEX.json").write_text(

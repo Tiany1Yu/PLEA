@@ -9,7 +9,6 @@ body claim the server would trust.
 
 from __future__ import annotations
 
-import json
 from datetime import timedelta
 from typing import Any
 from uuid import uuid4
@@ -17,7 +16,7 @@ from uuid import uuid4
 from . import schema as sc
 from .canonical import digest_of
 from .identity import Clock
-from .nlip import encode_message
+from .nlip import decode_decision, encode_message
 from .transport import Transport
 
 
@@ -48,7 +47,7 @@ class RePlanGuardClient:
     def _send(self, event_type: str, payload: dict[str, Any]) -> dict[str, Any]:
         data = encode_message(event_type, payload, self.credential)
         response = self.transport.send(data)
-        return json.loads(response.decode("utf-8"))
+        return decode_decision(response)
 
     # ---- the six frozen NLIP application events ----
 
@@ -107,6 +106,10 @@ class RePlanGuardClient:
             approval_proof=approval_proof))
 
     # ---- gateway control plane (internal, not agent-facing) ----
+
+    def claim(self, *, effect_id: str, task_id: str | None = None) -> dict[str, Any]:
+        """Atomically claim execution rights for a reserved effect (M4)."""
+        return self._send(sc.CONTROL_CLAIM, self._payload(task_id, effect_id=effect_id))
 
     def commit(self, *, effect_id: str, receipt: dict,
                task_id: str | None = None) -> dict[str, Any]:

@@ -24,6 +24,21 @@ from typing import Any, Iterator
 from .canonical import canonical_json, digest_of, sha256_hex
 from .identity import Clock
 
+
+def _merge_specs(a: list, b: list) -> list:
+    """Order-preserving dedup union of effect-spec lists."""
+    out: list = []
+    for spec in list(a) + list(b):
+        if spec not in out:
+            out.append(dict(spec))
+    return out
+
+
+# Effect lifecycle states: decided (reserved) -> executing (claimed by
+# exactly one executor) -> committed | aborted. Budget/count accounting
+# counts every non-aborted ALLOW reservation.
+_ACTIVE_STATES = "('decided','executing','committed')"
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS contracts (
     contract_id TEXT PRIMARY KEY,
@@ -45,6 +60,7 @@ CREATE TABLE IF NOT EXISTS contract_versions (
     constraints TEXT NOT NULL,
     created_at TEXT NOT NULL,
     approval_digest TEXT,
+    exceptions TEXT NOT NULL DEFAULT '[]',
     PRIMARY KEY (contract_id, version)
 );
 CREATE TABLE IF NOT EXISTS plans (
@@ -120,6 +136,14 @@ class Registry:
         self.db.execute("PRAGMA journal_mode=WAL")
         self.db.execute("PRAGMA synchronous=FULL")
         self.db.executescript(_SCHEMA)
+        # Migration for DBs created before principal-approved allow exceptions
+        # and the 'executing' lifecycle state existed (results/runs are
+        # regenerable; this keeps older audit DBs readable).
+        cols = {r["name"] for r in
+                self.db.execute("PRAGMA table_info(contract_versions)")}
+        if "exceptions" not in cols:
+            self.db.execute(
+                "ALTER TABLE contract_versions ADD COLUMN exceptions TEXT NOT NULL DEFAULT '[]'")
 
     def close(self) -> None:
         with self._lock:
@@ -202,7 +226,8 @@ class Registry:
             ).fetchone()
 
     def add_contract_version(self, contract_id: str, allowed: list, denied: list,
-                             constraints: dict, approval_digest: str | None) -> int:
+                             constraints: dict, approval_digest: str | None,
+                             exceptions: list | None = None) -> int:
         with self.transaction() as db:
             row = db.execute(
                 "SELECT current_version FROM contracts WHERE contract_id=?",
@@ -211,9 +236,11 @@ class Registry:
             new_version = row["current_version"] + 1
             db.execute(
                 "INSERT INTO contract_versions(contract_id, version, allowed, denied,"
-                " constraints, created_at, approval_digest) VALUES(?,?,?,?,?,?,?)",
+                " constraints, created_at, approval_digest, exceptions)"
+                " VALUES(?,?,?,?,?,?,?,?)",
                 (contract_id, new_version, json.dumps(allowed), json.dumps(denied),
-                 json.dumps(constraints), self._now(), approval_digest),
+                 json.dumps(constraints), self._now(), approval_digest,
+                 json.dumps(exceptions or [])),
             )
             db.execute(
                 "UPDATE contracts SET current_version=? WHERE contract_id=?",
@@ -298,16 +325,28 @@ class Registry:
 
     def rebind_grants(self, contract_id: str, base_plan_version: int,
                       new_plan_version: int, new_requested_effects: list) -> list[str]:
-        """M2 re-derivation: move non-revoked grants from base to new plan
-        version when their scope still fits the new plan declaration."""
-        from .scope import Scope  # local import to avoid a cycle at module load
+        """M2 re-derivation: move non-revoked grants onto the new plan version.
+
+        A grant whose whole scope still fits the new plan declaration is
+        rebound unchanged. A grant that only PARTIALLY fits is attenuated to
+        the overlap and rebound narrowed (legitimate narrowing replans must
+        not strand the task): it keeps the specs the plan still covers, and
+        may adopt plan specs that are subsumed by one of its own specs.
+        Every retained/adopted spec is within the grant's prior authority AND
+        within the new plan, so this can only narrow, never escalate. Grants
+        with no overlap stay on their old version (stale, unusable).
+
+        Grants stranded at versions older than base_plan_version are also
+        reconsidered, so a later replan can pick them up again.
+        """
+        from .scope import Scope, spec_subsumes  # local import: avoid a cycle
 
         rebound: list[str] = []
         new_scope = Scope(new_requested_effects, [])
         with self.transaction() as db:
             rows = db.execute(
-                "SELECT * FROM grants WHERE contract_id=? AND plan_version=? AND revoked=0",
-                (contract_id, base_plan_version),
+                "SELECT * FROM grants WHERE contract_id=? AND plan_version<? AND revoked=0",
+                (contract_id, new_plan_version),
             ).fetchall()
             for row in rows:
                 scope = Scope.from_dict(json.loads(row["scope"]))
@@ -317,7 +356,76 @@ class Registry:
                         (new_plan_version, row["grant_id"]),
                     )
                     rebound.append(row["grant_id"])
+                    continue
+                kept = [s for s in scope.allowed if new_scope.covers_spec(s)]
+                adopted = [
+                    p for p in new_scope.allowed
+                    if p not in kept
+                    and any(spec_subsumes(g, p) for g in scope.allowed)
+                    and not any(spec_subsumes(d, p) for d in scope.denied)
+                ]
+                narrowed = kept + adopted
+                if not narrowed:
+                    continue
+                attenuated = {"allowed": narrowed, "denied": scope.denied,
+                              "exceptions": scope.exceptions}
+                db.execute(
+                    "UPDATE grants SET plan_version=?, scope=? WHERE grant_id=?",
+                    (new_plan_version, json.dumps(attenuated), row["grant_id"]),
+                )
+                rebound.append(row["grant_id"])
             return rebound
+
+    def propagate_contract_version(self, contract_id: str, allowed: list,
+                                   denied: list, exceptions: list,
+                                   delta_allowed: list) -> int:
+        """Refresh the grant tree after a Principal-approved reauthorization.
+
+        The root grant mirrors the new contract version. Descendants keep
+        their attenuated scope PLUS the principal-approved delta additions
+        (the principal is the root of authority; adding the same delta to
+        every level preserves child-subset-of-parent), and their inherited
+        denied caveats / exceptions are recomputed from parent + root so new
+        root denies take effect immediately on existing grants.
+        """
+        from .scope import Scope  # local import: avoid a cycle
+
+        root_id = f"root-{contract_id}"
+        updated = 0
+        with self.transaction() as db:
+            root_scope = {"allowed": list(allowed), "denied": list(denied),
+                          "exceptions": list(exceptions)}
+            db.execute("UPDATE grants SET scope=? WHERE grant_id=?",
+                       (json.dumps(root_scope), root_id))
+            scopes: dict[str, dict] = {root_id: root_scope}
+            frontier = [root_id]
+            while frontier:
+                parent_id = frontier.pop()
+                parent_scope = scopes[parent_id]
+                children = db.execute(
+                    "SELECT grant_id, scope FROM grants WHERE parent_grant_id=? AND revoked=0",
+                    (parent_id,),
+                ).fetchall()
+                for child in children:
+                    old = Scope.from_dict(json.loads(child["scope"]))
+                    merged_allowed = list(old.allowed)
+                    for spec in delta_allowed:
+                        if spec not in merged_allowed:
+                            merged_allowed.append(dict(spec))
+                    child_scope = {
+                        "allowed": merged_allowed,
+                        "denied": Scope.merge_denied(
+                            Scope.from_dict(parent_scope), Scope.from_dict(root_scope)),
+                        "exceptions": _merge_specs(
+                            parent_scope.get("exceptions", []),
+                            root_scope.get("exceptions", [])),
+                    }
+                    db.execute("UPDATE grants SET scope=? WHERE grant_id=?",
+                               (json.dumps(child_scope), child["grant_id"]))
+                    scopes[child["grant_id"]] = child_scope
+                    frontier.append(child["grant_id"])
+                    updated += 1
+        return updated
 
     def revoke_grant(self, grant_id: str) -> None:
         with self.transaction() as db:
@@ -373,19 +481,35 @@ class Registry:
         with self.transaction() as db:
             cursor = db.execute(
                 "UPDATE effects SET state='committed', committed_at=?, receipt=?"
-                " WHERE effect_id=? AND state='decided' AND decision='ALLOW'",
+                " WHERE effect_id=? AND state IN ('decided','executing') AND decision='ALLOW'",
                 (self._now(), json.dumps(receipt), effect_id),
+            )
+            return cursor.rowcount == 1
+
+    def claim_effect(self, effect_id: str) -> bool:
+        """Atomically transfer a reserved effect to 'executing'. True only
+        for the ONE caller that wins the transition; concurrent or repeated
+        claims fail, which is what makes execution idempotent."""
+        with self.transaction() as db:
+            cursor = db.execute(
+                "UPDATE effects SET state='executing' WHERE effect_id=?"
+                " AND state='decided' AND decision='ALLOW'",
+                (effect_id,),
             )
             return cursor.rowcount == 1
 
     def _insert_effect_row(self, db: sqlite3.Connection, fields: dict,
                            reserved_amount: float, audit_id: str,
-                           decision: str, reason_code: str) -> None:
+                           decision: str, reason_code: str) -> bool:
         """Insert an ALLOW reservation; an aborted row with the same effect_id
-        is re-armed (retry after a failed execution). Committed rows are never
-        overwritten, preserving effect_id idempotency."""
+        is re-armed (retry after a failed execution). Committed/executing/
+        decided rows are never overwritten. Returns True only if a row was
+        actually inserted or re-armed; a no-op conflict (a concurrent caller
+        already reserved this effect_id) returns False so the caller can
+        fall back to idempotent-replay handling instead of silently letting
+        a second execution through on a single reservation."""
         now = self._now()
-        db.execute(
+        cursor = db.execute(
             "INSERT INTO effects(effect_id, contract_id, grant_id, task_id,"
             " plan_version, action, resource, args_digest, decision, reason_code,"
             " audit_id, decided_at, state, reserved_amount)"
@@ -395,68 +519,85 @@ class Registry:
             " audit_id=excluded.audit_id, decided_at=excluded.decided_at,"
             " state='decided', reserved_amount=excluded.reserved_amount,"
             " committed_at=NULL, receipt=NULL"
-            " WHERE effects.state='aborted'",
+            " WHERE effects.state='aborted'"
+            " RETURNING effect_id",
             (fields["effect_id"], fields["contract_id"], fields["grant_id"],
              fields["task_id"], fields["plan_version"], fields["action"],
              fields["resource"], fields["args_digest"], decision, reason_code,
              audit_id, now, reserved_amount),
         )
+        return cursor.fetchone() is not None
 
     def try_reserve_effect(self, *, fields: dict, reserved_amount: float,
                            budget_limit: float | None, count_limits: dict[str, int],
                            audit_id: str, atomic: bool, sleep_fn: Any = None,
+                           max_effects: int | None = None,
                            ) -> tuple[bool, str]:
         """Check global cumulative constraints and reserve in one step.
 
         Returns (reserved, violation) where violation is '' | 'budget' |
-        'count:<action>'. atomic=True uses a single BEGIN IMMEDIATE
-        transaction (M4); atomic=False is the A5 ablation path with a widened
-        race window between the read and the reservation.
+        'count:<action>' | 'effects' | 'exists' (a concurrent caller already
+        reserved this effect_id; the caller must re-read and handle
+        idempotently). atomic=True uses a single BEGIN IMMEDIATE transaction
+        (M4); atomic=False is the A5 ablation path with a widened race window
+        between the read and the reservation.
         """
         action = fields["action"]
         contract_id = fields["contract_id"]
 
-        def violation_for(spend_total: float, count_total: int) -> str:
+        def violation_for(spend_total: float, count_total: int,
+                          effect_total: int) -> str:
             if action == "spend" and budget_limit is not None:
                 if spend_total + reserved_amount > budget_limit:
                     return "budget"
             limit = count_limits.get(action)
             if limit is not None and count_total + 1 > limit:
                 return f"count:{action}"
+            if max_effects is not None and effect_total + 1 > max_effects:
+                return "effects"
             return ""
 
         count_sql = (
             "SELECT COUNT(*) AS n FROM effects WHERE contract_id=? AND action=?"
-            " AND decision='ALLOW' AND state IN ('decided','committed')"
+            f" AND decision='ALLOW' AND state IN {_ACTIVE_STATES}"
+        )
+        total_sql = (
+            "SELECT COUNT(*) AS n FROM effects WHERE contract_id=?"
+            f" AND decision='ALLOW' AND state IN {_ACTIVE_STATES}"
         )
         if atomic:
             with self.transaction() as db:
                 spend_total = float(db.execute(
                     "SELECT COALESCE(SUM(reserved_amount),0) AS total FROM effects"
-                    " WHERE contract_id=? AND action='spend' AND decision='ALLOW'"
-                    " AND state IN ('decided','committed')",
+                    f" WHERE contract_id=? AND action='spend' AND decision='ALLOW'"
+                    f" AND state IN {_ACTIVE_STATES}",
                     (contract_id,),
                 ).fetchone()["total"])
                 count_total = int(db.execute(count_sql, (contract_id, action)).fetchone()["n"])
-                violation = violation_for(spend_total, count_total)
+                effect_total = int(db.execute(total_sql, (contract_id,)).fetchone()["n"])
+                violation = violation_for(spend_total, count_total, effect_total)
                 if violation:
                     return False, violation
-                self._insert_effect_row(db, fields, reserved_amount, audit_id,
-                                        "ALLOW", "OK")
-                return True, ""
+                inserted = self._insert_effect_row(db, fields, reserved_amount,
+                                                   audit_id, "ALLOW", "OK")
+                return (True, "") if inserted else (False, "exists")
         spend_total = self.reserved_spend_nonatomic(contract_id, sleep_fn)
         count_total = self.effect_count(contract_id, action)
-        violation = violation_for(spend_total, count_total)
+        with self.read() as db:
+            effect_total = int(db.execute(total_sql, (contract_id,)).fetchone()["n"])
+        violation = violation_for(spend_total, count_total, effect_total)
         if violation:
             return False, violation
         with self.transaction() as db:
-            self._insert_effect_row(db, fields, reserved_amount, audit_id, "ALLOW", "OK")
-        return True, ""
+            inserted = self._insert_effect_row(db, fields, reserved_amount,
+                                               audit_id, "ALLOW", "OK")
+        return (True, "") if inserted else (False, "exists")
 
     def abort_effect(self, effect_id: str) -> bool:
         with self.transaction() as db:
             cursor = db.execute(
-                "UPDATE effects SET state='aborted' WHERE effect_id=? AND state='decided'",
+                "UPDATE effects SET state='aborted' WHERE effect_id=?"
+                " AND state IN ('decided','executing')",
                 (effect_id,),
             )
             return cursor.rowcount == 1
@@ -466,8 +607,8 @@ class Registry:
         with self.read() as db:
             row = db.execute(
                 "SELECT COALESCE(SUM(reserved_amount),0) AS total FROM effects"
-                " WHERE contract_id=? AND action='spend' AND decision='ALLOW'"
-                " AND state IN ('decided','committed')",
+                f" WHERE contract_id=? AND action='spend' AND decision='ALLOW'"
+                f" AND state IN {_ACTIVE_STATES}",
                 (contract_id,),
             ).fetchone()
             return float(row["total"])
@@ -485,8 +626,8 @@ class Registry:
         with self._lock:
             row = self.db.execute(
                 "SELECT COALESCE(SUM(reserved_amount),0) AS total FROM effects"
-                " WHERE contract_id=? AND action='spend' AND decision='ALLOW'"
-                " AND state IN ('decided','committed')",
+                f" WHERE contract_id=? AND action='spend' AND decision='ALLOW'"
+                f" AND state IN {_ACTIVE_STATES}",
                 (contract_id,),
             ).fetchone()
         total = float(row["total"])
@@ -498,7 +639,7 @@ class Registry:
         with self.read() as db:
             row = db.execute(
                 "SELECT COUNT(*) AS n FROM effects WHERE contract_id=? AND action=?"
-                " AND decision='ALLOW' AND state IN ('decided','committed')",
+                f" AND decision='ALLOW' AND state IN {_ACTIVE_STATES}",
                 (contract_id, action),
             ).fetchone()
             return int(row["n"])

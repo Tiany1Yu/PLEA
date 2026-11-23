@@ -81,8 +81,7 @@ def test_effect_idempotent_replay_and_content_binding(agent_client, alpha,
 
 
 def test_args_digest_binding(agent_client, alpha):
-    from replanguard.nlip import encode_message
-    import json
+    from replanguard.nlip import decode_decision, encode_message
 
     payload = agent_client._payload(
         TASK, contract_id=alpha.contract_id, plan_version=1,
@@ -90,7 +89,7 @@ def test_args_digest_binding(agent_client, alpha):
         resource="payment://alpha/budget",
         args_digest=digest_of({"amount": 1.0}), args={"amount": 5000.0})
     data = encode_message(sc.EVENT_EFFECT, payload, agent_client.credential)
-    decision = json.loads(agent_client.transport.send(data).decode())
+    decision = decode_decision(agent_client.transport.send(data))
     assert decision["decision"] == "DENY"
     assert decision["reason_code"] == sc.CONTRACT_INVALID
 

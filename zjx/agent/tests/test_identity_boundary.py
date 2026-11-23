@@ -17,17 +17,15 @@ from replanguard.identity import (
     IdentityAuthority,
     approval_statement,
 )
-from replanguard.nlip import encode_message
+from replanguard.nlip import decode_decision, encode_message
 from replanguard.tools import alpha_root_contract
 
 from .conftest import CONTRACT, PRINCIPAL, TASK, make_alpha
 
 
 def send_raw(transport, event_type, payload, credential):
-    import json
-
     data = encode_message(event_type, payload, credential)
-    return json.loads(transport.send(data).decode())
+    return decode_decision(transport.send(data))
 
 
 def test_create_requires_principal_role(agent_client):

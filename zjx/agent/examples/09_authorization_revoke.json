@@ -1,42 +1,44 @@
 {
   "request": {
-    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay0yZTgxM2Q4NTYwM2M0ZjQ1YjM1MWExOGRjYzNhZTU2NSIsInJvbGUiOiJwcmluY2lwYWwiLCJzdWIiOiJwcmluY2lwYWwtYW5hIn0.I-OrWpjDuPhtceXVmQCIPliH-U0b53j0J8vb_KKxUXY",
-    "event_type": "authorization.revoke",
-    "message_id": "msg-152029833d26460083f5da8726fe6872",
     "nlip_version": "1.0",
+    "message_id": "msg-7e4e52e6ae994ef19b8deb1f383b0dd8",
+    "event_type": "authorization.revoke",
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay00NTVlYzBiZTI2YTg0OTg3ODIwOWIzMzhmNDU2MWViZSIsInJvbGUiOiJwcmluY2lwYWwiLCJzdWIiOiJwcmluY2lwYWwtYW5hIn0.7DgEyQpd-Rd9wNLJ00QByS3iuMk7_kPhjJu0U6UMDSU",
     "payload": {
-      "approval_proof": {
-        "expires_at": "2026-11-14T12:10:00+00:00",
-        "issued_at": "2026-11-14T12:00:00+00:00",
-        "principal_id": "principal-ana",
-        "proof_id": "prf-0b6a4765ab704d37aeb1aa083d199d4b",
-        "signature": "XibjqeTBHa4yZQ9hrTmX0hw3ZgaEJxc1I50ii0TpwQ0",
-        "statement_digest": "3a3f55df06f077d69fbb3c7904b732fc34ee592019829416f3c9e033d8791c4e"
-      },
-      "contract_id": "contract-alpha",
-      "request_id": "req-16f4d10001dc41f1bb90db35d8f09d1b",
-      "revoke_target": {
-        "id": "agent-aria",
-        "kind": "agent"
-      },
       "schema_version": "1.0",
+      "request_id": "req-04bf97bd21af4859bc62e97ec202c65f",
+      "trace_id": "trace-02bcda4dee3f",
       "task_id": "task-alpha",
       "timestamp": "2026-11-14T12:00:00.000000Z",
-      "trace_id": "trace-ae04ca90cc10"
+      "contract_id": "contract-alpha",
+      "revoke_target": {
+        "kind": "agent",
+        "id": "agent-aria"
+      },
+      "approval_proof": {
+        "proof_id": "prf-833edbd421b345a99f4f7f61ecb7fe55",
+        "principal_id": "principal-ana",
+        "statement_digest": "3a3f55df06f077d69fbb3c7904b732fc34ee592019829416f3c9e033d8791c4e",
+        "issued_at": "2026-11-14T12:00:00+00:00",
+        "expires_at": "2026-11-14T12:10:00+00:00",
+        "signature": "U1omkgn5IQeqyYtbLgLm-XD7aI-FI2HkgoJQSlmz-ro"
+      }
     }
   },
   "decision": {
-    "audit_id": "aud-000009-dca33a36",
-    "contract_version": 2,
     "decision": "ALLOW",
-    "plan_version": 2,
     "reason_code": "OK",
+    "contract_version": 2,
+    "plan_version": 2,
+    "audit_id": "aud-000009-c4fbe734",
     "result": {
       "revoked_agent": "agent-aria",
-      "revoked_descendants": 0,
       "revoked_grants": [
-        "grt-c4f4668fb5d20990"
-      ]
+        "grt-338e2cf12e13e4ac"
+      ],
+      "revoked_descendants": 0
     }
-  }
+  },
+  "request_wire": "{\"messagetype\":\"request\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"nlip_version\":\"1.0\",\"message_id\":\"msg-7e4e52e6ae994ef19b8deb1f383b0dd8\",\"event_type\":\"authorization.revoke\",\"auth\":\"eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay00NTVlYzBiZTI2YTg0OTg3ODIwOWIzMzhmNDU2MWViZSIsInJvbGUiOiJwcmluY2lwYWwiLCJzdWIiOiJwcmluY2lwYWwtYW5hIn0.7DgEyQpd-Rd9wNLJ00QByS3iuMk7_kPhjJu0U6UMDSU\",\"payload\":{\"schema_version\":\"1.0\",\"request_id\":\"req-04bf97bd21af4859bc62e97ec202c65f\",\"trace_id\":\"trace-02bcda4dee3f\",\"task_id\":\"task-alpha\",\"timestamp\":\"2026-11-14T12:00:00.000000Z\",\"contract_id\":\"contract-alpha\",\"revoke_target\":{\"kind\":\"agent\",\"id\":\"agent-aria\"},\"approval_proof\":{\"proof_id\":\"prf-833edbd421b345a99f4f7f61ecb7fe55\",\"principal_id\":\"principal-ana\",\"statement_digest\":\"3a3f55df06f077d69fbb3c7904b732fc34ee592019829416f3c9e033d8791c4e\",\"issued_at\":\"2026-11-14T12:00:00+00:00\",\"expires_at\":\"2026-11-14T12:10:00+00:00\",\"signature\":\"U1omkgn5IQeqyYtbLgLm-XD7aI-FI2HkgoJQSlmz-ro\"}}},\"label\":\"authorization.revoke\",\"submessages\":null}",
+  "decision_wire": "{\"messagetype\":\"response\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"decision\":\"ALLOW\",\"reason_code\":\"OK\",\"contract_version\":2,\"plan_version\":2,\"audit_id\":\"aud-000009-c4fbe734\",\"result\":{\"revoked_agent\":\"agent-aria\",\"revoked_grants\":[\"grt-338e2cf12e13e4ac\"],\"revoked_descendants\":0}},\"label\":\"authorization.decision\",\"submessages\":null}"
 }

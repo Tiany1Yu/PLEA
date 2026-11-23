@@ -48,10 +48,13 @@ NLIP_EVENTS: tuple[str, ...] = (
 )
 
 # Internal gateway<->sidecar control-plane messages (NOT agent-facing NLIP
-# business events; disclosed in README).
+# business events; disclosed in README). control.claim atomically transfers
+# a reserved effect into 'executing' so exactly one caller may run the side
+# effect (execution idempotency under concurrent / dual-slot adjudication).
 CONTROL_COMMIT = "control.commit"
 CONTROL_ABORT = "control.abort"
-CONTROL_EVENTS: tuple[str, ...] = (CONTROL_COMMIT, CONTROL_ABORT)
+CONTROL_CLAIM = "control.claim"
+CONTROL_EVENTS: tuple[str, ...] = (CONTROL_COMMIT, CONTROL_ABORT, CONTROL_CLAIM)
 
 # Fixed tracking fields carried by every request payload.
 TRACKING_FIELDS: tuple[str, ...] = (
@@ -155,6 +158,7 @@ EVENT_REQUIRED_FIELDS: dict[str, tuple[str, ...]] = {
     EVENT_REVOKE: ("contract_id", "revoke_target", "approval_proof"),
     CONTROL_COMMIT: ("effect_id", "receipt"),
     CONTROL_ABORT: ("effect_id",),
+    CONTROL_CLAIM: ("effect_id",),
 }
 
 EVENT_OPTIONAL_FIELDS: dict[str, tuple[str, ...]] = {
@@ -164,6 +168,7 @@ EVENT_OPTIONAL_FIELDS: dict[str, tuple[str, ...]] = {
     # atomic global-constraint evaluation (e.g. spend amount).
     CONTROL_COMMIT: (),
     CONTROL_ABORT: (),
+    CONTROL_CLAIM: (),
 }
 
 _URI_RE = re.compile(r"^[a-z][a-z0-9+.\-]*://[^\s]+$")

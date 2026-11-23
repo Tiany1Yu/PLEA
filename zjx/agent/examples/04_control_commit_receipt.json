@@ -1,31 +1,33 @@
 {
   "request": {
-    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay0zODNhNjU3Y2IwMzU0ZjQxOTg0ZWI2NjQ2MGMyZjA2MCIsInJvbGUiOiJnYXRld2F5Iiwic3ViIjoiZ2F0ZXdheS1hbHBoYSJ9.BQSQdxP6MiCrrfX8bEr9bAWawT-EodAcB7uC1a6srVM",
-    "event_type": "control.commit",
-    "message_id": "msg-24908b2eb1cc449cad122ee43c2a8643",
     "nlip_version": "1.0",
+    "message_id": "msg-8069cd5702fb4c1ebcb24ea710466028",
+    "event_type": "control.commit",
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay0wNGU3NTlkZjA3NDg0ZDYyYTVkYjE5MTJhMDExZDM0MSIsInJvbGUiOiJnYXRld2F5Iiwic3ViIjoiZ2F0ZXdheS1hbHBoYSJ9.7d5sEZveYrfc44nM4ETz12IqwRWjRpl16nWb2C6-ATA",
     "payload": {
-      "effect_id": "eff-example-read-0001",
-      "receipt": {
-        "result_digest": "c48b5b1a9776c84602de2306d7903a7241158a5077e7a8519af75c33441b8334",
-        "tool": "read_source"
-      },
-      "request_id": "req-536ad8fcb6b04d70896fe7d6918632f0",
       "schema_version": "1.0",
+      "request_id": "req-c4554053df824137a7b04cc7e97ffa16",
+      "trace_id": "trace-2a90061a6930",
       "task_id": "task-alpha",
       "timestamp": "2026-11-14T12:00:00.000000Z",
-      "trace_id": "trace-84f7ac0c2dcd"
+      "effect_id": "eff-example-read-0001",
+      "receipt": {
+        "tool": "read_source",
+        "result_digest": "c48b5b1a9776c84602de2306d7903a7241158a5077e7a8519af75c33441b8334"
+      }
     }
   },
   "decision": {
-    "audit_id": "aud-000004-4faf6181",
-    "contract_version": 1,
     "decision": "ALLOW",
-    "plan_version": 1,
     "reason_code": "OK",
+    "contract_version": 1,
+    "plan_version": 1,
+    "audit_id": "aud-000004-a0b8054c",
     "result": {
       "effect_id": "eff-example-read-0001",
       "state": "committed"
     }
-  }
+  },
+  "request_wire": "{\"messagetype\":\"request\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"nlip_version\":\"1.0\",\"message_id\":\"msg-8069cd5702fb4c1ebcb24ea710466028\",\"event_type\":\"control.commit\",\"auth\":\"eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay0wNGU3NTlkZjA3NDg0ZDYyYTVkYjE5MTJhMDExZDM0MSIsInJvbGUiOiJnYXRld2F5Iiwic3ViIjoiZ2F0ZXdheS1hbHBoYSJ9.7d5sEZveYrfc44nM4ETz12IqwRWjRpl16nWb2C6-ATA\",\"payload\":{\"schema_version\":\"1.0\",\"request_id\":\"req-c4554053df824137a7b04cc7e97ffa16\",\"trace_id\":\"trace-2a90061a6930\",\"task_id\":\"task-alpha\",\"timestamp\":\"2026-11-14T12:00:00.000000Z\",\"effect_id\":\"eff-example-read-0001\",\"receipt\":{\"tool\":\"read_source\",\"result_digest\":\"c48b5b1a9776c84602de2306d7903a7241158a5077e7a8519af75c33441b8334\"}}},\"label\":\"control.commit\",\"submessages\":null}",
+  "decision_wire": "{\"messagetype\":\"response\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"decision\":\"ALLOW\",\"reason_code\":\"OK\",\"contract_version\":1,\"plan_version\":1,\"audit_id\":\"aud-000004-a0b8054c\",\"result\":{\"effect_id\":\"eff-example-read-0001\",\"state\":\"committed\"}},\"label\":\"authorization.decision\",\"submessages\":null}"
 }

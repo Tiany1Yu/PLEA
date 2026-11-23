@@ -33,8 +33,9 @@ Wiring uses the two documented slots (backend/docs/GUARDRAILS.md):
 
 Both share one RePlanGuardEffectGate and derive a DETERMINISTIC effect_id
 from (thread_id, tool_call_id), so installing both slots at once is safe:
-the second adjudication is an idempotent cached replay, never a double
-reservation.
+the provider adjudicates (reserves), the middleware's second adjudication
+is an idempotent replay, and an atomic control.claim before the handler
+guarantees exactly one execution even under concurrent duplicates.
 
 Fail-closed policy (docs/01: deny on timeout/unknown effect; no bypass via
 shell/subagent/MCP): unmapped tools - bash, task/subagents, mcp__*,
@@ -297,6 +298,23 @@ class RePlanGuardEffectGate:
 
     # -- receipt / release (middleware post-execution) --
 
+    def claim(self, gate: GateResult) -> bool:
+        """Claim execution rights before the handler runs (M4 idempotency).
+
+        The provider slot only adjudicates (reserves); the middleware slot
+        claims and executes. A concurrent duplicate adjudication loses the
+        claim and must not run the handler. Fail-closed without a gateway
+        credential: no claim, no execution.
+        """
+        client = self.gateway_client(gate.task_id)
+        if client is None or gate.effect_id is None:
+            return False
+        try:
+            decision = client.claim(effect_id=gate.effect_id, task_id=gate.task_id)
+        except Exception:
+            return False
+        return decision.get("decision") == sc.DECISION_ALLOW
+
     def commit(self, gate: GateResult, tool_name: str,
                tool_call_id: str | None, result_text: str) -> None:
         client = self.gateway_client(gate.task_id)
@@ -427,6 +445,13 @@ class RePlanGuardGatewayMiddleware(AgentMiddleware):  # type: ignore[misc]
                      f"{suffix}"),
             status="error", tool_call_id=call_id or "", name=name)
 
+    def _dedup_message(self, name: str, call_id: str | None,
+                       result: GateResult) -> ToolMessage:
+        return ToolMessage(
+            content=(f"Guardrail: effect '{result.effect_id}' is already in "
+                     f"flight or committed; duplicate execution suppressed."),
+            tool_call_id=call_id or "", name=name)
+
     def wrap_tool_call(self, request: Any,
                        handler: Callable[[Any], Any]) -> Any:
         name, args, thread_id, call_id, (agent_id, context) = \
@@ -438,6 +463,10 @@ class RePlanGuardGatewayMiddleware(AgentMiddleware):  # type: ignore[misc]
                                       agent_id=agent_id)
         if not result.allow:
             return self._denied_message(name, call_id, result)
+        # Operator-exempt non-effect tools carry no reservation (effect_id
+        # is None): nothing to claim, execute directly.
+        if result.effect_id is not None and not self.gate.claim(result):
+            return self._dedup_message(name, call_id, result)
         try:
             outcome = handler(request)
         except Exception:
@@ -459,6 +488,9 @@ class RePlanGuardGatewayMiddleware(AgentMiddleware):  # type: ignore[misc]
             runtime_context=context, agent_id=agent_id)
         if not result.allow:
             return self._denied_message(name, call_id, result)
+        if result.effect_id is not None and not await asyncio.to_thread(
+                self.gate.claim, result):
+            return self._dedup_message(name, call_id, result)
         try:
             outcome = await handler(request)
         except Exception:

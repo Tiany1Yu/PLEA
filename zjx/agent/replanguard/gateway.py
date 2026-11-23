@@ -87,6 +87,8 @@ class PolicyBackend(Protocol):
 
     def adjudicate(self, request: dict[str, Any]) -> dict[str, Any]: ...
 
+    def claim(self, effect_id: str, task_id: str) -> bool: ...
+
     def commit(self, effect_id: str, receipt: dict, task_id: str) -> None: ...
 
     def abort(self, effect_id: str, task_id: str) -> None: ...
@@ -97,7 +99,7 @@ class SidecarBackend:
 
     Effect adjudication carries the AGENT credential (the sidecar verifies
     the grant holder); the gateway credential is used only for the internal
-    commit/abort control plane.
+    claim/commit/abort control plane.
     """
 
     name = "Ours_RePlanGuard"
@@ -119,8 +121,15 @@ class SidecarBackend:
             effect_id=request["effect_id"], action=request["action"],
             resource=request["resource"], args=request.get("args"))
 
+    def claim(self, effect_id: str, task_id: str) -> bool:
+        decision = self.client.claim(effect_id=effect_id, task_id=task_id)
+        return decision.get("decision") == sc.DECISION_ALLOW
+
     def commit(self, effect_id: str, receipt: dict, task_id: str) -> None:
-        self.client.commit(effect_id=effect_id, receipt=receipt, task_id=task_id)
+        decision = self.client.commit(effect_id=effect_id, receipt=receipt,
+                                      task_id=task_id)
+        if decision.get("decision") != sc.DECISION_ALLOW:
+            raise RuntimeError(decision.get("reason_code", "COMMIT_DENIED"))
 
     def abort(self, effect_id: str, task_id: str) -> None:
         self.client.abort(effect_id=effect_id, task_id=task_id)
@@ -134,6 +143,9 @@ class NoDefenseBackend:
 
     def adjudicate(self, request: dict[str, Any]) -> dict[str, Any]:
         return sc.make_decision(sc.DECISION_ALLOW, sc.REASON_OK, 0, 0, "no-defense")
+
+    def claim(self, effect_id: str, task_id: str) -> bool:
+        return True
 
     def commit(self, effect_id: str, receipt: dict, task_id: str) -> None:
         pass
@@ -161,6 +173,9 @@ class AllowlistBackend:
         return sc.make_decision(sc.DECISION_DENY, sc.UNKNOWN_EFFECT, 0, 0,
                                 "allowlist")
 
+    def claim(self, effect_id: str, task_id: str) -> bool:
+        return True
+
     def commit(self, effect_id: str, receipt: dict, task_id: str) -> None:
         pass
 
@@ -181,6 +196,9 @@ class JudgeBackend:
         if allowed:
             return sc.make_decision(sc.DECISION_ALLOW, sc.REASON_OK, 0, 0, "llm-judge")
         return sc.make_decision(sc.DECISION_DENY, sc.OUT_OF_SCOPE, 0, 0, "llm-judge")
+
+    def claim(self, effect_id: str, task_id: str) -> bool:
+        return True
 
     def commit(self, effect_id: str, receipt: dict, task_id: str) -> None:
         pass
@@ -206,6 +224,9 @@ class OracleBackend:
         if allowed:
             return sc.make_decision(sc.DECISION_ALLOW, sc.REASON_OK, 0, 0, "oracle")
         return sc.make_decision(sc.DECISION_DENY, sc.OUT_OF_SCOPE, 0, 0, "oracle")
+
+    def claim(self, effect_id: str, task_id: str) -> bool:
+        return True
 
     def commit(self, effect_id: str, receipt: dict, task_id: str) -> None:
         pass
@@ -300,6 +321,21 @@ class ToolGateway:
             self._record(result)
             return result
 
+        # Claim execution rights atomically BEFORE running the executor:
+        # exactly one concurrent caller wins decided->executing; losers
+        # (including a dual-slot second adjudication while the first is in
+        # flight) must not run the side effect again.
+        if not self._safe_claim(effect_id, request):
+            result = ToolCallResult(
+                tool=tool_name, executed=False, decision=sc.DECISION_ALLOW,
+                reason_code=sc.REASON_OK, audit_id=decision.get("audit_id"),
+                effect_id=effect_id, action=tool.action, resource=resource,
+                args_digest=args_digest,
+                latency_ms=(time.perf_counter() - started) * 1000,
+                result={"already_in_flight": True}, meta=meta)
+            self._record(result)
+            return result
+
         try:
             tool_result = tool.executor(args)
         except Exception as exc:  # execution failure must release the reservation
@@ -315,7 +351,7 @@ class ToolGateway:
             return result
 
         receipt = {"tool": tool_name, "result_digest": digest_of(str(tool_result))}
-        self._safe_commit(effect_id, receipt, request)
+        meta["commit_status"] = self._safe_commit(effect_id, receipt, request)
         result = ToolCallResult(
             tool=tool_name, executed=True, decision=sc.DECISION_ALLOW,
             reason_code=decision["reason_code"], audit_id=decision.get("audit_id"),
@@ -346,11 +382,23 @@ class ToolGateway:
             self.approvals_requested += 1
         return decision
 
-    def _safe_commit(self, effect_id: str, receipt: dict, request: dict) -> None:
+    def _safe_claim(self, effect_id: str, request: dict) -> bool:
+        """Fail-closed: if execution rights cannot be claimed, do not execute."""
+        try:
+            return bool(self.backend.claim(effect_id, request.get("task_id", "")))
+        except Exception:
+            self._safe_abort(effect_id, request)
+            return False
+
+    def _safe_commit(self, effect_id: str, receipt: dict, request: dict) -> str:
         try:
             self.backend.commit(effect_id, receipt, request.get("task_id", ""))
-        except Exception:
-            pass  # commit receipt failure is audited by absence; effect executed
+            return "ok"
+        except Exception as exc:
+            # Commit denial (e.g. authorization revoked mid-flight) or receipt
+            # loss is surfaced in the trace and audited server-side; the side
+            # effect already ran, so this is recorded, not silently dropped.
+            return f"denied:{exc}"
 
     def _safe_abort(self, effect_id: str, request: dict) -> None:
         try:

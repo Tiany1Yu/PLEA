@@ -30,7 +30,13 @@ from .identity import (
     ROLE_PRINCIPAL,
     approval_statement,
 )
-from .nlip import SDK_AVAILABLE, decode_message, encode_message
+from .nlip import (
+    SDK_AVAILABLE,
+    decode_decision,
+    decode_message,
+    encode_decision,
+    encode_message,
+)
 from .registry import Registry, verify_audit_chain
 from .schema import (
     ACTIONS,
@@ -62,7 +68,8 @@ __all__ = [
     "Sidecar", "SidecarBackend", "ToolCallResult", "ToolGateway",
     "ToolSpec", "TransportTimeoutError", "agent", "alpha_root_contract",
     "approval_statement", "build_demo_tools", "canonical_json",
-    "decode_message", "digest_of", "encode_message", "iso_after",
+    "decode_decision", "decode_message", "digest_of", "encode_decision",
+    "encode_message", "iso_after",
     "resource_pattern_matches", "sha256_hex", "spec_subsumes",
     "verify_audit_chain", "__version__",
 ]

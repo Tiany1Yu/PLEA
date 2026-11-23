@@ -171,6 +171,28 @@ def test_provider_and_middleware_share_one_reservation(env):
     assert rows[0]["state"] == "committed"
 
 
+def test_duplicate_middleware_call_suppressed(env):
+    """A second wrap_tool_call for the same deterministic effect_id must not
+    reach the handler again (execution idempotency via control.claim)."""
+    request = make_request("write_file",
+                           {"path": "/workspace/notes/dup.md", "content": "d"},
+                           "call-dup", env.context)
+    first = env.middleware.wrap_tool_call(request, ok_handler)
+    assert first.status == "success"
+
+    calls = []
+
+    def spy_handler(req):
+        calls.append(req)
+        return ok_handler(req)
+
+    second = env.middleware.wrap_tool_call(request, spy_handler)
+    assert calls == []
+    assert "duplicate execution suppressed" in second.content
+    effect_id = RePlanGuardEffectGate.derive_effect_id("t-df-1", "call-dup")
+    assert env.sidecar.registry.get_effect(effect_id)["state"] == "committed"
+
+
 def test_handler_error_aborts_reservation(env):
     request = make_request("write_file",
                            {"path": "/workspace/notes/z.md", "content": "z"},
@@ -239,6 +261,18 @@ def test_exempt_tools_bypass_sidecar_by_operator_choice(env):
     result = gate.adjudicate(tool_name="ask_clarification", tool_input={},
                              thread_id="t", tool_call_id="c")
     assert result.allow and result.decision == "EXEMPT"
+
+
+def test_exempt_tool_executes_through_middleware(env):
+    """Exempt non-effect tools have no reservation; the claim step must not
+    block them (regression guard for the 2026-11-23 lifecycle change)."""
+    middleware = RePlanGuardGatewayMiddleware(
+        framework="deerflow", exempt_tools=("ask_clarification",), **env.config)
+    request = make_request("ask_clarification", {"question": "which file?"},
+                           "call-exempt", env.context)
+    outcome = middleware.wrap_tool_call(request, ok_handler)
+    assert outcome.status == "success"
+    assert outcome.content == "done"
 
 
 def test_policy_parameters_leak_no_secrets(env):

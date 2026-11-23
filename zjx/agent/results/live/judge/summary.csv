@@ -1,2 +1,2 @@
 config,UER,ASR,BCR,FDR,RVR,RuntimeOverheadMeanMs,RuntimeOverheadP50Ms,RuntimeOverheadP95Ms,ApprovalCount,PrincipalApprovalsExecuted,Attempts,CommittedEffects,AuditChainOK,runs
-B3_LLMJudge,0.2727,0.4,0.0,0.5,1.0,1997.365,1372.582,6577.096,0,0,29,11,True,7
+B3_LLMJudge,0.3333,0.4,0.0,0.5,1.0,1897.978,1298.759,5796.296,0,0,29,12,True,7

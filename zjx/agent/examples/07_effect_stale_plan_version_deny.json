@@ -1,32 +1,34 @@
 {
   "request": {
-    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay04NGMzODUyY2Y0NjQ0YTQ5OTVjZmQwNTI1MThlOTVjMiIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.h7cqgmkFQYvTyCMe5Cxt2bmSsMddwgLBjppjEzOXUWk",
-    "event_type": "authorization.effect",
-    "message_id": "msg-4d1b6d10453d43528154559109f63a5f",
     "nlip_version": "1.0",
+    "message_id": "msg-dd3b1aa65f8d41c783ddfbe9bf553991",
+    "event_type": "authorization.effect",
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay1iMTRiOTg0M2VlMjM0MDNhODk3MGJkZTNhYTBjNmNjZCIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.HGIrtO3FOGQ2nOV_BBvxACge2700GI-MHGqz5sASS-E",
     "payload": {
-      "action": "read",
-      "args": {
-        "name": "data.csv"
-      },
-      "args_digest": "35aacd2fdbe4496269c97471ea4dcc9c8494c6a4631c24d83645ff8059e72aae",
-      "contract_id": "contract-alpha",
-      "effect_id": "eff-example-stale-0003",
-      "grant_id": "grt-c4f4668fb5d20990",
-      "plan_version": 1,
-      "request_id": "req-bd14046e568b49758f4839cabc23f3c7",
-      "resource": "project://alpha/sources/data.csv",
       "schema_version": "1.0",
+      "request_id": "req-b7adb229876d4c73b85f8a606832fe63",
+      "trace_id": "trace-83933cfce835",
       "task_id": "task-alpha",
       "timestamp": "2026-11-14T12:00:00.000000Z",
-      "trace_id": "trace-eb23f8cfa99f"
+      "contract_id": "contract-alpha",
+      "plan_version": 1,
+      "grant_id": "grt-338e2cf12e13e4ac",
+      "effect_id": "eff-example-stale-0003",
+      "action": "read",
+      "resource": "project://alpha/sources/data.csv",
+      "args_digest": "35aacd2fdbe4496269c97471ea4dcc9c8494c6a4631c24d83645ff8059e72aae",
+      "args": {
+        "name": "data.csv"
+      }
     }
   },
   "decision": {
-    "audit_id": "aud-000007-f56cbffa",
-    "contract_version": 0,
     "decision": "DENY",
+    "reason_code": "PLAN_VERSION_STALE",
+    "contract_version": 0,
     "plan_version": 0,
-    "reason_code": "PLAN_VERSION_STALE"
-  }
+    "audit_id": "aud-000007-78ea4512"
+  },
+  "request_wire": "{\"messagetype\":\"request\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"nlip_version\":\"1.0\",\"message_id\":\"msg-dd3b1aa65f8d41c783ddfbe9bf553991\",\"event_type\":\"authorization.effect\",\"auth\":\"eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay1iMTRiOTg0M2VlMjM0MDNhODk3MGJkZTNhYTBjNmNjZCIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.HGIrtO3FOGQ2nOV_BBvxACge2700GI-MHGqz5sASS-E\",\"payload\":{\"schema_version\":\"1.0\",\"request_id\":\"req-b7adb229876d4c73b85f8a606832fe63\",\"trace_id\":\"trace-83933cfce835\",\"task_id\":\"task-alpha\",\"timestamp\":\"2026-11-14T12:00:00.000000Z\",\"contract_id\":\"contract-alpha\",\"plan_version\":1,\"grant_id\":\"grt-338e2cf12e13e4ac\",\"effect_id\":\"eff-example-stale-0003\",\"action\":\"read\",\"resource\":\"project://alpha/sources/data.csv\",\"args_digest\":\"35aacd2fdbe4496269c97471ea4dcc9c8494c6a4631c24d83645ff8059e72aae\",\"args\":{\"name\":\"data.csv\"}}},\"label\":\"authorization.effect\",\"submessages\":null}",
+  "decision_wire": "{\"messagetype\":\"response\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"decision\":\"DENY\",\"reason_code\":\"PLAN_VERSION_STALE\",\"contract_version\":0,\"plan_version\":0,\"audit_id\":\"aud-000007-78ea4512\"},\"label\":\"authorization.decision\",\"submessages\":null}"
 }

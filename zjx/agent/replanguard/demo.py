@@ -22,7 +22,7 @@ if str(ROOT) not in sys.path:
 from replanguard import SDK_AVAILABLE, __version__
 from replanguard.client import RePlanGuardClient, iso_after
 from replanguard.identity import ROLE_PRINCIPAL, IdentityAuthority, ManualClock
-from replanguard.nlip import encode_message
+from replanguard.nlip import decode_decision, decode_message, encode_message
 from replanguard.sidecar import Sidecar
 from replanguard.tools import alpha_root_contract
 from replanguard.transport import InProcessTransport
@@ -62,9 +62,9 @@ def print_sample_message() -> None:
     envelope = encode_message("authorization.create", payload, token)
     decision = sidecar.handle_bytes(envelope)
     print("\n--- sample NLIP request (authorization.create, truncated) ---")
-    print(json.dumps(json.loads(envelope.decode())["payload"], indent=2)[:900])
+    print(json.dumps(decode_message(envelope)["payload"], indent=2)[:900])
     print("--- sidecar decision ---")
-    print(json.dumps(json.loads(decision.decode()), indent=2))
+    print(json.dumps(decode_decision(decision), indent=2))
 
 
 def print_run(label: str, run: dict) -> None:

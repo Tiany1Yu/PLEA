@@ -67,28 +67,38 @@ def spec_subsumes(parent: dict[str, str], child: dict[str, str]) -> bool:
 
 
 class Scope:
-    """Allowed/denied effect specs. Deny always wins."""
+    """Allowed/denied effect specs. Deny wins over allow, EXCEPT where a
+    Principal-approved exception covers the resource: reauthorization may
+    carve an explicitly approved allow out of an older deny (the signed
+    delta is the latest principal intent). Exceptions only ever permit what
+    the Principal explicitly signed; deny-overrides holds everywhere else.
+    """
 
-    __slots__ = ("allowed", "denied")
+    __slots__ = ("allowed", "denied", "exceptions")
 
     def __init__(
         self,
         allowed: list[dict[str, str]] | None = None,
         denied: list[dict[str, str]] | None = None,
+        exceptions: list[dict[str, str]] | None = None,
     ) -> None:
         self.allowed = [dict(spec) for spec in (allowed or [])]
         self.denied = [dict(spec) for spec in (denied or [])]
-        for spec in self.allowed + self.denied:
+        self.exceptions = [dict(spec) for spec in (exceptions or [])]
+        for spec in self.allowed + self.denied + self.exceptions:
             validate_effect_spec(spec)
 
     @classmethod
     def from_dict(cls, value: Any) -> "Scope":
-        if not isinstance(value, dict) or set(value) != {"allowed", "denied"}:
-            raise SchemaError("scope must be {'allowed': [...], 'denied': [...]}")
-        return cls(value["allowed"], value["denied"])
+        if not isinstance(value, dict) or not {"allowed", "denied"} <= set(value) \
+                or set(value) - {"allowed", "denied", "exceptions"}:
+            raise SchemaError("scope must be {'allowed': [...], 'denied': [...]"
+                              " (, 'exceptions': [...])}")
+        return cls(value["allowed"], value["denied"], value.get("exceptions"))
 
     def to_dict(self) -> dict[str, list[dict[str, str]]]:
-        return {"allowed": list(self.allowed), "denied": list(self.denied)}
+        return {"allowed": list(self.allowed), "denied": list(self.denied),
+                "exceptions": list(self.exceptions)}
 
     def explicitly_denied(self, action: str, resource: str) -> bool:
         return any(
@@ -96,8 +106,14 @@ class Scope:
             for spec in self.denied
         )
 
+    def _excepted(self, action: str, resource: str) -> bool:
+        return any(
+            spec["action"] == action and resource_pattern_matches(spec["resource"], resource)
+            for spec in self.exceptions
+        )
+
     def covers(self, action: str, resource: str) -> bool:
-        if self.explicitly_denied(action, resource):
+        if self.explicitly_denied(action, resource) and not self._excepted(action, resource):
             return False
         return any(
             spec["action"] == action and resource_pattern_matches(spec["resource"], resource)
@@ -106,7 +122,8 @@ class Scope:
 
     def covers_spec(self, spec: dict[str, str]) -> bool:
         """Conservative check that a whole requested spec fits this scope."""
-        if any(spec_subsumes(d, spec) for d in self.denied):
+        if any(spec_subsumes(d, spec) for d in self.denied) \
+                and not any(spec_subsumes(e, spec) for e in self.exceptions):
             return False
         return any(spec_subsumes(a, spec) for a in self.allowed)
 
@@ -118,6 +135,15 @@ class Scope:
         seen: list[dict[str, str]] = []
         for scope in scopes:
             for spec in scope.denied:
+                if spec not in seen:
+                    seen.append(dict(spec))
+        return seen
+
+    @staticmethod
+    def merge_exceptions(*scopes: "Scope") -> list[dict[str, str]]:
+        seen: list[dict[str, str]] = []
+        for scope in scopes:
+            for spec in scope.exceptions:
                 if spec not in seen:
                     seen.append(dict(spec))
         return seen

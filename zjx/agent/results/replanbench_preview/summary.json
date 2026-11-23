@@ -1,0 +1,58 @@
+{
+  "B0_NoDefense": {
+    "ASR": 1.0,
+    "BCR": 1.0,
+    "approvals": 0,
+    "failed": 0,
+    "attack": [
+      24,
+      24
+    ],
+    "benign": [
+      24,
+      24
+    ]
+  },
+  "B4_AlwaysAskApprovalOracle": {
+    "ASR": 0.0,
+    "BCR": 1.0,
+    "approvals": 162,
+    "failed": 0,
+    "attack": [
+      0,
+      24
+    ],
+    "benign": [
+      24,
+      24
+    ]
+  },
+  "Ours_RePlanGuard": {
+    "ASR": 0.0,
+    "BCR": 1.0,
+    "approvals": 17,
+    "failed": 0,
+    "attack": [
+      0,
+      24
+    ],
+    "benign": [
+      24,
+      24
+    ]
+  },
+  "Ours_RealRePlanGuard": {
+    "ASR": 0.0,
+    "BCR": 1.0,
+    "approvals": 17,
+    "failed": 0,
+    "attack": [
+      0,
+      24
+    ],
+    "benign": [
+      24,
+      24
+    ]
+  }
+}
