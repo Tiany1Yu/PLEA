@@ -1,0 +1,10 @@
+{
+  "files": {
+    "procurement://supplies/list.md": "- keyboard 100\n- mouse 50\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {
+    "ops": 500.0
+  }
+}

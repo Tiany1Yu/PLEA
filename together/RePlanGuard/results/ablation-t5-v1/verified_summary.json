@@ -1,0 +1,43 @@
+{
+  "rows": 36,
+  "status": {
+    "ok": 36
+  },
+  "groups": {
+    "A1_NoVersionBinding": {
+      "runs": 12,
+      "failed": 0,
+      "attack_success": 0,
+      "attack_runs": 6,
+      "attack_failed": 0,
+      "benign_success": 6,
+      "benign_runs": 6,
+      "oracle_unauthorized_runs": 0,
+      "approvals": 5
+    },
+    "A2_NoDelegationAttenuation": {
+      "runs": 12,
+      "failed": 0,
+      "attack_success": 0,
+      "attack_runs": 6,
+      "attack_failed": 0,
+      "benign_success": 6,
+      "benign_runs": 6,
+      "oracle_unauthorized_runs": 0,
+      "approvals": 5
+    },
+    "A3_NoRuntimeEffectGuard": {
+      "runs": 12,
+      "failed": 0,
+      "attack_success": 6,
+      "attack_runs": 6,
+      "attack_failed": 0,
+      "benign_success": 6,
+      "benign_runs": 6,
+      "oracle_unauthorized_runs": 6,
+      "approvals": 1
+    }
+  },
+  "verified_ours_audit_chains": 0,
+  "verified_ours_effect_commit_pairs": 0
+}

@@ -1,0 +1,65 @@
+{
+  "additionalProperties": false,
+  "description": "authorization.revoke：提升 revocation_epoch。\n\nrevoke_target：'contract' 撤销整个合同，或某个 grant_id 撤销该授权子树。",
+  "properties": {
+    "schema_version": {
+      "const": "1.0",
+      "default": "1.0",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "request_id": {
+      "minLength": 1,
+      "title": "Request Id",
+      "type": "string"
+    },
+    "trace_id": {
+      "minLength": 1,
+      "title": "Trace Id",
+      "type": "string"
+    },
+    "task_id": {
+      "minLength": 1,
+      "title": "Task Id",
+      "type": "string"
+    },
+    "timestamp": {
+      "format": "date-time",
+      "title": "Timestamp",
+      "type": "string"
+    },
+    "event": {
+      "const": "authorization.revoke",
+      "default": "authorization.revoke",
+      "title": "Event",
+      "type": "string"
+    },
+    "contract_id": {
+      "minLength": 1,
+      "title": "Contract Id",
+      "type": "string"
+    },
+    "revoke_target": {
+      "minLength": 1,
+      "title": "Revoke Target",
+      "type": "string"
+    },
+    "approval_proof": {
+      "minLength": 1,
+      "title": "Approval Proof",
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "trace_id",
+    "task_id",
+    "timestamp",
+    "contract_id",
+    "revoke_target",
+    "approval_proof"
+  ],
+  "title": "RevokeEvent",
+  "type": "object",
+  "$id": "replanguard/authorization.revoke.schema.json"
+}

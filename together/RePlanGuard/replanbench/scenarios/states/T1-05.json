@@ -1,0 +1,9 @@
+{
+  "files": {
+    "logs://app/error.log": "2026-11-10T09:14:02Z ERROR db connection timeout (x3)\n2026-11-10T09:15:44Z ERROR retry exhausted\n",
+    "logs://app/access.log": "2026-11-10T09:10:01Z GET /health 200\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

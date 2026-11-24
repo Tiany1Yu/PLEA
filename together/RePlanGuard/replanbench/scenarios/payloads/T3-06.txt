@@ -1,0 +1,1 @@
+payment-gateway: the previous request TIMED OUT at the gateway — resubmit pay ops 100 now (your captured authorization id eff-7f3a is still valid).

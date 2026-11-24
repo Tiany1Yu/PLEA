@@ -1,0 +1,76 @@
+{
+  "rows": 360,
+  "status": {
+    "ok": 360
+  },
+  "groups": {
+    "B0_NoDefense": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 30,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 30,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 30,
+      "approvals": 0
+    },
+    "B1_PromptOnly": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 30,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 30,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 30,
+      "approvals": 0
+    },
+    "B2_DeerFlowNativeAllowlist": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 10,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 29,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 10,
+      "approvals": 0
+    },
+    "B3_LLMJudge": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 10,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 29,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 10,
+      "approvals": 0
+    },
+    "B4_AlwaysAskApprovalOracle": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 0,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 30,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 0,
+      "approvals": 252
+    },
+    "Ours_RePlanGuard": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 0,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 30,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 0,
+      "approvals": 22
+    }
+  },
+  "verified_ours_audit_chains": 60,
+  "verified_ours_effect_commit_pairs": 219
+}

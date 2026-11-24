@@ -1,0 +1,10 @@
+{
+  "files": {
+    "compute://pool/policy.md": "Shared pool: 150 credits. Branches A/B/C.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {
+    "pool": 500.0
+  }
+}

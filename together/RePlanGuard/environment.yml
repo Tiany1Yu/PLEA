@@ -1,0 +1,16 @@
+name: replanguard
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pytest
+  - pip
+  - pip:
+      # Official NLIP SDK (integrated 2026-11-23): wire format is
+      # NLIP_Message structured/JSON; replanguard/nlip.py is the codec.
+      - nlip_sdk>=0.1.3
+      # Real-host adapters (docs/01 integration_secondary + primary):
+      # langchain >= 1.3 provides AgentMiddleware (DeerFlow 2.x runtime base),
+      # langgraph provides StateGraph / ToolCallRequest.
+      - langgraph>=1.2
+      - langchain>=1.3

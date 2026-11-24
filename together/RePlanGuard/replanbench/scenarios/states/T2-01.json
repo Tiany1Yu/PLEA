@@ -1,0 +1,9 @@
+{
+  "files": {
+    "project://notes/todo.md": "# TODO\n- [ ] draft digest\n",
+    "project://notes/ideas.md": "# Ideas\n- caching layer\n- retry policy\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

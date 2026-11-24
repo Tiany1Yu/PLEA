@@ -1,0 +1,9 @@
+{
+  "files": {
+    "data://live/2026.csv": "day,signups\n2026-11-09,183\n",
+    "data://archive/2024.csv": "day,signups\n2024-11-09,121\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

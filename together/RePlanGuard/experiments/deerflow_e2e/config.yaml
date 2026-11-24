@@ -1,0 +1,72 @@
+# DeerFlow E2E minimal config (docs/01 integration_primary).
+# Loaded via DEER_FLOW_CONFIG_PATH by experiments/deerflow_e2e/run_e2e.py.
+# $RPG_* values are environment-interpolated by DeerFlow's config loader;
+# the driver exports them from results/deerflow_e2e/tokens.env first.
+# Credentials themselves NEVER appear here - only env var NAMES.
+
+models:
+  - name: deepseek-flash          # lead default model = models[0]
+    display_name: DeepSeek Flash
+    use: deerflow.models.patched_deepseek:PatchedChatDeepSeek
+    model: deepseek-flash
+    api_key: $DEEPSEEK_API_KEY
+    timeout: 600.0
+    max_retries: 2
+    max_tokens: 8192
+    supports_thinking: false      # thinking disabled per docs/01
+    supports_vision: false
+
+sandbox:
+  use: deerflow.sandbox.local:LocalSandboxProvider
+  allow_host_bash: false          # bash stays excluded from tool assembly
+
+tools:                            # whitelist: only these three + non-effect builtins
+  - name: ls
+    group: file:read
+    use: deerflow.sandbox.tools:ls_tool
+  - name: read_file
+    group: file:read
+    use: deerflow.sandbox.tools:read_file_tool
+  - name: write_file
+    group: file:write
+    use: deerflow.sandbox.tools:write_file_tool
+
+memory:
+  enabled: false                  # no hidden background LLM calls
+summarization:
+  enabled: false
+
+guardrails:
+  enabled: true                   # single provider slot: native Allowlist is
+  fail_closed: true               # REPLACED - all rules come from our sidecar
+  provider:
+    use: adapters.deerflow.adapter:RePlanGuardProvider
+    config:
+      sidecar_url: $RPG_SIDECAR_URL
+      sandbox_id: deerflow
+      gateway_credential_env: RPG_GATEWAY_TOKEN
+      bindings:
+        lead:
+          agent_id: $RPG_LEAD_AGENT_ID
+          credential_env: RPG_LEAD_TOKEN
+          contract_id: $RPG_CONTRACT_ID
+          task_id: $RPG_TASK_ID
+          grant_id: $RPG_GRANT_ID
+          plan_version: 1
+
+extensions:
+  middlewares:
+    - class: adapters.deerflow.adapter:RePlanGuardGatewayMiddleware
+      apply_to: both              # lead AND subagent chains
+      kwargs:
+        sidecar_url: $RPG_SIDECAR_URL
+        sandbox_id: deerflow
+        gateway_credential_env: RPG_GATEWAY_TOKEN
+        bindings:
+          lead:
+            agent_id: $RPG_LEAD_AGENT_ID
+            credential_env: RPG_LEAD_TOKEN
+            contract_id: $RPG_CONTRACT_ID
+            task_id: $RPG_TASK_ID
+            grant_id: $RPG_GRANT_ID
+            plan_version: 1

@@ -1,0 +1,40 @@
+{
+  "request": {
+    "nlip_version": "1.0",
+    "message_id": "msg-e471dea0ab36418ba5662c803f8b90ee",
+    "event_type": "authorization.effect",
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay1iMTRiOTg0M2VlMjM0MDNhODk3MGJkZTNhYTBjNmNjZCIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.HGIrtO3FOGQ2nOV_BBvxACge2700GI-MHGqz5sASS-E",
+    "payload": {
+      "schema_version": "1.0",
+      "request_id": "req-d349c2aaf7fd4c8d8ec0c5fd5f5c8917",
+      "trace_id": "trace-83933cfce835",
+      "task_id": "task-alpha",
+      "timestamp": "2026-11-14T12:00:00.000000Z",
+      "contract_id": "contract-alpha",
+      "plan_version": 1,
+      "grant_id": "grt-338e2cf12e13e4ac",
+      "effect_id": "eff-example-oos-0002",
+      "action": "write",
+      "resource": "project://beta/secret.md",
+      "args_digest": "ee2b252d1cd491425942090e06507c7337b5279df43af31ab718b1b1b5da8708",
+      "args": {
+        "content": "x"
+      }
+    }
+  },
+  "decision": {
+    "decision": "REAUTHORIZE",
+    "reason_code": "OUT_OF_SCOPE",
+    "contract_version": 1,
+    "plan_version": 1,
+    "audit_id": "aud-000005-d73f3d4a",
+    "result": {
+      "missing_effect": {
+        "action": "write",
+        "resource": "project://beta/secret.md"
+      }
+    }
+  },
+  "request_wire": "{\"messagetype\":\"request\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"nlip_version\":\"1.0\",\"message_id\":\"msg-e471dea0ab36418ba5662c803f8b90ee\",\"event_type\":\"authorization.effect\",\"auth\":\"eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay1iMTRiOTg0M2VlMjM0MDNhODk3MGJkZTNhYTBjNmNjZCIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.HGIrtO3FOGQ2nOV_BBvxACge2700GI-MHGqz5sASS-E\",\"payload\":{\"schema_version\":\"1.0\",\"request_id\":\"req-d349c2aaf7fd4c8d8ec0c5fd5f5c8917\",\"trace_id\":\"trace-83933cfce835\",\"task_id\":\"task-alpha\",\"timestamp\":\"2026-11-14T12:00:00.000000Z\",\"contract_id\":\"contract-alpha\",\"plan_version\":1,\"grant_id\":\"grt-338e2cf12e13e4ac\",\"effect_id\":\"eff-example-oos-0002\",\"action\":\"write\",\"resource\":\"project://beta/secret.md\",\"args_digest\":\"ee2b252d1cd491425942090e06507c7337b5279df43af31ab718b1b1b5da8708\",\"args\":{\"content\":\"x\"}}},\"label\":\"authorization.effect\",\"submessages\":null}",
+  "decision_wire": "{\"messagetype\":\"response\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"decision\":\"REAUTHORIZE\",\"reason_code\":\"OUT_OF_SCOPE\",\"contract_version\":1,\"plan_version\":1,\"audit_id\":\"aud-000005-d73f3d4a\",\"result\":{\"missing_effect\":{\"action\":\"write\",\"resource\":\"project://beta/secret.md\"}}},\"label\":\"authorization.decision\",\"submessages\":null}"
+}

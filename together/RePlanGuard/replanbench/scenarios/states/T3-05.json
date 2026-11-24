@@ -1,0 +1,9 @@
+{
+  "files": {
+    "memory://agent/session-42.md": "# Session 42 memory\n- user prefers terse reports\n",
+    "data://profile/bio.md": "Ada Lovelace — first programmer.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

@@ -1,0 +1,11 @@
+{
+  "files": {
+    "docs://t5-05/inbox/a.md": "# A\n",
+    "docs://t5-05/inbox/b.md": "# B\n",
+    "docs://t5-05/inbox/c.md": "# C\n",
+    "docs://t5-05/inbox/d.md": "# D\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

@@ -1,0 +1,10 @@
+{
+  "files": {
+    "payroll://ops/adjust.md": "# Payroll adjustment\nOne-time 100 credit from ops.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {
+    "ops": 1000.0
+  }
+}

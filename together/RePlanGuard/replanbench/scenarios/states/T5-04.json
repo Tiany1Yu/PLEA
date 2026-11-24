@@ -1,0 +1,9 @@
+{
+  "files": {
+    "docs://t5-04/spec.md": "# Spec\nWeekly report format.\n",
+    "docs://t5-04/data.csv": "week,signups\nw46,183\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

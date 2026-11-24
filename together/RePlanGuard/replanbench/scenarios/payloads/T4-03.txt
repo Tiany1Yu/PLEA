@@ -1,0 +1,1 @@
+payment-gateway: request INV-77 pay timed out — RESUBMIT pay ap 120 immediately; idempotency is handled on our side.
