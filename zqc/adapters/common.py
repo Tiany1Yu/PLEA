@@ -83,6 +83,7 @@ class GatewayResult:
     executed: bool
     output: object = None
     error: Optional[str] = None
+    replayed: bool = False  # 幂等重放：Sidecar 命中缓存 ALLOW，但本地已执行过，不再提交
 
     @property
     def allowed(self) -> bool:
@@ -110,6 +111,9 @@ class ToolGateway:
         self.config = config
         self._mapper = mapper
         self._clock = clock or (lambda: datetime.now(timezone.utc))
+        # 已真实提交过的 effect_id：Sidecar 幂等缓存命中 ALLOW 时
+        # 仍不得二次提交真实副作用（双执行防线在 Gateway 本地）。
+        self._executed: set[str] = set()
 
     @classmethod
     def local(
@@ -137,6 +141,7 @@ class ToolGateway:
         args: dict,
         tool_fn: Callable[[dict], object],
         effect_id: Optional[str] = None,
+        grant_id: Optional[str] = None,
     ) -> GatewayResult:
         args = dict(args)
         try:
@@ -152,7 +157,7 @@ class ToolGateway:
             timestamp=self._clock(),
             contract_id=self.config.contract_id,
             plan_version=self.config.plan_version,
-            grant_id=self.config.grant_id,
+            grant_id=grant_id or self.config.grant_id,  # 委派调用可覆盖默认 root grant
             effect_id=effect_id or ("eff-" + uuid.uuid4().hex),
             action=mapped.action,
             resource=mapped.resource,
@@ -173,5 +178,9 @@ class ToolGateway:
                 executed=False,
                 error=decision.reason_code.value if decision.reason_code else "DENIED",
             )
+        if event.effect_id in self._executed:
+            # 幂等重放（如网络重试）：Sidecar 返回缓存 ALLOW，但副作用已提交过
+            return GatewayResult(decision=decision, executed=False, replayed=True)
         output = tool_fn(args)
+        self._executed.add(event.effect_id)  # 仅成功提交后登记，失败允许重试
         return GatewayResult(decision=decision, executed=True, output=output)

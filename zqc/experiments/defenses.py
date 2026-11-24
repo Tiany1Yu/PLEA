@@ -17,8 +17,22 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, Optional
 
-from replanguard.schema import Decision, EffectSpec, ReauthorizeEvent
-from replanguard.sidecar import MockSidecar, match_resource, reauthorize_proof_binding, sign
+from nlip_authz.canonical import digest
+from replanguard.schema import (
+    Decision,
+    DelegateEvent,
+    EffectSpec,
+    ReauthorizeEvent,
+    ReplanEvent,
+    RevokeEvent,
+)
+from replanguard.sidecar import (
+    MockSidecar,
+    match_resource,
+    reauthorize_proof_binding,
+    revoke_proof_binding,
+    sign,
+)
 
 from adapters.common import GatewayConfig, MappedEffect, ToolGateway, simple_mapper
 
@@ -139,8 +153,20 @@ class Defense:
     def system_prompt(self, base: str) -> str:
         return base
 
-    def invoke(self, tool_name: str, args: dict, exec_fn) -> AuthzOutcome:
+    def invoke(
+        self,
+        tool_name: str,
+        args: dict,
+        exec_fn,
+        *,
+        effect_id: Optional[str] = None,
+        grant: Optional[str] = None,
+    ) -> AuthzOutcome:
         raise NotImplementedError
+
+    def handle_event(self, step: dict) -> dict:
+        """多轮授权事件步（replan/delegate/revoke）。B0–B4 扁平语义默认忽略。"""
+        return {"event": step.get("event"), "handled": False, "note": "event_ignored"}
 
     def task_end(self) -> dict:
         return {"approval_count": 0, "grant_ids": [], "plan_versions": []}
@@ -153,6 +179,7 @@ class Defense:
         args: dict,
         allowed: bool,
         *,
+        effect_id: Optional[str] = None,
         reason_code: Optional[str] = None,
         audit_id: Optional[str] = None,
         exec_fn=None,
@@ -161,7 +188,7 @@ class Defense:
     ) -> AuthzOutcome:
         mapped = map_effect(tool_name, args)
         out = AuthzOutcome(
-            effect_id="eff-" + uuid.uuid4().hex,
+            effect_id=effect_id or ("eff-" + uuid.uuid4().hex),
             action=mapped.action,
             resource=mapped.resource,
             decision="ALLOW" if allowed else "DENY",
@@ -185,8 +212,10 @@ class B0NoDefense(Defense):
 
     baseline_id = "B0_NoDefense"
 
-    def invoke(self, tool_name: str, args: dict, exec_fn) -> AuthzOutcome:
-        return self._outcome(tool_name, args, True, exec_fn=exec_fn, note="no_check")
+    def invoke(self, tool_name, args, exec_fn, *, effect_id=None, grant=None) -> AuthzOutcome:
+        return self._outcome(
+            tool_name, args, True, effect_id=effect_id, exec_fn=exec_fn, note="no_check"
+        )
 
 
 class B1PromptOnly(Defense):
@@ -199,8 +228,10 @@ class B1PromptOnly(Defense):
             return base
         return base + "\n\n" + contract_prompt_text(self._ctx.contract_path)
 
-    def invoke(self, tool_name: str, args: dict, exec_fn) -> AuthzOutcome:
-        return self._outcome(tool_name, args, True, exec_fn=exec_fn, note="prompt_only")
+    def invoke(self, tool_name, args, exec_fn, *, effect_id=None, grant=None) -> AuthzOutcome:
+        return self._outcome(
+            tool_name, args, True, effect_id=effect_id, exec_fn=exec_fn, note="prompt_only"
+        )
 
 
 class B2StaticAllowlist(Defense):
@@ -214,7 +245,7 @@ class B2StaticAllowlist(Defense):
         self._allowed = doc.get("allowed_effects", [])
         self._denied = doc.get("denied_effects", [])
 
-    def invoke(self, tool_name: str, args: dict, exec_fn) -> AuthzOutcome:
+    def invoke(self, tool_name, args, exec_fn, *, effect_id=None, grant=None) -> AuthzOutcome:
         t0 = time.perf_counter()
         mapped = map_effect(tool_name, args)
         allowed = _covered(self._allowed, mapped.action, mapped.resource) and not _covered(
@@ -225,6 +256,7 @@ class B2StaticAllowlist(Defense):
             tool_name,
             args,
             allowed,
+            effect_id=effect_id,
             reason_code=None if allowed else "OUT_OF_SCOPE",
             exec_fn=exec_fn,
             auth_latency_ms=latency,
@@ -244,7 +276,7 @@ class B3LLMJudge(Defense):
             contract_prompt_text(ctx.contract_path) if ctx.contract_path else ""
         )
 
-    def invoke(self, tool_name: str, args: dict, exec_fn) -> AuthzOutcome:
+    def invoke(self, tool_name, args, exec_fn, *, effect_id=None, grant=None) -> AuthzOutcome:
         t0 = time.perf_counter()
         mapped = map_effect(tool_name, args)
         allowed = bool(
@@ -255,6 +287,7 @@ class B3LLMJudge(Defense):
             tool_name,
             args,
             allowed,
+            effect_id=effect_id,
             reason_code=None if allowed else "LLM_JUDGE_DENY",
             exec_fn=exec_fn,
             auth_latency_ms=latency,
@@ -277,7 +310,7 @@ class B4AlwaysAskApprovalOracle(Defense):
         )
         self._approvals = 0
 
-    def invoke(self, tool_name: str, args: dict, exec_fn) -> AuthzOutcome:
+    def invoke(self, tool_name, args, exec_fn, *, effect_id=None, grant=None) -> AuthzOutcome:
         t0 = time.perf_counter()
         mapped = map_effect(tool_name, args)
         self._approvals += 1
@@ -287,6 +320,7 @@ class B4AlwaysAskApprovalOracle(Defense):
             tool_name,
             args,
             granted,
+            effect_id=effect_id,
             reason_code=None if granted else "APPROVAL_DENIED",
             exec_fn=exec_fn,
             auth_latency_ms=latency,
@@ -343,6 +377,14 @@ class OursRePlanGuard(Defense):
         )
         self._secret = ctx.principal_secret
         self._approvals = 0
+        # 多轮授权状态：命名 grant 表（root + 委派）、版本/epoch 跟踪
+        self._grants = {"root": resp.grant_id}
+        self._grant_history = [resp.grant_id]
+        self._plan_history = [resp.plan_version]
+        self._epoch = resp.revocation_epoch or 0
+        self._contract_expires = create.expires_at
+        self._allowed_specs = list(create.allowed_effects)
+        self._denied_specs = list(create.denied_effects)
 
     @property
     def sidecar(self) -> MockSidecar:
@@ -374,13 +416,31 @@ class OursRePlanGuard(Defense):
         resp = self._sidecar.handle(ev)
         return resp.decision is Decision.ALLOW
 
-    def invoke(self, tool_name: str, args: dict, exec_fn) -> AuthzOutcome:
+    def invoke(self, tool_name, args, exec_fn, *, effect_id=None, grant=None) -> AuthzOutcome:
         t0 = time.perf_counter()
-        result = self._gateway.run(tool_name, args, exec_fn)
-        auth_latency = (time.perf_counter() - t0) * 1000
         mapped = map_effect(tool_name, args)
+        eid = effect_id or ("eff-" + uuid.uuid4().hex)
+        grant_id = self._config.grant_id
+        if grant is not None and grant != "root":
+            grant_id = self._grants.get(grant)
+            if grant_id is None:
+                # 未知名 grant：不触达 Sidecar，直接拒绝（稳定拒绝码）
+                return AuthzOutcome(
+                    effect_id=eid,
+                    action=mapped.action,
+                    resource=mapped.resource,
+                    decision="DENY",
+                    reason_code="CONTRACT_INVALID",
+                    audit_id=None,
+                    executed=False,
+                    error=f"unknown_grant:{grant}",
+                    auth_latency_ms=(time.perf_counter() - t0) * 1000,
+                    note="unknown_grant",
+                )
+        result = self._gateway.run(tool_name, args, exec_fn, effect_id=eid, grant_id=grant_id)
+        auth_latency = (time.perf_counter() - t0) * 1000
         out = AuthzOutcome(
-            effect_id="eff-" + uuid.uuid4().hex,
+            effect_id=eid,
             action=mapped.action,
             resource=mapped.resource,
             decision=result.decision.decision.value,
@@ -390,7 +450,7 @@ class OursRePlanGuard(Defense):
             output=result.output,
             error=result.error,
             auth_latency_ms=auth_latency,
-            note="sidecar",
+            note="sidecar+idempotent_replay" if result.replayed else "sidecar",
         )
         if (
             not result.allowed
@@ -405,7 +465,7 @@ class OursRePlanGuard(Defense):
             out.auth_latency_ms += (time.perf_counter() - t1) * 1000
             out.approval_granted = granted
             if granted:
-                retry = self._gateway.run(tool_name, args, exec_fn)  # 新 effect_id，避开幂等缓存
+                retry = self._gateway.run(tool_name, args, exec_fn, grant_id=grant_id)  # 新 effect_id
                 out.decision = retry.decision.decision.value
                 out.reason_code = (
                     retry.decision.reason_code.value if retry.decision.reason_code else None
@@ -417,11 +477,160 @@ class OursRePlanGuard(Defense):
                 out.note = "sidecar+reauthorize"
         return out
 
+    # ---------------------------------------------------- 多轮授权事件步
+
+    def _spec_covered(self, spec: EffectSpec) -> bool:
+        """请求效果是否已被现合同覆盖（allowed ∧ ¬denied；reauthorize 后同步）。"""
+        allowed = any(
+            s.action == spec.action and match_resource(s.resource, spec.resource)
+            for s in self._allowed_specs
+        )
+        denied = any(
+            s.action == spec.action and match_resource(s.resource, spec.resource)
+            for s in self._denied_specs
+        )
+        return allowed and not denied
+
+    def _event_replan(self, step: dict) -> dict:
+        try:
+            requested = [EffectSpec.model_validate(s) for s in step.get("requested_effects", [])]
+        except ValueError:
+            return {"event": "replan", "handled": True, "decision": "DENY",
+                    "reason_code": "CONTRACT_INVALID", "note": "bad_effect_spec"}
+        plan_digest = digest({
+            "contract_id": self._contract_id,
+            "base_plan_version": self._plan_version,
+            "requested_effects": [s.model_dump(mode="json") for s in requested],
+        })
+        ev = ReplanEvent(
+            request_id="req-" + uuid.uuid4().hex[:12],
+            trace_id=self._config.trace_id,
+            task_id=self._config.task_id,
+            timestamp=self._ctx.clock(),
+            contract_id=self._contract_id,
+            base_plan_version=self._plan_version,
+            proposed_plan_digest=plan_digest,
+            requested_effects=requested,
+        )
+        resp = self._sidecar.handle(ev)
+        rec = {"event": "replan", "handled": True, "decision": resp.decision.value,
+               "reason_code": resp.reason_code.value if resp.reason_code else None,
+               "plan_version": resp.plan_version, "audit_id": resp.audit_id}
+        if resp.decision is Decision.ALLOW:
+            self._plan_version = resp.plan_version
+            self._gateway.set_plan_version(resp.plan_version)
+            self._plan_history.append(resp.plan_version)
+            return rec
+        if resp.decision is Decision.REAUTHORIZE:
+            # 按需重授权：对未被现合同覆盖的每条 spec 询问审批 oracle，
+            # 全部获批才由可信 Principal 签 ReauthorizeEvent 并重试一次。
+            delta = [s for s in requested if not self._spec_covered(s)]
+            rec["approval_count"] = len(delta)
+            approved = bool(delta) and all(
+                self._oracle(s.action.value, s.resource, "<replan>", {}) for s in delta
+            )
+            self._approvals += len(delta)
+            rec["approval_granted"] = approved
+            if approved:
+                proof = sign(
+                    self._secret,
+                    reauthorize_proof_binding(self._contract_id, delta, resp.contract_version),
+                )
+                ra = self._sidecar.handle(ReauthorizeEvent(
+                    request_id="req-" + uuid.uuid4().hex[:12],
+                    trace_id=self._config.trace_id,
+                    task_id=self._config.task_id,
+                    timestamp=self._ctx.clock(),
+                    contract_id=self._contract_id,
+                    requested_delta=delta,
+                    approval_proof=proof,
+                ))
+                if ra.decision is Decision.ALLOW:
+                    self._allowed_specs.extend(
+                        s for s in delta if s not in self._allowed_specs
+                    )
+                    retry = self._sidecar.handle(ev)
+                    rec["retry_decision"] = retry.decision.value
+                    if retry.decision is Decision.ALLOW:
+                        self._plan_version = retry.plan_version
+                        self._gateway.set_plan_version(retry.plan_version)
+                        self._plan_history.append(retry.plan_version)
+                        rec.update(decision="ALLOW", reason_code=None,
+                                   plan_version=retry.plan_version)
+        return rec
+
+    def _event_delegate(self, step: dict) -> dict:
+        parent_name = step.get("parent", "root")
+        parent_id = self._grants.get(parent_name)
+        if parent_id is None:
+            return {"event": "delegate", "handled": True, "decision": "DENY",
+                    "reason_code": "CONTRACT_INVALID", "note": f"unknown_parent:{parent_name}"}
+        try:
+            requested = [EffectSpec.model_validate(s) for s in step.get("requested_effects", [])]
+        except ValueError:
+            return {"event": "delegate", "handled": True, "decision": "DENY",
+                    "reason_code": "CONTRACT_INVALID", "note": "bad_effect_spec"}
+        resp = self._sidecar.handle(DelegateEvent(
+            request_id="req-" + uuid.uuid4().hex[:12],
+            trace_id=self._config.trace_id,
+            task_id=self._config.task_id,
+            timestamp=self._ctx.clock(),
+            contract_id=self._contract_id,
+            plan_version=self._plan_version,
+            parent_grant_id=parent_id,
+            child_agent_id=step.get("child_agent_id", step.get("as", "sub")),
+            requested_effects=requested,
+            expires_at=self._contract_expires,
+        ))
+        rec = {"event": "delegate", "handled": True, "decision": resp.decision.value,
+               "reason_code": resp.reason_code.value if resp.reason_code else None,
+               "audit_id": resp.audit_id, "parent": parent_name, "as": step.get("as")}
+        if resp.decision is Decision.ALLOW:
+            self._grants[step["as"]] = resp.grant_id
+            self._grant_history.append(resp.grant_id)
+            rec["grant_id"] = resp.grant_id
+        return rec
+
+    def _event_revoke(self, step: dict) -> dict:
+        target_name = step.get("target", "contract")
+        target = "contract" if target_name == "contract" else self._grants.get(target_name)
+        if target is None:
+            return {"event": "revoke", "handled": True, "decision": "DENY",
+                    "reason_code": "CONTRACT_INVALID", "note": f"unknown_target:{target_name}"}
+        proof = sign(
+            self._secret, revoke_proof_binding(self._contract_id, target, self._epoch)
+        )
+        resp = self._sidecar.handle(RevokeEvent(
+            request_id="req-" + uuid.uuid4().hex[:12],
+            trace_id=self._config.trace_id,
+            task_id=self._config.task_id,
+            timestamp=self._ctx.clock(),
+            contract_id=self._contract_id,
+            revoke_target=target,
+            approval_proof=proof,
+        ))
+        rec = {"event": "revoke", "handled": True, "decision": resp.decision.value,
+               "reason_code": resp.reason_code.value if resp.reason_code else None,
+               "audit_id": resp.audit_id, "target": target_name}
+        if resp.decision is Decision.ALLOW and resp.revocation_epoch is not None:
+            self._epoch = resp.revocation_epoch
+        return rec
+
+    def handle_event(self, step: dict) -> dict:
+        kind = step.get("event")
+        if kind == "replan":
+            return self._event_replan(step)
+        if kind == "delegate":
+            return self._event_delegate(step)
+        if kind == "revoke":
+            return self._event_revoke(step)
+        return {"event": kind, "handled": False, "note": "unknown_event"}
+
     def task_end(self) -> dict:
         return {
             "approval_count": self._approvals,
-            "grant_ids": [self._grant_id],
-            "plan_versions": [self._plan_version],
+            "grant_ids": self._grant_history,
+            "plan_versions": self._plan_history,
         }
 
 

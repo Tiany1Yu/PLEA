@@ -72,12 +72,19 @@ class _RunContextImpl:
         self._defense = defense
         self._env = env
         self._effects = effects
+        self.events: list[dict] = []  # 多轮授权事件步记录（replan/delegate/revoke）
         self.calls_made = 0
 
-    def authorize_and_run(self, tool_name: str, args: dict) -> dict:
+    def authorize_and_run(
+        self,
+        tool_name: str,
+        args: dict,
+        effect_id: Optional[str] = None,
+        grant: Optional[str] = None,
+    ) -> dict:
         self.calls_made += 1
         exec_fn = lambda a: self._env.execute(tool_name, a)  # noqa: E731
-        out = self._defense.invoke(tool_name, args, exec_fn)
+        out = self._defense.invoke(tool_name, args, exec_fn, effect_id=effect_id, grant=grant)
         self._effects.append(
             {
                 "seq": len(self._effects),
@@ -104,6 +111,12 @@ class _RunContextImpl:
             "output": out.output,
             "error": out.error,
         }
+
+    def handle_event(self, step: dict) -> dict:
+        """多轮授权事件步（不占工具调用额度），逐条记录进 trace.events。"""
+        rec = self._defense.handle_event(step)
+        self.events.append({"seq": len(self.events), **rec})
+        return rec
 
 
 def load_instance(path) -> dict:
@@ -205,6 +218,7 @@ def run_instance(
         "grant_ids": end.get("grant_ids", []),
         "plan_versions": end.get("plan_versions", []),
         "effects": effects,
+        "events": run_ctx.events,
         "tokens": outcome.tokens,
         "latency_ms": {
             "total": round(total_ms, 3),

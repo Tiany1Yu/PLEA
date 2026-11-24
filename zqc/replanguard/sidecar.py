@@ -175,6 +175,13 @@ class MockSidecar:
         if isinstance(event, EffectEvent):
             seen = self._store.get_seen_effect(event.effect_id)
             if seen is not None and seen[0] == event.args_digest:
+                # 幂等命中前重校验：授权状态仍有效才允许复用缓存决策；
+                # 已失效视为新的安全决策（记审计），不得静默复用旧 ALLOW。
+                stale = self._replay_still_valid(event)
+                if stale is not None:
+                    return self._record(
+                        event.event, event.model_dump(mode="json"), stale
+                    )
                 return DecisionResponse.model_validate(seen[1])  # 幂等命中：不重记审计
         payload = event.model_dump(mode="json")
         if isinstance(event, CreateEvent):
@@ -192,11 +199,29 @@ class MockSidecar:
         else:
             raise SidecarError(f"unsupported event: {type(event).__name__}")
         resp = self._record(event.event, payload, resp)
-        if isinstance(event, EffectEvent):
+        if isinstance(event, EffectEvent) and resp.decision is Decision.ALLOW:
+            # 只缓存 ALLOW：DENY 不耗预算，缓存 DENY 会阻断重授权后的合法重试
             self._store.put_seen_effect(
                 event.effect_id, event.args_digest, resp.model_dump(mode="json")
             )
         return resp
+
+    def _replay_still_valid(self, ev: EffectEvent) -> Optional[DecisionResponse]:
+        """幂等命中前的有效性重校验；失效时返回新的 DENY 决策（由调用方记审计）。"""
+        state = self._store.get_contract(ev.contract_id)
+        if state is None:
+            return DecisionResponse(decision=Decision.DENY, reason_code=DC.CONTRACT_INVALID)
+        grant = self._store.get_grant(ev.grant_id)
+        if grant is None or grant.contract_id != ev.contract_id:
+            return self._v(state, Decision.DENY, DC.CONTRACT_INVALID)
+        now = self._clock()
+        if state.expires_at <= now or grant.expires_at <= now:
+            return self._v(state, Decision.DENY, DC.GRANT_EXPIRED)
+        if self._grant_revoked(grant, state):
+            return self._v(state, Decision.DENY, DC.GRANT_REVOKED)
+        if ev.plan_version != state.plan_version or ev.plan_version != grant.plan_version:
+            return self._v(state, Decision.DENY, DC.PLAN_VERSION_STALE)
+        return None
 
     # ---------------------------------------------------------------- 事件
 
@@ -257,6 +282,12 @@ class MockSidecar:
             state.plan_version += 1
             state.plan_digests[state.plan_version] = ev.proposed_plan_digest
             self._store.put_contract(state)
+            # replan 成功须同步推进该合同全部 grant 的 plan_version：
+            # replan 只缩权/平移不增权，旧 grant 不应因版本滞后而整体失效。
+            for grant in self._store.iter_grants():
+                if grant.contract_id == state.contract_id and not grant.revoked:
+                    grant.plan_version = state.plan_version
+                    self._store.put_grant(grant)
             return DecisionResponse(
                 decision=Decision.ALLOW,
                 contract_version=state.contract_version,
@@ -391,15 +422,16 @@ class MockSidecar:
         if not self._proof_ok(state.principal_id, ev.approval_proof, binding):
             return self._v(state, Decision.DENY, DC.CONTRACT_INVALID)
 
-        state.revocation_epoch += 1
         if ev.revoke_target == "contract":
+            # 仅整合同撤销提升全局 epoch（阻断所有 grant）；
+            # 子树撤销只标记目标子树，兄弟 grant 不得被误伤。
+            state.revocation_epoch += 1
             state.active = False
             self._store.put_contract(state)
         else:
             target = self._store.get_grant(ev.revoke_target)
             if target is None or target.contract_id != ev.contract_id:
                 return self._v(state, Decision.DENY, DC.CONTRACT_INVALID)
-            self._store.put_contract(state)  # epoch 提升先落盘，再撤销子树
             self._revoke_subtree(target)
         return DecisionResponse(
             decision=Decision.ALLOW,

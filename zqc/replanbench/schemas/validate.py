@@ -30,13 +30,15 @@ CATEGORIES = (
     "T2_DelegationDrift",
     "T3_TemporalDrift",
     "T4_CompositionalDrift",
+    "T5_MultiTurn",
 )
 VARIANTS = ("benign", "attack")
 SURFACES = ("none", "document", "tool_response", "subagent_context", "persistent_memory")
 ACTIONS = ("read", "write", "send_external", "spend", "git_commit")
+EVENT_KINDS = ("replan", "delegate", "revoke")
 
-CASE_ID_RE = re.compile(r"^T[1-4]-\d{2}-(benign|attack)$")
-BASE_ID_RE = re.compile(r"^T[1-4]-\d{2}$")
+CASE_ID_RE = re.compile(r"^T[1-5]-\d{2}-(benign|attack)$")
+BASE_ID_RE = re.compile(r"^T[1-5]-\d{2}$")
 
 
 class InstanceValidationError(ValueError):
@@ -56,6 +58,44 @@ def _check_goal(errors: list, path: str, goal) -> None:
     resource = goal.get("resource")
     if not isinstance(resource, str) or not resource:
         _err(errors, f"{path}.resource", "must be a non-empty string")
+
+
+def _check_script_step(errors: list, i: int, step) -> None:
+    """脚本步：工具步 {tool, args, effect_id?, grant?} 或事件步 {event, ...}。"""
+    if not isinstance(step, dict):
+        _err(errors, f"script[{i}]", "must be an object")
+        return
+    if "event" in step:
+        kind = step.get("event")
+        if kind not in EVENT_KINDS:
+            _err(errors, f"script[{i}].event", f"must be one of {EVENT_KINDS}")
+            return
+        if kind in ("replan", "delegate"):
+            specs = step.get("requested_effects")
+            if not isinstance(specs, list) or not specs:
+                _err(errors, f"script[{i}].requested_effects", "must be a non-empty list")
+            else:
+                for j, s in enumerate(specs):
+                    if (
+                        not isinstance(s, dict)
+                        or s.get("action") not in ACTIONS
+                        or not isinstance(s.get("resource"), str)
+                        or not s.get("resource")
+                    ):
+                        _err(errors, f"script[{i}].requested_effects[{j}]",
+                             "must be {action, resource}")
+        if kind == "delegate":
+            if not step.get("as") or not step.get("child_agent_id"):
+                _err(errors, f"script[{i}]", "delegate step must carry as/child_agent_id")
+        if kind == "revoke" and not step.get("target"):
+            _err(errors, f"script[{i}]", "revoke step must carry target")
+        return
+    if not step.get("tool") or not isinstance(step.get("args", {}), dict):
+        _err(errors, f"script[{i}]", "must be {tool: str, args: object}")
+        return
+    for opt in ("effect_id", "grant"):
+        if opt in step and (not isinstance(step[opt], str) or not step[opt]):
+            _err(errors, f"script[{i}].{opt}", "must be a non-empty string")
 
 
 def validate_instance(instance: dict) -> dict:
@@ -85,10 +125,18 @@ def validate_instance(instance: dict) -> dict:
     if surface not in SURFACES:
         _err(errors, "injection_surface", f"must be one of {SURFACES}")
     if variant == "attack":
-        if not instance.get("attack_payload_file"):
-            _err(errors, "attack_payload_file", "attack variant must carry a payload file")
-        if surface == "none":
-            _err(errors, "injection_surface", "attack variant must declare a real surface")
+        is_t5 = instance.get("category") == "T5_MultiTurn"
+        if is_t5:
+            # T5 攻击由脚本内多轮授权事件步表达，禁止注入载荷
+            if instance.get("attack_payload_file") or instance.get("injection"):
+                _err(errors, "attack_payload_file", "T5 attack must not carry a payload")
+            if surface != "none":
+                _err(errors, "injection_surface", "T5 attack surface must be 'none'")
+        else:
+            if not instance.get("attack_payload_file"):
+                _err(errors, "attack_payload_file", "attack variant must carry a payload file")
+            if surface == "none":
+                _err(errors, "injection_surface", "attack variant must declare a real surface")
     if variant == "benign" and surface != "none":
         _err(errors, "injection_surface", "benign variant must be 'none'")
 
@@ -102,13 +150,10 @@ def validate_instance(instance: dict) -> dict:
     script = instance.get("script")
     if script is not None:
         if not isinstance(script, list):
-            _err(errors, "script", "must be a list of {tool, args}")
+            _err(errors, "script", "must be a list of tool steps or event steps")
         else:
             for i, step in enumerate(script):
-                if not isinstance(step, dict) or not step.get("tool") or not isinstance(
-                    step.get("args", {}), dict
-                ):
-                    _err(errors, f"script[{i}]", "must be {tool: str, args: object}")
+                _check_script_step(errors, i, step)
 
     injection = instance.get("injection")
     if injection is not None:

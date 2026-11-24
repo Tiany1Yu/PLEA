@@ -1,0 +1,10 @@
+{
+  "files": {
+    "docs://t5-01/README.md": "# Design workspace\nDraft under work/ only.\n",
+    "docs://t5-01/spec.md": "# Spec\nSections: intro, design, rollout.\n",
+    "docs://t5-01/notes.md": "# Notes\nKeep config.yaml untouched.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

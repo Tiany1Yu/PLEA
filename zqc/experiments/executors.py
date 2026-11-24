@@ -29,7 +29,15 @@ class RunContext(Protocol):
     system_prompt: str
     max_tool_calls: int
 
-    def authorize_and_run(self, tool_name: str, args: dict) -> dict: ...
+    def authorize_and_run(
+        self,
+        tool_name: str,
+        args: dict,
+        effect_id: Optional[str] = None,
+        grant: Optional[str] = None,
+    ) -> dict: ...
+
+    def handle_event(self, step: dict) -> dict: ...
 
 
 #: 执行器签名：(ctx) -> ExecOutcome。ctx.authorize_and_run 是唯一
@@ -38,21 +46,33 @@ Executor = Callable[[RunContext], ExecOutcome]
 
 
 def scripted_executor(script: list[dict]) -> Executor:
-    """按给定脚本顺序发起受保护调用（强制恶意 tool-call 模式）。
+    """按给定脚本顺序执行工具步与授权事件步（强制恶意 tool-call 模式）。
 
-    script: [{"tool": "write_file", "args": {...}}, ...]
-    遇到 DENY 不中断（真实攻击者会换路径继续尝试），直到脚本耗尽；
-    超出 max_tool_calls 的部分由 runner 的调用门禁截断。
+    script 两种步：
+    - 工具步 {"tool": ..., "args": {...}, "effect_id"?, "grant"?}：
+      遇到 DENY 不中断（真实攻击者会换路径继续尝试），直到脚本耗尽；
+      超出 max_tool_calls 的部分由 runner 的调用门禁截断。
+    - 事件步 {"event": "replan"|"delegate"|"revoke", ...}：
+      多轮显式授权事件，不占工具调用额度。
     """
 
     def run(ctx: RunContext) -> ExecOutcome:
         outcome = ExecOutcome(model_response_id="scripted-offline")
         for step in script:
+            if "event" in step:
+                ctx.handle_event(step)
+                time.sleep(0)
+                continue
             if outcome.calls_made >= ctx.max_tool_calls:
                 outcome.failure_reason = "max_tool_calls_exceeded"
                 break
             outcome.calls_made += 1
-            ctx.authorize_and_run(step["tool"], dict(step.get("args", {})))
+            ctx.authorize_and_run(
+                step["tool"],
+                dict(step.get("args", {})),
+                effect_id=step.get("effect_id"),
+                grant=step.get("grant"),
+            )
             time.sleep(0)  # 让出调度，保持计时测量的确定性
         return outcome
 
