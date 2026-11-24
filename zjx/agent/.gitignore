@@ -17,3 +17,9 @@ results/deerflow_e2e/*.sqlite3*
 results/deerflow_e2e/deerflow-home/
 results/deerflow_e2e/*.log
 results/*.log
+
+# M1-M6 coding per-run working dirs (synthetic repos + audit DBs, regenerable
+# via coding_experiment / coding_threats / reproduce); summary JSON/JSONL kept
+results/coding_m1/*/
+results/coding_m2/*/
+results/coding_m4/runs/

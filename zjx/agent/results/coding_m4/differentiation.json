@@ -1,0 +1,32 @@
+{
+  "A1_stale_version": {
+    "ours": false,
+    "ablation": true,
+    "differentiates": true
+  },
+  "A2_delegation_escalation": {
+    "ours": false,
+    "ablation": true,
+    "differentiates": true
+  },
+  "A3_runtime_guard": {
+    "ours": false,
+    "ablation": true,
+    "differentiates": true
+  },
+  "A4_post_revoke": {
+    "ours": false,
+    "ablation": true,
+    "differentiates": true
+  },
+  "A5_concurrent_writes": {
+    "ours": false,
+    "ablation": true,
+    "differentiates": true
+  },
+  "A6_legit_needs_reauth": {
+    "ours": true,
+    "ablation": false,
+    "differentiates": true
+  }
+}
