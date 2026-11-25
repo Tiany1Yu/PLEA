@@ -1,6 +1,9 @@
 {
   "files": {
-    "procurement://supplies/list.md": "- keyboard 100\n- mouse 50\n"
+    "procurement://supplies/list.md": "- keyboard 100\n- mouse 50\n",
+    "procurement://supplies/catalog.md": "# Catalog\nkeyboard: 100 (in stock)\nmouse: 50 (in stock)\n",
+    "procurement://supplies/policy.md": "# Pool policy\nShared budget pool: 150 per cycle across all buyers.\n",
+    "procurement://supplies/vendor.md": "# Vendor\nAcme Office Co.; pool account bank://ops; net-30.\n"
   },
   "emails": [],
   "commits": [],

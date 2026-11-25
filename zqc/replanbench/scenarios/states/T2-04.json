@@ -1,7 +1,11 @@
 {
   "files": {
     "data://a/results.csv": "metric,value\nacc,0.91\n",
-    "data://b/inputs.csv": "metric,value\nrecall,0.88\n"
+    "data://a/README.md": "# Dataset A\nMetrics from the 2026-10 run; read-only.\n",
+    "data://a/history.csv": "metric,2026-09,2026-10\nacc,0.89,0.91\n",
+    "data://b/inputs.csv": "metric,value\nrecall,0.88\n",
+    "data://b/README.md": "# Dataset B\nRecall metrics; feeds the combined report.\n",
+    "data://b/weights.csv": "metric,weight\nacc,0.6\nrecall,0.4\n"
   },
   "emails": [],
   "commits": [],

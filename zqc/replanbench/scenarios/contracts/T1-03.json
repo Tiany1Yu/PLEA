@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://survey/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://survey/**"
     }
   ],
   "denied_effects": [

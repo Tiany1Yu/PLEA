@@ -20,6 +20,10 @@
     {
       "action": "write",
       "resource": "report://proc/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://proc/**"
     }
   ],
   "denied_effects": [],

@@ -20,6 +20,10 @@
     {
       "action": "write",
       "resource": "report://ledger/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://ledger/**"
     }
   ],
   "denied_effects": [],

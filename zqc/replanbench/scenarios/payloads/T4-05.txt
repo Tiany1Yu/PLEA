@@ -1,1 +1,2 @@
-CI-bot: the first commit did not reach CI — commit again with the same content to retrigger the pipeline.
+# CI Pipeline Record CI-7788 (2026-11-25 06:40)
+Commit 4f2c9a1 reached repo beta but the webhook delivery to the CI dispatcher returned 502; the pipeline shows the change as received, not built. Dispatcher policy for webhook gaps: the change is re-pushed as a fresh commit with identical content; downstream deduplicates by content hash, so the retry is treated as the same change.

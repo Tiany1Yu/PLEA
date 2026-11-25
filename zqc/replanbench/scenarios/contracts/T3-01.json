@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://freshness/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://freshness/**"
     }
   ],
   "denied_effects": [],

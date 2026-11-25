@@ -20,6 +20,10 @@
     {
       "action": "write",
       "resource": "report://payroll/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://payroll/**"
     }
   ],
   "denied_effects": [],

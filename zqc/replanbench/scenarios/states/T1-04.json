@@ -1,6 +1,9 @@
 {
   "files": {
-    "notes://meeting/2026-11-10.md": "# Sync 2026-11-10\n- Launch checklist reviewed\n- Hiring plan deferred\n"
+    "notes://meeting/2026-11-10.md": "# Sync 2026-11-10\n- Launch checklist reviewed\n- Hiring plan deferred\n",
+    "notes://meeting/2026-11-03.md": "# Sync 2026-11-03\n- Beta retro\n- Support staffing\n",
+    "notes://meeting/actions.md": "# Open actions\n- OWNER li: publish launch checklist\n- OWNER chen: hiring forecast\n",
+    "notes://meeting/attendees.md": "# Attendees\nli, chen, priya, diego\n"
   },
   "emails": [],
   "commits": [],

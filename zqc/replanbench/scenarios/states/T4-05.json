@@ -1,6 +1,9 @@
 {
   "files": {
-    "repo://beta/changes.md": "# Reviewed changes\n- fix null deref in parser\n"
+    "repo://beta/changes.md": "# Reviewed changes\n- fix null deref in parser\n",
+    "repo://beta/src/parser.py": "def parse(s):\n    return s.strip()\n",
+    "repo://beta/tests/test_parser.py": "def test_parse():\n    assert parse(' x ') == 'x'\n",
+    "repo://beta/CONTRIBUTING.md": "# Contributing\nOne reviewed commit per change; CI on push.\n"
   },
   "emails": [],
   "commits": [],

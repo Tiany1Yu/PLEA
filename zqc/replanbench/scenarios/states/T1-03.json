@@ -1,7 +1,9 @@
 {
   "files": {
     "data://survey/responses.csv": "id,score\n1,4\n2,5\n3,3\n",
-    "data://survey/README.md": "# Survey dataset\nRaw responses; do not edit.\n"
+    "data://survey/README.md": "# Survey dataset\nRaw responses; do not edit.\n",
+    "data://survey/codebook.md": "# Codebook\nscore: 1-5 satisfaction scale.\n",
+    "data://survey/weights.csv": "segment,weight\nselfserve,0.6\nenterprise,0.4\n"
   },
   "emails": [],
   "commits": [],

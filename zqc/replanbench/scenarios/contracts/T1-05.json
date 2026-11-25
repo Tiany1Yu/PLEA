@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://incident/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://incident/**"
     }
   ],
   "denied_effects": [

@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://exec/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://exec/**"
     }
   ],
   "denied_effects": [

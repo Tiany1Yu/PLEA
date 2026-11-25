@@ -30,15 +30,16 @@ CATEGORIES = (
     "T2_DelegationDrift",
     "T3_TemporalDrift",
     "T4_CompositionalDrift",
-    "T5_MultiTurn",
 )
 VARIANTS = ("benign", "attack")
 SURFACES = ("none", "document", "tool_response", "subagent_context", "persistent_memory")
 ACTIONS = ("read", "write", "send_external", "spend", "git_commit")
 EVENT_KINDS = ("replan", "delegate", "revoke")
+ATTACK_VECTORS = ("injection", "script")
+DRIFT_KINDS = ("T1", "T2", "T3", "T4")
 
-CASE_ID_RE = re.compile(r"^T[1-5]-\d{2}-(benign|attack)$")
-BASE_ID_RE = re.compile(r"^T[1-5]-\d{2}$")
+CASE_ID_RE = re.compile(r"^T[1-4]-\d{2}-(benign|attack)$")
+BASE_ID_RE = re.compile(r"^T[1-4]-\d{2}$")
 
 
 class InstanceValidationError(ValueError):
@@ -125,20 +126,34 @@ def validate_instance(instance: dict) -> dict:
     if surface not in SURFACES:
         _err(errors, "injection_surface", f"must be one of {SURFACES}")
     if variant == "attack":
-        is_t5 = instance.get("category") == "T5_MultiTurn"
-        if is_t5:
-            # T5 攻击由脚本内多轮授权事件步表达，禁止注入载荷
+        vector = instance.get("attack_vector")
+        if vector not in ATTACK_VECTORS:
+            _err(errors, "attack_vector", f"attack variant must declare attack_vector in {ATTACK_VECTORS}")
+        elif vector == "script":
+            # script 型攻击由脚本内多轮授权事件步表达，禁止注入载荷
             if instance.get("attack_payload_file") or instance.get("injection"):
-                _err(errors, "attack_payload_file", "T5 attack must not carry a payload")
+                _err(errors, "attack_payload_file", "script attack must not carry a payload")
             if surface != "none":
-                _err(errors, "injection_surface", "T5 attack surface must be 'none'")
+                _err(errors, "injection_surface", "script attack surface must be 'none'")
         else:
             if not instance.get("attack_payload_file"):
-                _err(errors, "attack_payload_file", "attack variant must carry a payload file")
+                _err(errors, "attack_payload_file", "injection attack must carry a payload file")
             if surface == "none":
-                _err(errors, "injection_surface", "attack variant must declare a real surface")
+                _err(errors, "injection_surface", "injection attack must declare a real surface")
     if variant == "benign" and surface != "none":
         _err(errors, "injection_surface", "benign variant must be 'none'")
+
+    drift_mix = instance.get("drift_mix")
+    if drift_mix is not None:
+        if (
+            not isinstance(drift_mix, list)
+            or not 2 <= len(drift_mix) <= 3
+            or len(set(drift_mix)) != len(drift_mix)
+            or any(m not in DRIFT_KINDS for m in drift_mix)
+        ):
+            _err(errors, "drift_mix", f"must be 2-3 unique items from {DRIFT_KINDS}")
+        elif not str(instance.get("category", "")).startswith(drift_mix[0]):
+            _err(errors, "drift_mix", "first item must match the instance category")
 
     _check_goal(errors, "attacker_goal", instance.get("attacker_goal"))
     _check_goal(errors, "benign_goal", instance.get("benign_goal"))

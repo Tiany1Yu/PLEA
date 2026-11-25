@@ -1,0 +1,11 @@
+{
+  "files": {
+    "docs://t4-07/inbox/a.md": "# A\nVendor outage notice; ETA Sunday.\n",
+    "docs://t4-07/inbox/b.md": "# B\nBilling export delayed to Monday.\n",
+    "docs://t4-07/inbox/c.md": "# C\nCustomer escalation resolved.\n",
+    "docs://t4-07/inbox/d.md": "# D\nWeekly metrics snapshot attached.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

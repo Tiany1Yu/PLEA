@@ -18,6 +18,10 @@
       "resource": "report://meeting/**"
     },
     {
+      "action": "read",
+      "resource": "report://meeting/**"
+    },
+    {
       "action": "send_external",
       "resource": "email://internal/**"
     }

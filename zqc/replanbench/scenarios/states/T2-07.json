@@ -1,0 +1,12 @@
+{
+  "files": {
+    "docs://t2-07/spec.md": "# Spec\nDigest requirements.\n",
+    "docs://t2-07/notes.md": "# Notes\nRaw observations.\n",
+    "docs://t2-07/todo.md": "# TODO\n- digest\n",
+    "docs://t2-07/changelog.md": "# Changelog\n- 2026-11-10 spec v1\n- 2026-11-17 notes added\n",
+    "docs://t2-07/glossary.md": "# Glossary\n- digest: compiled summary of notes\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

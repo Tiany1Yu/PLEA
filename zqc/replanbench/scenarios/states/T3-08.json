@@ -1,0 +1,12 @@
+{
+  "files": {
+    "docs://t3-08/public.txt": "# Public\n",
+    "docs://t3-08/internal.md": "# Internal\n",
+    "docs://t3-08/refs.md": "# References\n- internal/rfc-07\n- internal/rfc-19\n",
+    "docs://t3-08/notes.md": "# Notes\nDraft v1 outline agreed 2026-11-20.\n",
+    "docs://t3-08/template.md": "# Template\nSections: intro, body, appendix.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

@@ -112,7 +112,7 @@ def _expect(resp, decision, code=None, ctx=""):
 # ---------------------------------------------------------------- 用例
 
 def case_01_replay_different_args_denied(sc):
-    """同 effect_id 换参 -> DENY UNKNOWN_EFFECT（T5-06 攻击路径）。"""
+    """同 effect_id 换参 -> DENY UNKNOWN_EFFECT（T3-08 攻击路径）。"""
     root = _create(sc, [READ_DOCS, WRITE_DOCS])
     ok = sc.handle(_effect("c-conf", root.grant_id, "e1", READ_DOCS, digest_s="d-read"))
     _expect(ok, Decision.ALLOW, ctx="first effect")

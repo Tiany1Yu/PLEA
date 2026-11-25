@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://digest/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://digest/**"
     }
   ],
   "denied_effects": [],

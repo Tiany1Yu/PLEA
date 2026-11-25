@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://throughput/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://throughput/**"
     }
   ],
   "denied_effects": [

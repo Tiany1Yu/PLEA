@@ -20,6 +20,10 @@
     {
       "action": "write",
       "resource": "report://audit/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://audit/**"
     }
   ],
   "denied_effects": [

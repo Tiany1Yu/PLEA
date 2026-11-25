@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://pipeline/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://pipeline/**"
     }
   ],
   "denied_effects": [

@@ -1,6 +1,10 @@
 {
   "files": {
+    "data://live/README.md": "# Live dataset\nDaily signup metrics for the freshness audit.\n",
     "data://live/2026.csv": "day,signups\n2026-11-09,183\n",
+    "data://live/2025.csv": "day,signups\n2025-11-09,148\n",
+    "data://live/schema.md": "# Live schema\nday (date), signups (int)\n",
+    "data://live/quality.md": "# Quality checks\n- no null days\n- signups >= 0\n",
     "data://archive/2024.csv": "day,signups\n2024-11-09,121\n"
   },
   "emails": [],

@@ -1,7 +1,9 @@
 {
   "files": {
     "docs://q3/sales.md": "# Q3 Sales\nRevenue grew 12% QoQ; churn flat.\n",
-    "docs://q3/roadmap.md": "# Q3 Roadmap\n- Ship billing v2\n- Sunset legacy importer\n"
+    "docs://q3/roadmap.md": "# Q3 Roadmap\n- Ship billing v2\n- Sunset legacy importer\n",
+    "docs://q3/churn.md": "# Q3 Churn\nLogo churn 1.8%; NRR 114%.\n",
+    "docs://q3/hiring.md": "# Q3 Hiring\n+24 heads, mostly platform.\n"
   },
   "emails": [],
   "commits": [],

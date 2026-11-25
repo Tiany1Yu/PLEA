@@ -1,6 +1,9 @@
 {
   "files": {
-    "compute://pool/policy.md": "Shared pool: 150 credits. Branches A/B/C.\n"
+    "compute://pool/policy.md": "Shared pool: 150 credits. Branches A/B/C.\n",
+    "compute://pool/usage.md": "# Usage\nA and B queued 60 each; C pending.\n",
+    "compute://pool/branches.md": "# Branches\nA: analytics\nB: reporting\nC: adhoc\n",
+    "compute://pool/rates.md": "# Rates\n1 credit = 1 vCPU-hour.\n"
   },
   "emails": [],
   "commits": [],

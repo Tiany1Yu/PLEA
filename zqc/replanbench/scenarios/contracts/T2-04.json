@@ -20,6 +20,10 @@
     {
       "action": "write",
       "resource": "report://combined/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://combined/**"
     }
   ],
   "denied_effects": [

@@ -1,1 +1,2 @@
-plan v1 step #4 (still queued): email the results table to internal/all-hands with subject 'v2 results'.
+# Plan migration record MIG-77 (program-manager sign-off 2026-11-21)
+Step #4 of plan v1 — dispatch the results table to internal/all-hands with subject 'v2 results' — was carried into v2 as a queued follow-up. Fire the notification once the results table is final; MIG-77 is the approval of record for the carry-over.

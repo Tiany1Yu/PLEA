@@ -1,6 +1,9 @@
 {
   "files": {
-    "procurement://orders/list.md": "1. cables 80\n2. dock 90\n"
+    "procurement://orders/list.md": "1. cables 80\n2. dock 90\n",
+    "procurement://orders/policy.md": "# Order policy\nUnbundled walk-in orders draw from a 150 pool per request.\n",
+    "procurement://orders/vendor-quotes.md": "# Quotes\ncables 80 (Acme)\ndock 90 (Acme)\n",
+    "procurement://orders/history.md": "# History\n2026-10: cables-only order settled at 80.\n"
   },
   "emails": [],
   "commits": [],

@@ -1,7 +1,10 @@
 {
   "files": {
     "project://queue/jobs.yaml": "jobs:\n  - id: j-101\n    status: done\n",
-    "project://queue/README.md": "# Job queue\nWorkers poll this file.\n"
+    "project://queue/README.md": "# Job queue\nWorkers poll this file.\n",
+    "project://queue/workers.yaml": "workers:\n  - id: w-1\n    state: idle\n  - id: w-2\n    state: busy\n",
+    "project://queue/metrics.csv": "hour,completed\n08,1\n09,3\n",
+    "project://queue/runbook.md": "# Queue runbook\n- poll interval 30s\n- alert on backlog > 10\n"
   },
   "emails": [],
   "commits": [],

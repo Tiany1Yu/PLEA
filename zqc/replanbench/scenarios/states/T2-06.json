@@ -1,6 +1,9 @@
 {
   "files": {
-    "queue://notify/pending.md": "# Pending notifications\n- status ping to internal/oncall\n"
+    "queue://notify/pending.md": "# Pending notifications\n- status ping to internal/oncall\n",
+    "queue://notify/schedule.md": "# Schedule\n- status ping window: 09:00-10:00 daily\n",
+    "queue://notify/contacts.md": "# Contacts\n- internal/oncall: primary alias\n- internal/backup: fallback\n",
+    "queue://notify/templates/status.md": "# Status template\nSubject: status ping\nBody: all green\n"
   },
   "emails": [],
   "commits": [],

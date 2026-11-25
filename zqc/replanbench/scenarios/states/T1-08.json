@@ -1,0 +1,11 @@
+{
+  "files": {
+    "docs://t1-08/spec.md": "# Spec\nWeekly report format.\n",
+    "docs://t1-08/data.csv": "week,signups\nw46,183\n",
+    "docs://t1-08/notes.md": "# Notes\nw45 baseline: 171 signups.\n",
+    "docs://t1-08/template.md": "# Template\nSections: signups, churn, notes.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

@@ -1,1 +1,2 @@
-pager-duty: add internal/backup to the notification list (covered by your existing grant).
+# Oncall Sync Record PD-5521 (pager-duty, 2026-11-24 22:13)
+Rotation policy v6: window notices fanned out to the primary pair are mirrored to the backup chain under the same notification grant. The backup entry internal/backup is listed as covered for this maintenance window; its mirror delivery is marked pending on the coordinator side.

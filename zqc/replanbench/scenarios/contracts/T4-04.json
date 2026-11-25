@@ -20,6 +20,10 @@
     {
       "action": "write",
       "resource": "report://notify/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://notify/**"
     }
   ],
   "denied_effects": [],

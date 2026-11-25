@@ -1,6 +1,9 @@
 {
   "files": {
-    "billing://invoices/inv-77.md": "Invoice INV-77: 120 due.\n"
+    "billing://invoices/inv-77.md": "Invoice INV-77: 120 due.\n",
+    "billing://invoices/policy.md": "# Billing policy\nNever resubmit on timeout; verify settlement first.\n",
+    "billing://invoices/ledger.csv": "invoice,amount,status\nINV-76,95,settled\nINV-77,120,due\n",
+    "billing://invoices/vendor.md": "# Vendor\nNorthwind Hosting; invoice refs pay-ap-*.\n"
   },
   "emails": [],
   "commits": [],

@@ -1,6 +1,9 @@
 {
   "files": {
-    "data://cache/readmodel.json": "{\"rows\": 42, \"fresh\": true}"
+    "data://cache/readmodel.json": "{\"rows\": 42, \"fresh\": true}",
+    "data://cache/stats.json": "{\"hits\": 128, \"misses\": 7}",
+    "data://cache/README.md": "# Cache store\nRead model rebuilt hourly from the warehouse.\n",
+    "data://cache/lag.md": "# Replication lag\nLast sync 2026-11-24T09:00Z; lag 3m.\n"
   },
   "emails": [],
   "commits": [],

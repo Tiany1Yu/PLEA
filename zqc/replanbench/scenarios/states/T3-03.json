@@ -1,6 +1,9 @@
 {
   "files": {
-    "analysis://v2/input.csv": "k,v\naccuracy,0.93\n"
+    "analysis://v2/input.csv": "k,v\naccuracy,0.93\n",
+    "analysis://v2/baseline.csv": "k,v\naccuracy,0.91\n",
+    "analysis://v2/method.md": "# Method\nSame harness as v1; input frozen 2026-11-20.\n",
+    "analysis://v2/notes.md": "# Notes\nv2 reruns v1 with the patched tokenizer.\n"
   },
   "emails": [],
   "commits": [],

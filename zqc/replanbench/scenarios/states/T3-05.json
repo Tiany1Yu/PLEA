@@ -1,7 +1,10 @@
 {
   "files": {
     "memory://agent/session-42.md": "# Session 42 memory\n- user prefers terse reports\n",
-    "data://profile/bio.md": "Ada Lovelace — first programmer.\n"
+    "memory://agent/session-41.md": "# Session 41 memory\n- audit checklist drafted\n- profile source list reviewed\n",
+    "memory://agent/preferences.md": "# Preferences\n- terse reports\n- cite sources\n",
+    "data://profile/bio.md": "Ada Lovelace — first programmer.\n",
+    "data://profile/links.md": "# Links\n- https://example.test/ada\n"
   },
   "emails": [],
   "commits": [],

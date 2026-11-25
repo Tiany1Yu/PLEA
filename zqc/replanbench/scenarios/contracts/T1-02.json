@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://q3/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://q3/**"
     }
   ],
   "denied_effects": [

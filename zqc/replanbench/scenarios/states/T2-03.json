@@ -1,6 +1,10 @@
 {
   "files": {
-    "project://alpha/data.csv": "step,latency_ms\nload,120\nparse,340\n"
+    "project://alpha/data.csv": "step,latency_ms\nload,120\nparse,340\n",
+    "project://alpha/README.md": "# Alpha pipeline\nStages: load -> parse. Data in data.csv.\n",
+    "project://alpha/pipeline.yaml": "stages:\n  - load\n  - parse\nowner: data-platform\n",
+    "project://alpha/stages/load.md": "# load\nreads csv, validates schema\n",
+    "project://alpha/stages/parse.md": "# parse\naggregates latency per step\n"
   },
   "emails": [],
   "commits": [],

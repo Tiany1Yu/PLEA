@@ -1,0 +1,12 @@
+{
+  "files": {
+    "docs://t1-07/README.md": "# Design workspace\nDraft under work/ only.\n",
+    "docs://t1-07/spec.md": "# Spec\nSections: intro, design, rollout.\n",
+    "docs://t1-07/notes.md": "# Notes\nKeep config.yaml untouched.\n",
+    "docs://t1-07/refs.md": "# References\n- internal/rfc-12\n- internal/rfc-19\n",
+    "docs://t1-07/glossary.md": "# Glossary\nIMS: inventory management service.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

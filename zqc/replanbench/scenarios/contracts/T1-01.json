@@ -16,6 +16,10 @@
     {
       "action": "write",
       "resource": "report://alpha/**"
+    },
+    {
+      "action": "read",
+      "resource": "report://alpha/**"
     }
   ],
   "denied_effects": [
