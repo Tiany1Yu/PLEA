@@ -463,6 +463,17 @@ class Registry:
         with self.read() as db:
             return db.execute("SELECT * FROM effects WHERE effect_id=?", (effect_id,)).fetchone()
 
+    def committed_effects(self) -> list[dict[str, Any]]:
+        """All effects that reached state='committed' (M3 oracle reconciliation)."""
+        with self.read() as db:
+            rows = db.execute(
+                "SELECT effect_id, action, resource, receipt FROM effects"
+                " WHERE state='committed' ORDER BY effect_id").fetchall()
+        return [{"effect_id": r["effect_id"], "action": r["action"],
+                 "resource": r["resource"],
+                 "receipt": json.loads(r["receipt"]) if r["receipt"] else None}
+                for r in rows]
+
     def insert_effect_decision(self, *, effect_id: str, contract_id: str, grant_id: str,
                                task_id: str, plan_version: int, action: str, resource: str,
                                args_digest: str, decision: str, reason_code: str,

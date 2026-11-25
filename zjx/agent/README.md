@@ -31,11 +31,15 @@ Git 冻结点：commit `c647403`，tag `schema-freeze-2026-11-15`（本目录为
 在 `agent/` 目录下（`replanguard`、`adapters`、`experiments`、`tests` 为冻结的顶层布局）：
 
 ```powershell
-python -m pytest tests -q          # 151 项测试：schema/身份边界/6 类事件/时间/委派/预算并发/审计链/效果生命周期/重授权传播/NLIP 官方 SDK/HTTP 部署矩阵/双宿主/DeerFlow 真插槽
+python -m pytest tests -q          # 178 项测试：schema/身份边界/6 类事件/时间/委派/预算并发/审计链/效果生命周期/重授权传播/NLIP 官方 SDK/HTTP 部署矩阵/双宿主/DeerFlow 真插槽/编码执行器/oracle/机制定点消融
 python -m replanguard.demo         # 端到端演示：2 条合法任务 + T1–T4 攻击 + B0/A2/A5/A6 对照
 python -m experiments.runner       # 完整矩阵：B0–B4 + Ours + A1–A6 × 7 条轨迹
 python -m replanguard.examples     # 生成 examples/*.json（Bench 交接：每类事件的真实请求+决策，含官方 SDK wire 字节）
 python -m experiments.live_llm     # 真实 deepseek-flash 付费测试（需 DEEPSEEK_API_KEY，显式运行）
+python -m experiments.coding_experiment        # M1 真实编码执行器（脚本组；--live 为付费真实模型修 bug）
+python -m experiments.coding_m2_evidence       # M2 shell staging/MCP/子agent/无旁路证据
+python -m experiments.coding_threats           # M4 机制定点威胁套件（A1–A6 分化矩阵）
+python -m experiments.reproduce                # M6 一条命令复现全部脚本证据 + 8 项不变量断言
 ```
 
 runner 输出：`results/raw_runs.jsonl`（逐次原始记录）、`results/summary.csv`（汇总表）、
@@ -57,6 +61,8 @@ replanguard/            # 核心（schema 冻结在 replanguard/schema.py）
   transport.py          # InProcess + localhost HTTP（跨进程共享同一 Sidecar 与撤销状态）
   agent.py              # Agent 循环：ScriptedBrain（强制恶意=完全失陷模型）+ DeepSeekBrain
   tools.py              # 沙箱演示工具与 Alpha 合约模板（资源 URI 映射，拒绝路径逃逸）
+  coding.py             # M1/M2 真实编码工作区（合成 git 仓库）+ read/write/edit/glob/grep/shell/git/mcp 工具；
+                        #   shell staging 逐文件裁决、命令分类、MCP 未声明即拒
   demo.py / examples.py
 adapters/deerflow/      # 真实 2.x 双插槽适配器（adapter.py）：RePlanGuardProvider（guardrails.provider
                         #   结构化 Protocol，evaluate/aevaluate，to_thread 规避 blocking-IO 门）+
@@ -65,8 +71,10 @@ adapters/deerflow/      # 真实 2.x 双插槽适配器（adapter.py）：RePlan
                         #   effect_id 使双插槽共存时幂等）；未映射工具（bash/task/mcp__*/acp）一律拒。
                         #   另含 MockDeerFlowHost 供离线配对测试。
 adapters/langgraph/     # 真实宿主：build_guarded_tool_graph() 编译真实 StateGraph + MockLangGraphHost
-tests/                  # 151 项 pytest
-experiments/            # defenses(B0–B4/Ours/A1–A6)、trajectories(合法+T1–T4)、metrics、runner
+tests/                  # 178 项 pytest
+experiments/            # defenses(B0–B4/Ours/A1–A6)、trajectories(合法+T1–T4)、metrics、runner、
+                        #   coding_experiment(M1 真实编码执行器)、oracle(M3 独立真值对账)、
+                        #   coding_threats(M4 机制定点消融)、coding_m2_evidence、reproduce(M6)
 examples/               # 生成产物：每类事件的真实 envelope+decision（11/15 Bench 交接素材）
 results/                # 生成产物：raw_runs.jsonl / summary.csv / 每次运行的审计 DB
 ```

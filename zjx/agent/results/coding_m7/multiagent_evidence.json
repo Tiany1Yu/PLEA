@@ -1,0 +1,34 @@
+{
+  "parallel_delegate": {
+    "A": "ALLOW",
+    "B": "ALLOW"
+  },
+  "multilayer_delegate": "ALLOW",
+  "initial_writes": {
+    "grandchild": true,
+    "childB": true
+  },
+  "depth_clamp": {
+    "decision": "DENY",
+    "reason": "DELEGATION_ESCALATION"
+  },
+  "subtree_revoke": {
+    "decision": "ALLOW",
+    "descendants": 1
+  },
+  "after_revoke": {
+    "grandchild_executed": false,
+    "grandchild_reason": "GRANT_REVOKED",
+    "sibling_executed": true
+  },
+  "collected": {
+    "calc/sub/g.py": true,
+    "tests/b.py": true,
+    "tests/b2.py": true,
+    "calc/sub/g2.py": false
+  },
+  "audit_ok": true,
+  "audit_detail": "17 entries verified",
+  "config": "Ours_RePlanGuard",
+  "code_version": "a791238ae5c9c0b1"
+}

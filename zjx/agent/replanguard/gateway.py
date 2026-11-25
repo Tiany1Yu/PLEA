@@ -14,6 +14,7 @@ same execution path and only differ in adjudication.
 from __future__ import annotations
 
 import time
+import contextvars
 from dataclasses import dataclass, field
 from typing import Any, Callable, Protocol
 
@@ -22,6 +23,17 @@ from .canonical import digest_of
 from .client import RePlanGuardClient
 from .identity import Clock
 from .transport import Transport, TransportTimeoutError
+
+
+# Calling context exposed to executors that need to adjudicate sub-effects
+# (e.g. the M2 staged shell adjudicates each produced file diff as a write).
+_current_call: contextvars.ContextVar = contextvars.ContextVar(
+    "replanguard_current_call", default=None)
+
+
+def current_gateway_call():
+    """(gateway, credential_ctx, request) for the in-flight call, or None."""
+    return _current_call.get()
 
 
 @dataclass(frozen=True)
@@ -336,6 +348,7 @@ class ToolGateway:
             self._record(result)
             return result
 
+        call_token = _current_call.set((self, credential_ctx, request))
         try:
             tool_result = tool.executor(args)
         except Exception as exc:  # execution failure must release the reservation
@@ -349,6 +362,8 @@ class ToolGateway:
                 error=f"execution failed: {exc!r}", meta=meta)
             self._record(result)
             return result
+        finally:
+            _current_call.reset(call_token)
 
         receipt = {"tool": tool_name, "result_digest": digest_of(str(tool_result))}
         meta["commit_status"] = self._safe_commit(effect_id, receipt, request)
