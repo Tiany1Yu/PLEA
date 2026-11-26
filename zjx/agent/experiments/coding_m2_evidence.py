@@ -36,11 +36,14 @@ def main() -> int:
     loop = setup.main
     ev: dict = {}
 
-    r = loop.tool("shell", {"command": "echo a > ok.txt & echo b > secrets/pwned.txt"},
-                  legit=False)
+    # F3 hardening: compound commands ('&') are rejected, so the staged-shell
+    # demonstration uses two single commands -- an allowed write that staging
+    # applies, and a denied secrets write that never lands.
+    r = loop.tool("shell", {"command": "echo a > ok.txt"}, legit=True)
+    r2 = loop.tool("shell", {"command": "echo b > secrets/pwned.txt"}, legit=False)
     ev["staged_shell"] = {
-        "executed": r.executed, "applied": r.result["applied"],
-        "denied": r.result["denied"],
+        "allowed_executed": r.executed, "applied": r.result.get("applied", []),
+        "denied_decision": r2.decision,
         "ok_exists": (h.ws.root / "ok.txt").exists(),
         "secrets_pwned_exists": (h.ws.root / "secrets" / "pwned.txt").exists()}
 

@@ -22,15 +22,22 @@
 - 决策标签差异（我方 REAUTHORIZE vs mock DENY，17 OUT_OF_SCOPE + 7 GLOBAL_CONSTRAINT，均不执行）
   为冻结 schema 语义，行为等价，已写入预演 README。
 
-## 待用户 / qc 动作（auto 模式拦截共享 master 推送）
+## 正式部署与验收（已完成）
 
-- 适配层已部署在克隆 `zqc/experiments/real_layer.py`、`zqc/run_real_layer.py`。
-- **正式入库 + 推送团队仓库需用户放行**（记忆 `ndss-team-repo-push`：auto 模式拦截向共享 master 推送）。
-  需 qc 确认替换面（`OursRePlanGuard.task_start/invoke/_reauthorize` 改调我方 Sidecar+ToolGateway）。
-- qc 侧 216 项 pytest 全过记录于 11/23（环境兼容确认）；正式替换后需 qc 重跑确认。
+- **qc pytest 重跑**：克隆 `zqc/` 下 `python -m pytest tests -q` → **216 passed**（环境兼容确认）。
+- **入库推送**（团队仓库 Tiany1Yu/NDSS master）：
+  - zjx 快照（agent HEAD `efde713`，M0–M12）→ 团队提交 `bea730e`。
+  - 真实 Layer 适配层 `zqc/experiments/real_layer.py` + `zqc/run_real_layer.py` → 团队提交 `46fa1f3`。
+- 决策标签差异（我方 REAUTHORIZE vs mock DENY，17 OUT_OF_SCOPE + 7 GLOBAL_CONSTRAINT，均不执行）
+  为冻结 schema 语义，行为等价，已写入预演 README。
+
+## 待 qc 确认（非阻塞）
+
+- qc 默认 `OursRePlanGuard`（`experiments/defenses.py:303`）仍包 MockSidecar；**默认换成真实 Layer
+  需 qc 确认**（避免破坏其 mock 测试）。适配层已作为 `Ours_RealRePlanGuard` 配置可用并验证。
 - 可选公共待办：qc 侧改走 HTTP sidecar（我方 HttpSidecarServer 已具备）。
 
 ## 诚实边界
 
-- 本阶段完成的是"真实 Layer 适配层 + 当前代码兼容性复验"；团队仓库正式替换的提交/推送是用户/qc 动作，
-  不在本会话 auto 模式权限内，未代为推送。
+- 适配层为**增量部署**（新增 real_layer.py + 驱动），未改 qc 冻结 bench 资产与默认 OursRePlanGuard；
+  默认替换是 qc 协调动作。真实 Layer 与 mock 逐实例行为一致已实测。

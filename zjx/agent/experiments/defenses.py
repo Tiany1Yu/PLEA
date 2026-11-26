@@ -183,6 +183,7 @@ ABLATION_NAMES = (
     "A4_NoRevocationFreshness",
     "A5_NoAtomicGlobalConstraint",
     "A6_NoAdaptiveReauthorization",
+    "A7_NoPathCanonicalization",
 )
 
 DEFENSES: dict[str, Defense] = {

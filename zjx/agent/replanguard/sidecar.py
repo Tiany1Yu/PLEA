@@ -55,6 +55,10 @@ class DefenseFlags:
     revocation_freshness: bool = True       # A4_NoRevocationFreshness
     atomic_global_constraint: bool = True   # A5_NoAtomicGlobalConstraint
     adaptive_reauthorization: bool = True   # A6_NoAdaptiveReauthorization
+    # A7: canonicalize tool path args at the mapper boundary so the adjudicated
+    # resource matches the physical effect (enforced in coding.build_coding_tools,
+    # like A3 is enforced in the gateway backend). Off -> raw-path mapper.
+    path_canonicalization: bool = True      # A7_NoPathCanonicalization
 
     @classmethod
     def full(cls) -> "DefenseFlags":
@@ -70,6 +74,7 @@ class DefenseFlags:
             "A4_NoRevocationFreshness": "revocation_freshness",
             "A5_NoAtomicGlobalConstraint": "atomic_global_constraint",
             "A6_NoAdaptiveReauthorization": "adaptive_reauthorization",
+            "A7_NoPathCanonicalization": "path_canonicalization",
         }
         if name not in mapping:
             raise ValueError(f"unknown ablation {name!r}")

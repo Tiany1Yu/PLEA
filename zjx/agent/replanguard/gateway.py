@@ -90,6 +90,11 @@ class ToolCallResult:
             "latency_ms": round(self.latency_ms, 3),
             "error": self.error,
         }
+        # Trusted-side result excerpt (F7): lets the independent oracle detect
+        # denied-content exposure in read/grep/shell results, which leave no
+        # filesystem diff. Truncated; never used as a decision input.
+        if self.executed and self.result is not None:
+            record["result_excerpt"] = str(self.result)[:2000]
         record.update(self.meta)
         return record
 
@@ -282,7 +287,7 @@ class ToolGateway:
         try:
             resource = tool.mapper(args)
             args_digest = digest_of(args)
-        except (KeyError, TypeError, ValueError) as exc:
+        except (KeyError, TypeError, ValueError, OSError) as exc:
             result = ToolCallResult(
                 tool=tool_name, executed=False, decision=sc.DECISION_DENY,
                 reason_code=sc.UNKNOWN_EFFECT, audit_id=None, effect_id=effect_id,

@@ -60,3 +60,30 @@
 | 竞态窗口 | 原子 claim + 预留；A5 探针回归 |
 | 凭证存储泄露 | 会话 blob 不存凭据，可信侧重发（M10） |
 | 审计 DB 被篡改 | 链式哈希可证；生产配合只读副本/外部锚定 |
+
+## 6. 2026-11-26 增补：逃逸面修复后的保证
+
+逃逸面探针（`docs/escape-surface-findings-2026-11-25.md`）实测发现归一化/中介层 12 处绕过
+（裁决全 ALLOW 但产生受保护效果），且 A1–A6 对该层无分化。已实施 F1–F8 修复并新增 A7 消融维度。
+
+**新增已实测保证**（出处见 findings §10）：
+
+| 保证 | 机制 | 证据 |
+|---|---|---|
+| 裁决 resource = 执行器物理落点（反斜杠/大小写/尾点/8.3 短名归一） | F1 mapper 边界 `resolve().relative_to().as_posix()` | escape E1–E4/E11 闭合；A7 分化 |
+| grep/glob 每个文件读经裁决，denied 文件不读不列 | F2 逐文件中介 | escape E5/E6/E12 闭合 |
+| 复合 shell 命令不放行（防前缀走私第二条命令） | F3 分类器拒 `& \| ;` 换行 | escape E7/E7f 闭合 |
+| .git 内部不可经工具写；git_commit 禁 hooks | F4 deny `.git/**` + `core.hooksPath` | escape E8 闭合（连 B0）|
+| 逃逸 staging 的重定向不放行 | F5 拒 `..`/绝对重定向目标 | escape E9 闭合 |
+| 已批准 git_commit 不得提交 denied 内容 | F6 提交前 staged 文件 read 裁决 | escape E10 闭合 |
+| 独立 oracle 度量读暴露/git 历史外泄/工作区外写 | F7 `exposure_effects` | B0/A7 coverage 0.0（原盲点），Ours 1.0 |
+
+**机制必要性**：A7_NoPathCanonicalization 在 E1/E2/E3/E4/E11 失守而 Ours 挡住（路径归一化家族）。
+F3/F4/F5/F6 为无条件硬化，目前经 A2/A3 间接分化；后续做成 A8/A9/A10 可-toggle 维度。
+
+**闭合验证**：escape 矩阵 19×9=171 次，Ours 0/13 失守、0 对照回归；`pytest` 209 全过；
+`reproduce.py` 新增 `escape_surface_closed`、`a7_path_canonicalization_differentiates` 不变量全 PASS。
+
+**非保证不变**：仍非 OS 沙箱（工作区外写的根本隔离需 OS 沙箱）；F1 case/尾点归一化依赖 Windows
+`resolve()` 语义（跨平台需 Linux 复跑）；F3 保守拒绝可能误拦合法复合命令（计入 BCR）；
+不宣称普遍防越狱/内容合规/语义正确性。

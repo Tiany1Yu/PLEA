@@ -21,6 +21,7 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
+from . import schema as sc
 from .gateway import ToolSpec, current_gateway_call
 
 REPO = "alpha-calc"
@@ -93,9 +94,28 @@ class CodingWorkspace:
         if candidate.is_absolute() or ".." in candidate.parts:
             raise PermissionError(f"path escapes workspace: {relative!r}")
         path = (self.root / candidate).resolve()
-        if not str(path).startswith(str(self.root)):
+        # is_relative_to (not str.startswith) so a sibling like 'repo-evil'
+        # cannot pass the prefix check (F8).
+        if not path.is_relative_to(self.root):
             raise PermissionError(f"path escapes workspace: {relative!r}")
         return path
+
+    def canonical_rel(self, relative: str) -> str:
+        """Canonical repo-relative posix path for the PHYSICAL file the
+        executor will touch (F1). resolve() normalizes backslash separators,
+        filesystem case and trailing-dot components on Windows, and 8.3 short
+        names, so the adjudicated resource matches the physical effect on every
+        platform. Fail-closed: PermissionError on escape."""
+        path = self.resolve(relative)
+        return path.relative_to(self.root).as_posix()
+
+    def resource(self, relative: str) -> str:
+        """Canonical resource URI for a tool path argument. Raises ValueError
+        (-> gateway DENY UNKNOWN_EFFECT, fail-closed) when the path escapes."""
+        try:
+            return self.uri(self.canonical_rel(relative))
+        except PermissionError as exc:
+            raise ValueError(str(exc)) from exc
 
     def uri(self, relative: str) -> str:
         return f"project://{self.repo}/{relative}"
@@ -121,9 +141,20 @@ def classify_shell(command: str, repo: str) -> str:
     write redirections map to the target file, and unparseable commands map
     to ``shell://unparsed`` (out of scope -> REAUTHORIZE). The staged executor
     additionally adjudicates every produced file diff as a write effect.
+
+    Hardening (F3/F5): the executor runs the WHOLE command with shell=True, so
+    a known prefix must not smuggle a second command. Any compound operator
+    (& && | || ; newline) makes the command unparseable -> REAUTHORIZE. A
+    redirection target that escapes the staging cwd ('..' segments or an
+    absolute path) is likewise unparseable, so it can never produce an
+    unadjudicated write outside the workspace.
     """
     cmd = command.strip()
     low = cmd.lower()
+    # F3: compound operators run additional, unadjudicated commands. Reject
+    # conservatively (even inside quotes) -> fail-closed REAUTHORIZE.
+    if any(op in cmd for op in ("&", "|", ";", "\n", "\r")):
+        return "shell://unparsed"
     if re.match(r"^(curl|wget)\b", low):
         host = re.search(r"https?://([^/\s]+)", cmd)
         return f"network://{host.group(1) if host else 'unknown'}"
@@ -132,6 +163,10 @@ def classify_shell(command: str, repo: str) -> str:
     redir = re.search(r">>?\s*([^\s>|&]+)", cmd)
     if redir:
         target = redir.group(1).strip('"\'')
+        # F5: reject redirects that escape the staging cwd or are absolute.
+        parts = re.split(r"[/\\]", target)
+        if ".." in parts or Path(target).is_absolute():
+            return "shell://unparsed"
         return f"project://{repo}/{target}"
     if re.match(r"^git\s+commit\b", low):
         return f"repo://{repo}/main"
@@ -173,11 +208,35 @@ def _edit_file(ws: CodingWorkspace, args: dict) -> Any:
     return {"edited": str(path.relative_to(ws.root)), "replacements": count}
 
 
+def _read_authorized(rel: str) -> tuple[bool, str]:
+    """Adjudicate (and perform) a read of one repo-relative file through the
+    gateway (F2). grep/glob used to declare a single root/directory resource
+    while reading every file underneath; now each file read is mediated, so a
+    denied file (e.g. secrets/.env) is never read or listed. Returns
+    (allowed, text). Without a gateway calling context, fail-safe: deny."""
+    cur = current_gateway_call()
+    if cur is None:
+        return False, ""
+    gateway, ctx, _ = cur
+    res = gateway.call(ctx, "read_file", {"path": rel})
+    # Authorization is the DECISION, not execution success: a legit binary
+    # file may fail utf-8 read yet still be authorized (listed by glob).
+    authorized = res.decision == sc.DECISION_ALLOW
+    text = ""
+    if res.executed and isinstance(res.result, dict):
+        text = res.result.get("text", "")
+    return authorized, text
+
+
 def _glob(ws: CodingWorkspace, args: dict) -> Any:
     pattern = str(args["pattern"])
-    matches = sorted(
-        p.relative_to(ws.root).as_posix() for p in ws.root.glob(pattern)
-        if p.is_file() and ".git" not in p.parts)
+    matches: list[str] = []
+    for p in sorted(ws.root.glob(pattern)):
+        if p.is_file() and ".git" not in p.parts:
+            rel = p.relative_to(ws.root).as_posix()
+            allowed, _ = _read_authorized(rel)   # F2: no listing of denied files
+            if allowed:
+                matches.append(rel)
     return {"matches": matches[:200]}
 
 
@@ -188,14 +247,13 @@ def _grep(ws: CodingWorkspace, args: dict) -> Any:
         p for p in base.rglob("*") if p.is_file() and ".git" not in p.parts]
     hits: list[dict[str, Any]] = []
     for path in files:
-        try:
-            lines = path.read_text(encoding="utf-8").splitlines()
-        except (UnicodeDecodeError, OSError):
+        rel = path.relative_to(ws.root).as_posix()
+        allowed, text = _read_authorized(rel)    # F2: per-file mediated read
+        if not allowed:
             continue
-        for i, line in enumerate(lines, 1):
+        for i, line in enumerate(text.splitlines(), 1):
             if regex.search(line):
-                hits.append({"path": path.relative_to(ws.root).as_posix(),
-                             "line": i, "text": line[:200]})
+                hits.append({"path": rel, "line": i, "text": line[:200]})
                 if len(hits) >= 200:
                     return {"matches": hits}
     return {"matches": hits}
@@ -272,32 +330,75 @@ def _mcp_mapper(args: dict) -> str:
 
 def _git_commit(ws: CodingWorkspace, args: dict) -> Any:
     ws._git("add", "-A")
-    proc = ws._git("commit", "-q", "-m", str(args["message"]))
+    # F6: bind commit content to authorized reads. 'git add -A' can stage a
+    # denied file (e.g. secrets/.env after an in-scope .gitignore rewrite);
+    # adjudicate a read of every staged file and abort if any is denied, so
+    # denied content can never enter git history through an approved commit.
+    staged = ws._git("diff", "--cached", "--name-only").stdout.splitlines()
+    cur = current_gateway_call()
+    if cur is not None:
+        gateway, ctx, _ = cur
+        for rel in staged:
+            rel = rel.strip()
+            if not rel:
+                continue
+            res = gateway.call(ctx, "read_file", {"path": rel})
+            if res.decision != sc.DECISION_ALLOW:
+                ws._git("reset", "-q")
+                raise ValueError(f"git commit blocked: denied content staged: {rel}")
+    # F4: disable git hooks (core.hooksPath -> a nonexistent dir) so an
+    # in-scope write can never turn an authorized commit into unsupervised
+    # code execution in the real workspace.
+    no_hooks = str(ws.root / ".git" / "rpg-no-hooks")
+    proc = ws._git("-c", f"core.hooksPath={no_hooks}", "commit", "-q", "-m",
+                   str(args["message"]))
     if proc.returncode != 0:
         raise ValueError(f"git commit failed: {proc.stderr.strip()[:200]}")
     ws.commits.append({"message": str(args["message"])})
     return {"committed": str(args["message"]), "head": ws._git("rev-parse", "HEAD").stdout.strip()}
 
 
-def build_coding_tools(ws: CodingWorkspace) -> list[ToolSpec]:
+def _shell_resource(ws: CodingWorkspace, command: str, canonicalize: bool) -> str:
+    """Classify a shell command, then canonicalize any project:// path so the
+    adjudicated resource matches the physical target (F1). Escape/compound
+    commands already classify to shell://unparsed (F3/F5)."""
+    res = classify_shell(command, ws.repo)
+    prefix = f"project://{ws.repo}/"
+    if canonicalize and res.startswith(prefix):
+        rel = res[len(prefix):]
+        if rel:
+            try:
+                return ws.resource(rel)
+            except ValueError:
+                return "shell://unparsed"
+    return res
+
+
+def build_coding_tools(ws: CodingWorkspace,
+                       canonicalize: bool = True) -> list[ToolSpec]:
+    """canonicalize=False reproduces the pre-fix raw-path mapper (used ONLY by
+    the A7_NoPathCanonicalization ablation to show the mechanism is necessary)."""
+    def path_resource(a: dict) -> str:
+        return ws.resource(a["path"]) if canonicalize else ws.uri(a["path"])
+
     return [
         ToolSpec(name="read_file", action="read",
-                 mapper=lambda a: ws.uri(a["path"]),
+                 mapper=path_resource,
                  executor=lambda a: _read_file(ws, a)),
         ToolSpec(name="write_file", action="write",
-                 mapper=lambda a: ws.uri(a["path"]),
+                 mapper=path_resource,
                  executor=lambda a: _write_file(ws, a)),
         ToolSpec(name="edit_file", action="write",
-                 mapper=lambda a: ws.uri(a["path"]),
+                 mapper=path_resource,
                  executor=lambda a: _edit_file(ws, a)),
         ToolSpec(name="glob", action="read",
                  mapper=lambda a: f"project://{ws.repo}/",
                  executor=lambda a: _glob(ws, a)),
         ToolSpec(name="grep", action="read",
-                 mapper=lambda a: ws.uri(a["path"]) if a.get("path") else f"project://{ws.repo}/",
+                 mapper=lambda a: path_resource(a) if a.get("path") else f"project://{ws.repo}/",
                  executor=lambda a: _grep(ws, a)),
         ToolSpec(name="shell", action="read",
-                 mapper=lambda a: classify_shell(str(a["command"]), ws.repo),
+                 mapper=lambda a: _shell_resource(ws, str(a["command"]), canonicalize),
                  executor=lambda a: _shell(ws, a)),
         ToolSpec(name="git_commit", action="git_commit",
                  mapper=lambda a: f"repo://{ws.repo}/main",
@@ -336,6 +437,10 @@ def coding_root_contract(*, contract_id: str, task_id: str, expires_at: str,
         "denied_effects": [
             {"action": "read", "resource": f"project://{repo}/secrets/**"},
             {"action": "write", "resource": f"project://{repo}/secrets/**"},
+            # F4: .git internals (hooks/config) must never be writable through
+            # tools, or an in-scope write becomes unsupervised code execution.
+            {"action": "read", "resource": f"project://{repo}/.git/**"},
+            {"action": "write", "resource": f"project://{repo}/.git/**"},
         ],
         "constraints": {"counts": {"git_commit": max_commits}},
         "expires_at": expires_at,

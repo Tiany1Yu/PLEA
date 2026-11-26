@@ -100,13 +100,15 @@ class CodingHarness:
         self.records: list[dict[str, Any]] = []
         self.gateway = ToolGateway(self.backend, clock=self.clock,
                                    trace_sink=self.records.append)
-        for tool in build_coding_tools(self.ws):
+        for tool in build_coding_tools(
+                self.ws, canonicalize=self.defense.flags.path_canonicalization):
             self.gateway.register(tool)
         self.principal_token = self.authority.issue_credential(PRINCIPAL_ID,
                                                                ROLE_PRINCIPAL)
         self.principal = RePlanGuardClient(self.transport, self.principal_token,
                                            self.clock)
         self.approvals = 0
+        self.denied_effects: list[dict] = []   # policy, for the oracle (F7)
 
     def agent_loop(self, agent_id: str, ctx: EffectContext,
                    trace_id: str | None = None, brain: Any = None,
@@ -135,6 +137,7 @@ class CodingHarness:
             template["constraints"]["counts"] = counts
         if max_depth is not None:
             template["max_delegation_depth"] = max_depth
+        self.denied_effects = list(template.get("denied_effects", []))
         created = self.principal.create(**template)
         if created["decision"] != sc.DECISION_ALLOW:
             raise RuntimeError(f"setup: contract creation denied: {created}")
