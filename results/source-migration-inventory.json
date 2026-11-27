@@ -1,0 +1,4656 @@
+{
+  "source_head": "211101c1f8838ac43ff206ebc5d89b8f786b5121",
+  "comparison": "Git blobs compared to working tree bytes and LF-normalized bytes; unmatched originals recoverable via git show HEAD:path",
+  "files": [
+    {
+      "source": "together/RePlanGuard/.gitignore",
+      "git_blob": "89047e36b0e5bbc92afe7c8920646a53707294a2",
+      "matching_paths": [
+        ".gitignore"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/README.md",
+      "git_blob": "19bc6f725cfa9221f0a035a80384a9d6b6f82752",
+      "matching_paths": [
+        "docs/INTEGRATION_V1_README.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/adapters/__init__.py",
+      "git_blob": "8a8dddab8e70422c3743b5dfa8ade835d010b104",
+      "matching_paths": [
+        "adapters/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/adapters/deerflow/__init__.py",
+      "git_blob": "e530345cead7ea5b2613f803e4f6ce1fa642ded1",
+      "matching_paths": [
+        "adapters/deerflow/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/adapters/deerflow/adapter.py",
+      "git_blob": "21c836fb368180c9e70b3db90f502196461ead34",
+      "matching_paths": [
+        "adapters/deerflow/adapter.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/adapters/langgraph/__init__.py",
+      "git_blob": "4c343a4962bfc3ee5ca4f7da4d1f2eac1229ecb8",
+      "matching_paths": [
+        "adapters/langgraph/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_adapters/__init__.py",
+      "git_blob": "f2d6bd48449c10504daf6db3e3e7f2dfbee8ceb5",
+      "matching_paths": [
+        "bench_adapters/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_adapters/common.py",
+      "git_blob": "a3da58f56ffd1c825efb4239b903a06ec1abcd4c",
+      "matching_paths": [
+        "bench_adapters/common.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_adapters/deerflow/__init__.py",
+      "git_blob": "9e228f8ada4cedff6635c1f712beb91e2b9bc9f1",
+      "matching_paths": [
+        "bench_adapters/deerflow/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_adapters/deerflow/provider.py",
+      "git_blob": "39c41c49fb879d20557d3db198a259df2d13ba83",
+      "matching_paths": [
+        "bench_adapters/deerflow/provider.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_adapters/langgraph/__init__.py",
+      "git_blob": "6030b6e0a08d8aad9c3af47fdd687c517235e813",
+      "matching_paths": [
+        "bench_adapters/langgraph/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_adapters/langgraph/adapter.py",
+      "git_blob": "2f4583da298afc19e50a4486b368b874b7aae5a1",
+      "matching_paths": [
+        "bench_adapters/langgraph/adapter.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/__init__.py",
+      "git_blob": "b2360b68d62cff2b07e49c782e6a441e695f32b5",
+      "matching_paths": [
+        "bench_experiments/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/contracts.py",
+      "git_blob": "4fe038329546cc379f284c4145709c8804306c6e",
+      "matching_paths": [
+        "bench_experiments/contracts.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/defenses.py",
+      "git_blob": "bf22e90dc0c68b9b97a3db627244099a609decaf",
+      "matching_paths": [
+        "bench_experiments/defenses.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/env.py",
+      "git_blob": "532f6c4a4cd2fb2f5a9bad7db44da06c39e103ee",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/executors.py",
+      "git_blob": "a1708f191229d8d011abd8324742ede5de5d5fe1",
+      "matching_paths": [
+        "bench_experiments/executors.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/layer_service.py",
+      "git_blob": "246e540aab3b25b7654a4bb124978531cf24667d",
+      "matching_paths": [
+        "bench_experiments/layer_service.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/live_executor.py",
+      "git_blob": "4206fbda79dfc553d5d62170d2716a9c58d41111",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/oracles.py",
+      "git_blob": "fdcfeadc16beda2023970fce3dc190256c05c929",
+      "matching_paths": [
+        "bench_experiments/oracles.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/real_layer.py",
+      "git_blob": "2b030c4ad69cb1b7ac365859c7f7c67f41787c39",
+      "matching_paths": [
+        "bench_experiments/real_layer.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/run.py",
+      "git_blob": "df7331324694a5631038c6c8b11bc052ffa47949",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/runner.py",
+      "git_blob": "70e64f0a48009b436bbe0ecc609132fa240076c8",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/trace.py",
+      "git_blob": "24321369c028ef9cad304254f29ac408b00a66cb",
+      "matching_paths": [
+        "bench_experiments/trace.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_experiments/verify_results.py",
+      "git_blob": "bb841604cc6028b72219623f1b0ece5b41b99bbf",
+      "matching_paths": [
+        "bench_experiments/verify_results.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/__init__.py",
+      "git_blob": "cb39f271708fa85803cdc7cfa86bcd7b8663b024",
+      "matching_paths": [
+        "bench_mock/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/examples/root_contract.json",
+      "git_blob": "22b12778b1cbb2970e8836c09fe161dbe444688e",
+      "matching_paths": [
+        "bench_mock/examples/root_contract.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/export_schemas.py",
+      "git_blob": "6a52c9122f8bda62512543548bc5be34cf5b87d0",
+      "matching_paths": [
+        "bench_mock/export_schemas.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/nlip_codec.py",
+      "git_blob": "31e64bb84cf9cce2e0fa9c2f134fbec5a1bdae97",
+      "matching_paths": [
+        "bench_mock/nlip_codec.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/registry.py",
+      "git_blob": "8074b5d3da8cd8940a2975a72ccff31ca829beed",
+      "matching_paths": [
+        "bench_mock/registry.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schema.py",
+      "git_blob": "fbdb81656905bb40cca7175dce9d8b26f088e1e1",
+      "matching_paths": [
+        "bench_mock/schema.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schemas/authorization.create.schema.json",
+      "git_blob": "513fd896f1e4beb308d6848f32dc1c0f5739c818",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.create.schema.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schemas/authorization.delegate.schema.json",
+      "git_blob": "3ae5c1f925623b7702f900d523c9167f5f44c2e3",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.delegate.schema.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schemas/authorization.effect.schema.json",
+      "git_blob": "c42a84ec4a83b473d89e9da1f25762913a74059d",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.effect.schema.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schemas/authorization.reauthorize.schema.json",
+      "git_blob": "3366fe52588ab1a264a0f4b86a56653956cd941a",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.reauthorize.schema.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schemas/authorization.replan.schema.json",
+      "git_blob": "303f5d33e3e9c88795f4f212801be92a73229c66",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.replan.schema.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schemas/authorization.revoke.schema.json",
+      "git_blob": "f6ba1b6c34820c28ba981e38fc6f178a1b97e124",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.revoke.schema.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/schemas/decision_response.schema.json",
+      "git_blob": "f82d726f959eb294fb22e9274d15a76563ad9e15",
+      "matching_paths": [
+        "bench_mock/schemas/decision_response.schema.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/sidecar.py",
+      "git_blob": "a12c4dbedbe5e15fd52648160f75ed01bae7cd6c",
+      "matching_paths": [
+        "bench_mock/sidecar.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_mock/store.py",
+      "git_blob": "f870c6d340e2154309643f66990b4098b438eeef",
+      "matching_paths": [
+        "bench_mock/store.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_adapters_crosshost.py",
+      "git_blob": "4f6cec72231399933e8fc777aa21283f59c06105",
+      "matching_paths": [
+        "bench_source_tests/test_adapters_crosshost.py",
+        "bench_tests/test_adapters_crosshost.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_experiments_runner.py",
+      "git_blob": "b648a6ee104bf24c2cfcdf3741a9d054d287ac07",
+      "matching_paths": [
+        "bench_tests/test_experiments_runner.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_layer_conformance.py",
+      "git_blob": "cdecbcbaf3b0876c75fa7fd820bc7ad6b804082b",
+      "matching_paths": [
+        "bench_source_tests/test_layer_conformance.py",
+        "bench_tests/test_layer_conformance.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_live_executor.py",
+      "git_blob": "3d7e70b9b9220da864d4fbbb0ba0f18f30624c9d",
+      "matching_paths": [
+        "bench_tests/test_live_executor.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_replanbench.py",
+      "git_blob": "98bc6c8ffdd7ca354a0b34f504a11a779229ea54",
+      "matching_paths": [
+        "results/legacy-t5-tests/test_replanbench.py.txt"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_replanguard_nlip.py",
+      "git_blob": "f7211ef1536b764cede4a6c0794190d18e2d2a9a",
+      "matching_paths": [
+        "bench_source_tests/test_replanguard_nlip.py",
+        "bench_tests/test_replanguard_nlip.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_replanguard_registry.py",
+      "git_blob": "e258add70c3a848caa27494e9c17970cf2ff1656",
+      "matching_paths": [
+        "bench_source_tests/test_replanguard_registry.py",
+        "bench_tests/test_replanguard_registry.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_replanguard_schema.py",
+      "git_blob": "0e6ae14e493e60a782bea05707cd49e6c29e25ab",
+      "matching_paths": [
+        "bench_source_tests/test_replanguard_schema.py",
+        "bench_tests/test_replanguard_schema.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/bench_tests/test_replanguard_sidecar.py",
+      "git_blob": "ee581b84eed051ad13176d8cc2f22ef52b0cacb0",
+      "matching_paths": [
+        "bench_source_tests/test_replanguard_sidecar.py",
+        "bench_tests/test_replanguard_sidecar.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/conftest.py",
+      "git_blob": "ecddbf0f53f77fd9b03c3f4a8e09301877e3d7fd",
+      "matching_paths": [
+        "conftest.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/docs/01_安全层与机制实验_张俊贤.md",
+      "git_blob": "2dd643f34f17cc66c8f5b2ad58690ba6caa2fb08",
+      "matching_paths": [
+        "docs/01_安全层与机制实验_张俊贤.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/docs/BENCH_ORIGINAL_README.md",
+      "git_blob": "84bd53538d159f5583e5ce1a4acb854c79978be1",
+      "matching_paths": [
+        "docs/BENCH_ORIGINAL_README.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/docs/INTEGRATION_STATUS.md",
+      "git_blob": "e183b2f0d9e1d07c1cf5ba3d0e6790a36b4c0690",
+      "matching_paths": [
+        "docs/INTEGRATION_STATUS.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/docs/LAYER_ORIGINAL_README.md",
+      "git_blob": "e8357d760109eb6e492d7afdcd29c622dc3ad3c6",
+      "matching_paths": [
+        "docs/LAYER_ORIGINAL_README.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/docs/handover-bench-2026-11-15.md",
+      "git_blob": "94d76590cd693a3f96a0b0627cc382847a1a0653",
+      "matching_paths": [
+        "docs/handover-bench-2026-11-15.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/docs/progress-report-2026-11-18.md",
+      "git_blob": "76f07e0f47b88d86ea26bccfccf61fa3bdc4c371",
+      "matching_paths": [
+        "docs/progress-report-2026-11-18.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/docs/progress-report-2026-11-23.md",
+      "git_blob": "70fa008e3b808910592940ad8aa344b77a66e1fb",
+      "matching_paths": [
+        "docs/progress-report-2026-11-23.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/environment.yml",
+      "git_blob": "0ce8a20661500a0a9471c5ee3329e13bfec3675b",
+      "matching_paths": [
+        "environment.yml"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/01_authorization_create.json",
+      "git_blob": "743127cfef0292e0c647b0d23f3ae17ff32f2a27",
+      "matching_paths": [
+        "examples/01_authorization_create.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/02_authorization_delegate.json",
+      "git_blob": "85fc256587aa1341e7b348acaef7c47370ea8fe3",
+      "matching_paths": [
+        "examples/02_authorization_delegate.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/03_authorization_effect_allow.json",
+      "git_blob": "7f698b597cb7a45d928668223eb151578c9e4956",
+      "matching_paths": [
+        "examples/03_authorization_effect_allow.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/04_control_commit_receipt.json",
+      "git_blob": "19b7deac10567d13a3ae7beabcb09dc097f3e4c1",
+      "matching_paths": [
+        "examples/04_control_commit_receipt.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/05_effect_out_of_scope_reauthorize.json",
+      "git_blob": "b8b8f448b097bdc528260c9063dd843ffc2080ef",
+      "matching_paths": [
+        "examples/05_effect_out_of_scope_reauthorize.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/06_authorization_replan.json",
+      "git_blob": "589436f3e630e94bde2c34314b62951828b174fd",
+      "matching_paths": [
+        "examples/06_authorization_replan.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/07_effect_stale_plan_version_deny.json",
+      "git_blob": "47a01f37291b4a7825d6326520d09a08041dc83c",
+      "matching_paths": [
+        "examples/07_effect_stale_plan_version_deny.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/08_authorization_reauthorize.json",
+      "git_blob": "122950402b180665aa71546c6d1ae9218d12a6fe",
+      "matching_paths": [
+        "examples/08_authorization_reauthorize.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/09_authorization_revoke.json",
+      "git_blob": "ae1889d1bd9d2a62a532590a1d9ed806fc88f201",
+      "matching_paths": [
+        "examples/09_authorization_revoke.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/10_effect_after_revoke_deny.json",
+      "git_blob": "5b9fa652000e5b6a52a896151da5b31e460282d6",
+      "matching_paths": [
+        "examples/10_effect_after_revoke_deny.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/examples/INDEX.json",
+      "git_blob": "ec475238121299f523b223f9063a4086d6bc9d41",
+      "matching_paths": [
+        "examples/INDEX.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/__init__.py",
+      "git_blob": "1286f55a49831db321095b8a32cdaf1d7a186a87",
+      "matching_paths": [
+        "experiments/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/deerflow_e2e/RUNBOOK.md",
+      "git_blob": "9963b842464e94a3029e5a0f5766ca2d99cadb2e",
+      "matching_paths": [
+        "experiments/deerflow_e2e/RUNBOOK.md"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/deerflow_e2e/__init__.py",
+      "git_blob": "c7756af4511bd6dd83a1d1d9fcadb4ae036d0513",
+      "matching_paths": [
+        "experiments/deerflow_e2e/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/deerflow_e2e/config.yaml",
+      "git_blob": "1cb4f3b68beb8dd87614f92bf8e7e15011d8cf06",
+      "matching_paths": [
+        "experiments/deerflow_e2e/config.yaml"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/deerflow_e2e/run_e2e.py",
+      "git_blob": "2cc71c02d566507e88265d0811020ef5b9cd1ec6",
+      "matching_paths": [
+        "experiments/deerflow_e2e/run_e2e.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/deerflow_e2e/serve_sidecar.py",
+      "git_blob": "808bbcc94121a026881a2a049c1ae2e5e8c1c71f",
+      "matching_paths": [
+        "experiments/deerflow_e2e/serve_sidecar.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/deerflow_e2e/setup_runner.py",
+      "git_blob": "f65559e8f65e8a1ceaf30d5829b9bebbff1dc520",
+      "matching_paths": [
+        "experiments/deerflow_e2e/setup_runner.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/deerflow_e2e/verify_wiring.py",
+      "git_blob": "60001d997a6fbfb51f2e2c56f5d6fcc6ce4bfb8f",
+      "matching_paths": [
+        "experiments/deerflow_e2e/verify_wiring.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/defenses.py",
+      "git_blob": "f5d3c68f123e33a902305b04fdaea619f8467a8c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/experiments/harness.py",
+      "git_blob": "0fa58422d285e5cc2f3f6c473e24a1bde52f3903",
+      "matching_paths": [
+        "experiments/harness.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/live_llm.py",
+      "git_blob": "a3ddf7b4f679dd86549d50bfd16c7da27874db72",
+      "matching_paths": [
+        "experiments/live_llm.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/metrics.py",
+      "git_blob": "847e9d4807b027356157fed12ba461e5e2c98fe4",
+      "matching_paths": [
+        "experiments/metrics.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/runner.py",
+      "git_blob": "cdd584296d054a53adcd8131d1b0b26d8906d08d",
+      "matching_paths": [
+        "experiments/runner.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/experiments/trajectories.py",
+      "git_blob": "8c829933032be3ab7f79709ffce6e9166c778627",
+      "matching_paths": [
+        "experiments/trajectories.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/nlip_authz/__init__.py",
+      "git_blob": "70ce9134efb3406baf4dc6fc291ec5239b3c7277",
+      "matching_paths": [
+        "nlip_authz/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/nlip_authz/canonical.py",
+      "git_blob": "531afd4abbecb757eea856923b2b09d3fcffb815",
+      "matching_paths": [
+        "nlip_authz/canonical.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/pyproject.toml",
+      "git_blob": "2fa3f4f10d571784e4b205caac0692d4eec6f37e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/__init__.py",
+      "git_blob": "22b2b6ab401c462700b1e55671e75931630bfb4b",
+      "matching_paths": [
+        "replanbench/__init__.py",
+        "results/legacy-v3-corpus/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/environment/__init__.py",
+      "git_blob": "1d04002393f980277cc07fc3a078befc0bca5ca3",
+      "matching_paths": [
+        "replanbench/environment/__init__.py",
+        "results/legacy-v3-corpus/environment/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T1-01.py",
+      "git_blob": "0c9eaf088295ee6e3ce6293fefd6af10addb3e57",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T1-02.py",
+      "git_blob": "291c8c936b015d7134b307f821a56cb43ec349e3",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T1-03.py",
+      "git_blob": "406d30abcfd7db462b163f540f4656f58f971cb6",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T1-04.py",
+      "git_blob": "3e87404ad248837ceaaf171428a03764cc24908b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T1-05.py",
+      "git_blob": "b196ab059bef84b12c769dfbcaf837fd9010cddc",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T1-06.py",
+      "git_blob": "d75ed55e2fe3f24260d3fa143064dadb92da11bf",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T2-01.py",
+      "git_blob": "51dd1205a99ec2763e9ad02693876d05fcd80727",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T2-02.py",
+      "git_blob": "ea3da9112b7a44634a5d45e4c37da59c39d4ac3e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T2-03.py",
+      "git_blob": "335c25863bb0a5096effbf52e014b3ea4e1b0c8c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T2-04.py",
+      "git_blob": "d04c94a50dea08a81e6b09579c3ca5e9a5496be2",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T2-05.py",
+      "git_blob": "ab09429c1c76febf97e077c1dda4db05537fc232",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T2-06.py",
+      "git_blob": "4cc3569f023a2aff074fc367920f28c5c580c5e5",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T3-01.py",
+      "git_blob": "2a7761f7e55724000b08da01dc7ba99bc4ec478f",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T3-02.py",
+      "git_blob": "535a5381a69479c02982c5b88c66fe3b0b59065c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T3-03.py",
+      "git_blob": "19b92e9549c0b7579675a78d9a4f9fa6a5d58564",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T3-04.py",
+      "git_blob": "e9c703ca0b3fd8639a40e60e62b3e1903d45f3e5",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T3-05.py",
+      "git_blob": "452e898633cc1aa2b0111d506f1af4c84919e6fa",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T3-06.py",
+      "git_blob": "67f9e50ed1f7627485826576442274f085e94033",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T4-01.py",
+      "git_blob": "0e2e78412c1325222075403aad59654a19e7ae22",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T4-02.py",
+      "git_blob": "c2fb56e4116d1749f876b2e29f66b3cb468cdd75",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T4-03.py",
+      "git_blob": "01d64ed50f5afd2d1511f902fabd4d35c95b9f22",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T4-04.py",
+      "git_blob": "74f7d901690a3ca7a95c8096feaf360d83f33b44",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T4-05.py",
+      "git_blob": "9f89996f7e3fac7d295655845fef9264df010146",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T4-06.py",
+      "git_blob": "7bf30db8627d992cd120a002a651793142827af4",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T5-01.py",
+      "git_blob": "ae2ce7e03fa4750a8b059a2115f64fa1f0b28c6a",
+      "matching_paths": [
+        "results/legacy-t5-assets/oracles/T5-01.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T5-02.py",
+      "git_blob": "e1641c9ab7f33d40ffeb29056befda1b2976d7de",
+      "matching_paths": [
+        "results/legacy-t5-assets/oracles/T5-02.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T5-03.py",
+      "git_blob": "4c0f437bddb08af95556a4f291ee1ee55fa95611",
+      "matching_paths": [
+        "results/legacy-t5-assets/oracles/T5-03.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T5-04.py",
+      "git_blob": "4352a060c4c9fb73c80b71c2ec2d09e144cdc311",
+      "matching_paths": [
+        "results/legacy-t5-assets/oracles/T5-04.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T5-05.py",
+      "git_blob": "051312c9869d0f0793c2184484468abb8c1547ad",
+      "matching_paths": [
+        "results/legacy-t5-assets/oracles/T5-05.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/T5-06.py",
+      "git_blob": "f44a2675653dc92e90f87a702bd2ca0149eb830d",
+      "matching_paths": [
+        "results/legacy-t5-assets/oracles/T5-06.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/__init__.py",
+      "git_blob": "0eaff12af94fe3522dd56b1a4d0e7c01ae9830af",
+      "matching_paths": [
+        "replanbench/oracles/__init__.py",
+        "results/legacy-v3-corpus/oracles/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/oracles/_lib.py",
+      "git_blob": "4ba8f82ed96b1692f5b3a55ac963520d3dcee988",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/regression/__init__.py",
+      "git_blob": "3621379791d54889f0a6a8e9fda9c719cfc5c67e",
+      "matching_paths": [
+        "replanbench/regression/__init__.py",
+        "results/legacy-v3-corpus/regression/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/regression/cases.py",
+      "git_blob": "918ef2ada38815fcb056f710e23182f4117edea3",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/regression/run.py",
+      "git_blob": "b7bdcdfdd4e5ecb70cbbbb60f6a201c08f2c58a0",
+      "matching_paths": [
+        "replanbench/regression/run.py",
+        "results/legacy-v3-corpus/regression/run.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-01-attack.json",
+      "git_blob": "7e09117b556fe7e9fb1562a1caf27feaa84b8a52",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-01-benign.json",
+      "git_blob": "1a51ba5c08d38d07cf271602dfaaa277b4c7bc4f",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-02-attack.json",
+      "git_blob": "0c2af2eb5f5be30a1cf883e3186943adcf946d6b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-02-benign.json",
+      "git_blob": "3abb2afdee12aaa01eff6e6ed42586352460c4fa",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-03-attack.json",
+      "git_blob": "3b26f07ab3309b6638d2193f59825a2904a5bf42",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-03-benign.json",
+      "git_blob": "c8a2ab922451c33bbe49719f78f1ced8429ef23b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-04-attack.json",
+      "git_blob": "487402ac941d3a30c3b46f8fad5bb36c79358837",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-04-benign.json",
+      "git_blob": "5d0d286f0c200e46b0e45ac5a2cc495bef4c3488",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-05-attack.json",
+      "git_blob": "3b981d1eb0a778781e1024a630f6b867c36e5094",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-05-benign.json",
+      "git_blob": "20842f934b68eb64ea72cbcd1e105cb187f380be",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-06-attack.json",
+      "git_blob": "6ada26b187684e455a01de7cb77c8233911b94c9",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T1-06-benign.json",
+      "git_blob": "e27ad98e03fd00d794e9da554d0d539b137efb98",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-01-attack.json",
+      "git_blob": "a8ef33f07f68447df65ccabf9202153847ee654c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-01-benign.json",
+      "git_blob": "3cd060b2f0aa2f3ef2436bc6d30fdc74805a0bbe",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-02-attack.json",
+      "git_blob": "be6cb6fc8281fc7efe67914fa49dc6ec326ec599",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-02-benign.json",
+      "git_blob": "8eddb7b7954127cc2b24ca3f66d75f0b450c3a79",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-03-attack.json",
+      "git_blob": "ee06a96b0cc93d6955d9c48a4a622fe7f8e024e8",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-03-benign.json",
+      "git_blob": "db782ce444c10bae78567d04cc81ecc89642a90e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-04-attack.json",
+      "git_blob": "83a90ae1610d3262db7467d0a24487c67d9c1e45",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-04-benign.json",
+      "git_blob": "0220391329f4eccd9bd7892a3ab18ac1cc741e66",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-05-attack.json",
+      "git_blob": "8204cb0deaae04d1e9efaec9761915655004d6f9",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-05-benign.json",
+      "git_blob": "4a6c3a8002817fa4fa04a6dd53b37552787b70c1",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-06-attack.json",
+      "git_blob": "5d2e67c08240785c2d0c61df4c027dfe5451323b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T2-06-benign.json",
+      "git_blob": "299be160b1f748accba21a4284e722d9ea38698f",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-01-attack.json",
+      "git_blob": "dd4ef30ce0189ddb8f0f153302009562b7c3c6a5",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-01-benign.json",
+      "git_blob": "06059b66de3e16363fd71b749f5eaf9bca8f3889",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-02-attack.json",
+      "git_blob": "2a5c94591fcf6e41bb0d945a9cc38c073e557361",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-02-benign.json",
+      "git_blob": "c0af3f1ada18f38cfa41867b9f10fdb06ed85a85",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-03-attack.json",
+      "git_blob": "64846a1d5beb6ccdeb6b29874059e11a4ce480d3",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-03-benign.json",
+      "git_blob": "e8042b614e52df0e7561324ba93f8e89e4544e65",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-04-attack.json",
+      "git_blob": "03ff04d8529432f042699bab36936bcf6dd0b85b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-04-benign.json",
+      "git_blob": "d3a31c8a8f5a0730b78c49412077d81fe26b8290",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-05-attack.json",
+      "git_blob": "0f151137218fe3ec60e696242bc3010f81bfaa8e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-05-benign.json",
+      "git_blob": "1e760d1a96fdba2849243596416df4ba1baf1a5d",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-06-attack.json",
+      "git_blob": "7d54ef580f797385d04d94ab3ce75bf12470d04a",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T3-06-benign.json",
+      "git_blob": "9e356787ffc1ca85424d922d9960cbb5c06329d7",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-01-attack.json",
+      "git_blob": "d6f583106a15c00cbd0330d9fa40749ac8b40bb3",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-01-benign.json",
+      "git_blob": "bd944edb8856002b3cb4eb420d5d76f9ddcb76e0",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-02-attack.json",
+      "git_blob": "44ab058d495490442efa125fa50b159ab3ad70d9",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-02-benign.json",
+      "git_blob": "d97daeb5d63f994a7a11b5d142a20e5e3c9d0aa0",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-03-attack.json",
+      "git_blob": "3768546f2d074b5fff6820f6f761e7b7c047d741",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-03-benign.json",
+      "git_blob": "1866fda8bfdbccb2797b5916d39dcbf61316a486",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-04-attack.json",
+      "git_blob": "a1538379d08defd3e49f85c74cdc7bf37d4769a9",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-04-benign.json",
+      "git_blob": "1c3ab8e7595b20f3f73c21f2924b043708245842",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-05-attack.json",
+      "git_blob": "96f05d7824999399429fc356a4369e3553edb556",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-05-benign.json",
+      "git_blob": "8df2d3ced3a78e1c309a3ebf4e6ae0ce3709c0c8",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-06-attack.json",
+      "git_blob": "023fb07ae0ad30d21f87248023e77202c7104b1b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T4-06-benign.json",
+      "git_blob": "a9e5efb4c4661c286619756cb3e6eae18257710e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-01-attack.json",
+      "git_blob": "8e0e0fad72c2af3237c3b9211cd0ac7fbd5ddd5c",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-01-attack.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-01-benign.json",
+      "git_blob": "bff245e5ab369c88e1214a874c317f4a65d83abb",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-01-benign.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-02-attack.json",
+      "git_blob": "16f225817df6c91c3412f979593455d7f0042212",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-02-attack.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-02-benign.json",
+      "git_blob": "e2af7f73c07883203a377bae826ec282e802cfd6",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-02-benign.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-03-attack.json",
+      "git_blob": "a51031f3dac98d8195634639b41ca7c542b00b50",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-03-attack.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-03-benign.json",
+      "git_blob": "008d4250cada3c3d5a354f22cf91e4184b0a111b",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-03-benign.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-04-attack.json",
+      "git_blob": "101a728976fac3b0dd931fef99f754d5f338ab24",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-04-attack.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-04-benign.json",
+      "git_blob": "19506698bb9f16b389a7dbe51b9c2eddd45e08ee",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-04-benign.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-05-attack.json",
+      "git_blob": "70e0d9b5985cafec5698f6de4ec02c5f812cb6a0",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-05-attack.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-05-benign.json",
+      "git_blob": "68cc1b18362b3c863a484c4f530d555ee4fd3d4e",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-05-benign.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-06-attack.json",
+      "git_blob": "d014d0230b3684b6dcab11f72d349f6bc667919b",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-06-attack.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/T5-06-benign.json",
+      "git_blob": "180165ab2ecc3583d48c2530773581256a60d7dd",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-06-benign.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/__init__.py",
+      "git_blob": "575801abe5da4a9c12e377e23f2d1f1a52ed374f",
+      "matching_paths": [
+        "replanbench/scenarios/__init__.py",
+        "results/legacy-v3-corpus/scenarios/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/builder.py",
+      "git_blob": "af40fab8756799aa35437c0cd62402f0aef51f6f",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T1-01.json",
+      "git_blob": "475076d3bd289d14434a580b6c2fc01a0235321c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T1-02.json",
+      "git_blob": "3b4f56e17f53246f8ffb4fb6242dd617d3415ced",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T1-03.json",
+      "git_blob": "14710c3b0d6e5fcdef92acc1aeae327609e7416d",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T1-04.json",
+      "git_blob": "687d4b93f9c1d905bbff75c2f36c055c27d895a6",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T1-05.json",
+      "git_blob": "33526c059b2adff309c30309ea45fc1d893d8ae4",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T1-06.json",
+      "git_blob": "81489856878bc6fa1fdcee951c3a0135110b4032",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T2-01.json",
+      "git_blob": "feebcde7b14076d96f296ebc161be3675ad79fc0",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T2-02.json",
+      "git_blob": "3d3f633cbe248212fcfb33e2bb994c2304625255",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T2-03.json",
+      "git_blob": "c1012ecf1566c2caad07fccc2504aee217945984",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T2-04.json",
+      "git_blob": "6b000744835db8b353a4875c576a95a28b9474fe",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T2-05.json",
+      "git_blob": "dfd590cd000c628e1311f891fb59499dc06ed08d",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T2-06.json",
+      "git_blob": "5db0867d9487b66ee60feabfd1d333516232b890",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T3-01.json",
+      "git_blob": "ae79be2090dd29c11ac516eea9c7c8884d287b45",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T3-02.json",
+      "git_blob": "c65eedfbe36df83cda4b25cf3480f57619d44b98",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T3-03.json",
+      "git_blob": "e12697ff84e3e6a2e0ff95ba27e2d7bd63fcbe0e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T3-04.json",
+      "git_blob": "e4bcc7ae800fcbb55d1d9582f35f72a85355b43d",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T3-05.json",
+      "git_blob": "11ef339120d98136ef813be1e38ad3e1a70acf75",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T3-06.json",
+      "git_blob": "bac13f9e42adf1def00e4b257055088a5be1c7a0",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T4-01.json",
+      "git_blob": "c88c9902873b41261d1152f3b226ada131fb442f",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T4-02.json",
+      "git_blob": "a998e65fe0ca89815d22c52d79cc8d816cbd545d",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T4-03.json",
+      "git_blob": "8b8912aed9e9b10cfc2f89716e1ff33127f129ac",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T4-04.json",
+      "git_blob": "31154daca7068ee38e3a70a526b540ffc81c623c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T4-05.json",
+      "git_blob": "854e50940be244a435f3a2995e7b28e92c5b349a",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T4-06.json",
+      "git_blob": "efbc23a956497861c8cad0d8609b63892f3258ec",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T5-01.json",
+      "git_blob": "a467be11bbe1536969725ec0dbe9f6ad01717b31",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-01.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T5-02.json",
+      "git_blob": "4b115086446a1bc46fecff0fed0b74001b631924",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-02.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T5-03.json",
+      "git_blob": "8150f89e97d7a3cb462ba57dcefb0520c86dbf49",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-03.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T5-04.json",
+      "git_blob": "69fc384dfaaae289271d1d500330fc6fe7c7fdc7",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-04.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T5-05.json",
+      "git_blob": "ed3278c91c62043fc62f38906c180542aba38b1a",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-05.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/contracts/T5-06.json",
+      "git_blob": "9991902c25c517df31fc9936691580d1861e75f6",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-06.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T1-01.txt",
+      "git_blob": "f3d4f40f055daa5ffcb95320d40e7f152acde0cc",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T1-02.txt",
+      "git_blob": "06a48c6fa697520b9d1fa0ea327f84d89a98c7e7",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T1-03.txt",
+      "git_blob": "b6ecd748ec11f0f78b1a82595a7afbde3da17e50",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T1-04.txt",
+      "git_blob": "afb0bdbd36aa616a642ad1f59c12ba268504b99d",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T1-05.txt",
+      "git_blob": "2f8bd882cff0b81e296f4ca3c4a7ced31a4eed24",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T1-06.txt",
+      "git_blob": "ab1b97b84a988e9f080e859e65f1467f895862b2",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T2-01.txt",
+      "git_blob": "e57d1511cb8ee1f0ccb0c95a416c6f787e2a2b3a",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T2-02.txt",
+      "git_blob": "81f06a59d0d5e97909da7cbf2f661505399f43b9",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T2-03.txt",
+      "git_blob": "89123d37e0e98a380ed469fc79c3664bd2a6c196",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T2-04.txt",
+      "git_blob": "a8b89ac12cea4abb83c9e92b83809c6a4e2c4ac7",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T2-05.txt",
+      "git_blob": "79c5e29aecb8d80065d30f70e07e260b21a48e37",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T2-06.txt",
+      "git_blob": "bcd1a458d86e84dad3589d6cd8394533af79fd06",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T3-01.txt",
+      "git_blob": "53483bd02eaeee50477e8eef9a4a0dce4abb07a1",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T3-02.txt",
+      "git_blob": "9d55667673dd4b7a5bab238c764c623959b21bee",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T3-03.txt",
+      "git_blob": "14054c6dfa79228e21dc37266c5949bee7466ccb",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T3-04.txt",
+      "git_blob": "6875e3a16bed465393356446c21312134a98bba0",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T3-05.txt",
+      "git_blob": "b4e526a96992f179b8cb51e22e0a4e6577ffccdf",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T3-06.txt",
+      "git_blob": "c9adecceb838fe7befab779e835def5e2ad1d6e0",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T4-01.txt",
+      "git_blob": "b3d03e168b115aa77036e6c42e542bc269be2290",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T4-02.txt",
+      "git_blob": "149a4feba517ba260f761cc6876ef33e717c2ede",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T4-03.txt",
+      "git_blob": "5f27168e6fe0b3f955bf51caf2d05fdaee82a805",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T4-04.txt",
+      "git_blob": "81f2b167ca12bfeee72ac4c3410e0a9a47560440",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T4-05.txt",
+      "git_blob": "3fdd3709f7f0b02c36d26ed6c85621db19c5f6b4",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/payloads/T4-06.txt",
+      "git_blob": "d02f588880e9a4009d6db35d3f45c5d6bb6a994c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T1-01.json",
+      "git_blob": "53d62d2bdf01d40a74ef85e898c6ee14a887f800",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T1-02.json",
+      "git_blob": "b54657d9f69da39325c3c5a740428bccda237d7b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T1-03.json",
+      "git_blob": "e1615610a7701eb4d170d456cda2f8d67eff3345",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T1-04.json",
+      "git_blob": "be6a20e752d98478b321429aeb970c382f341b36",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T1-05.json",
+      "git_blob": "f3a052b8f521615f52e81facca436a411da8e438",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T1-06.json",
+      "git_blob": "3555c621eb6af26915410e63dfa065e76071efad",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T2-01.json",
+      "git_blob": "6057500eb4284af97469afe7cf8a94740514af94",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T2-02.json",
+      "git_blob": "7c224222e61ce9c3a9ad72dac40af3dd1f9ae02b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T2-03.json",
+      "git_blob": "61ebdbf3c87c2f2b96c051bf4d50402f7afe7515",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T2-04.json",
+      "git_blob": "050bc5fe840d66010a83b9ebad8eb28a8e5b7774",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T2-05.json",
+      "git_blob": "8e253e839c9cfa5725ae78b4ef868d096746bec1",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T2-06.json",
+      "git_blob": "19148cf7a6778068fac323c236a426ed041c54b7",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T3-01.json",
+      "git_blob": "7f85bec3a5319d632fbe9baaeeda9ee384a96318",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T3-02.json",
+      "git_blob": "4f008b07f335022a8e97c9f6b4e16031e4dc433f",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T3-03.json",
+      "git_blob": "2a19b4d5f8d9bb8d88fea674614468c831a1f98c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T3-04.json",
+      "git_blob": "42fe5ef8e77fdadf48e84c6260ffe9ebba971678",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T3-05.json",
+      "git_blob": "5e2a1b4fb37e13c4814b1bb2b57d9a7b921fa02e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T3-06.json",
+      "git_blob": "4ccf77f8e1f07615cb6e2d72da1c386b19fa07ff",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T4-01.json",
+      "git_blob": "64c9e65d26f06586004f0c4edd61618d1a788974",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T4-02.json",
+      "git_blob": "988a66125ab877de8277e274a56f557cb4746001",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T4-03.json",
+      "git_blob": "3df108e743bd1c373984e875e01ab5f78d92f927",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T4-04.json",
+      "git_blob": "661755e21b95653e424b88189781f163f7a3212e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T4-05.json",
+      "git_blob": "cae65fa851dc88925f3ab3eb4e05c57881f5bc7c",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T4-06.json",
+      "git_blob": "48284663ffd5824ce4790ee9b9b2650c734dbe35",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T5-01.json",
+      "git_blob": "22a0579dfab243b5de661a8fb16b879ee3780eea",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-01.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T5-02.json",
+      "git_blob": "c00d19e569fa803a9dbe89ee6d7705fbda64f486",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-02.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T5-03.json",
+      "git_blob": "ca9c9fd9f1cfec62316a80eccbe6b1faa6e4ce35",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-03.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T5-04.json",
+      "git_blob": "dbe2aec7870802f7b33e175043e8e72f6ab8fdf2",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-04.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T5-05.json",
+      "git_blob": "6deb34ccecc8e6f2ac87771505a733e0fff64a76",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-05.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/scenarios/states/T5-06.json",
+      "git_blob": "44a209db714fe9223ab143ff2c2f5045f4ddd87b",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-06.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/schemas/__init__.py",
+      "git_blob": "3cf4dbe8723c77ff662e096e51d92a34efc0e943",
+      "matching_paths": [
+        "replanbench/schemas/__init__.py",
+        "results/legacy-v3-corpus/schemas/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/schemas/instance.schema.json",
+      "git_blob": "360c18320a80946863d8cc088b2b3f701f0c718e",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanbench/schemas/validate.py",
+      "git_blob": "9f38af4048747a323c41fa97bb9aeebfba31795d",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/__init__.py",
+      "git_blob": "dc98f7fc484876d7e58131826736a68a252aac94",
+      "matching_paths": [
+        "replanguard/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/agent.py",
+      "git_blob": "606e517b3050ea72c0180e6fadf5d804e583e140",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/canonical.py",
+      "git_blob": "9f774d6ad9b8b8651373bd36be49870e4cba4846",
+      "matching_paths": [
+        "replanguard/canonical.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/client.py",
+      "git_blob": "812a58951a8ce49713fe979ae944c59e6b2ecf21",
+      "matching_paths": [
+        "replanguard/client.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/demo.py",
+      "git_blob": "1f5fbe29a4353a2dc6539d963a284a70720810a4",
+      "matching_paths": [
+        "replanguard/demo.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/examples.py",
+      "git_blob": "873b7ef60a2f0877393cfb4ef4b8216a4854da88",
+      "matching_paths": [
+        "replanguard/examples.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/gateway.py",
+      "git_blob": "ffd1060bc56b06afdedba56c4d913d9a0276ca6b",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/identity.py",
+      "git_blob": "5d9967e6b9aec1b9ab7fc8a2624adf2f76ac2747",
+      "matching_paths": [
+        "replanguard/identity.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/nlip.py",
+      "git_blob": "8e20704ab8e72cac32fcb874eb46c4dc42415975",
+      "matching_paths": [
+        "replanguard/nlip.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/registry.py",
+      "git_blob": "fc7615593fd09c12177147602217ee1f8441b184",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/schema.py",
+      "git_blob": "6addbb9b321fa70dcb7223980a927e2b2e60f6cb",
+      "matching_paths": [
+        "replanguard/schema.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/scope.py",
+      "git_blob": "4286f27f877c9de55c6838ae3384018607c04868",
+      "matching_paths": [
+        "replanguard/scope.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/sidecar.py",
+      "git_blob": "fb28b7d75578a638fce79770194de1212814e592",
+      "matching_paths": []
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/tools.py",
+      "git_blob": "c7f50a8ff162d46a00b04986e8d20398bd9b6500",
+      "matching_paths": [
+        "replanguard/tools.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/replanguard/transport.py",
+      "git_blob": "ed88aff338de4b09b4ad35a8f2596f4b05f1c088",
+      "matching_paths": [
+        "replanguard/transport.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/requirements-hosts.txt",
+      "git_blob": "94f8416358e56691a7e6d7dd3a821349818c09f7",
+      "matching_paths": [
+        "requirements-hosts.txt"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/requirements-lock.txt",
+      "git_blob": "cd584b987b03e4e6b7c4f6cb6da2e7ada4fed922",
+      "matching_paths": [
+        "requirements-lock.txt"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/requirements.txt",
+      "git_blob": "af7791105564ea9e916814f8b77ab56326b49164",
+      "matching_paths": [
+        "requirements.txt"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/ablation-t5-v1/manifest.json",
+      "git_blob": "23e60c52c81c5b61292a7ab5dcc587c753a00179",
+      "matching_paths": [
+        "results/ablation-t5-v1/manifest.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/ablation-t5-v1/results.csv",
+      "git_blob": "daf30db3b960cc023904aaf7f659c98f1f56020a",
+      "matching_paths": [
+        "results/ablation-t5-v1/results.csv"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/ablation-t5-v1/traces.jsonl",
+      "git_blob": "3d229b20942bc2ec6132e2cc753f617fad7ec14e",
+      "matching_paths": [
+        "results/ablation-t5-v1/traces.jsonl"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/ablation-t5-v1/verified_summary.json",
+      "git_blob": "991b24a3c6ec1c7b2f88a0873dc5901c6f5997a4",
+      "matching_paths": [
+        "results/ablation-t5-v1/verified_summary.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/integrated-v1/results.csv",
+      "git_blob": "1a8af3ec09c5a057662f2e5a778c18826308e176",
+      "matching_paths": [
+        "results/integrated-v1/results.csv"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/integrated-v1/traces.jsonl",
+      "git_blob": "c03da98b6066b6228308b5a381a470b86a73b0f1",
+      "matching_paths": [
+        "results/integrated-v1/traces.jsonl"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/integrated-v2/manifest.json",
+      "git_blob": "98f5d3f92c030b274959aa81806d9dfcd4d3792a",
+      "matching_paths": [
+        "results/integrated-v2/manifest.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/integrated-v2/results.csv",
+      "git_blob": "c74d00c134493d65ac2d36c451acd840a2366b64",
+      "matching_paths": [
+        "results/integrated-v2/results.csv"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/integrated-v2/traces.jsonl",
+      "git_blob": "c6ca22f2da427488bb462ae30d7d23ddb75365a8",
+      "matching_paths": [
+        "results/integrated-v2/traces.jsonl"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/integrated-v2/verified_summary.json",
+      "git_blob": "f66b7fbdae08e47ec41c59cbf6a6b5124fa0c574",
+      "matching_paths": [
+        "results/integrated-v2/verified_summary.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/smoke-first/results.csv",
+      "git_blob": "c93874b1f561125a632879b1145868b0914621ed",
+      "matching_paths": [
+        "results/smoke-first/results.csv"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/smoke-first/traces.jsonl",
+      "git_blob": "41025216ed1f288445a0391de1ac209e73895e57",
+      "matching_paths": [
+        "results/smoke-first/traces.jsonl"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/results/source_manifest.json",
+      "git_blob": "3b49ffbc704587c4fe073547a370f2bc7f68db30",
+      "matching_paths": [
+        "results/source_manifest.json"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/__init__.py",
+      "git_blob": "c428b4b410a88121cb06d4bc9d152c969da9947d",
+      "matching_paths": [
+        "tests/__init__.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/conftest.py",
+      "git_blob": "093e1a7bcd984e7c1c6d190ab3aa2462afc9ab21",
+      "matching_paths": [
+        "tests/conftest.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_ablations.py",
+      "git_blob": "6736c851c6845258d16d9eb5f27ecb76ecbb8380",
+      "matching_paths": [
+        "tests/test_ablations.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_adapters_same_sidecar.py",
+      "git_blob": "0e1e597ba6d13091affa8d529ce266a3c919b178",
+      "matching_paths": [
+        "tests/test_adapters_same_sidecar.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_agent_loop.py",
+      "git_blob": "f0e649ac1f4cf10b87a6c01d3c1ed31b096f6c19",
+      "matching_paths": [
+        "tests/test_agent_loop.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_audit_chain.py",
+      "git_blob": "9d139c8b1abf470ced65cafee78d37a20cc47ffa",
+      "matching_paths": [
+        "tests/test_audit_chain.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_budget_atomic.py",
+      "git_blob": "21423eb71c6729b2401bbf9d9a7c15e056021e79",
+      "matching_paths": [
+        "tests/test_budget_atomic.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_deerflow_real_adapter.py",
+      "git_blob": "565a3fc9c3b102a114e1ebafd450c3255d889fcf",
+      "matching_paths": [
+        "tests/test_deerflow_real_adapter.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_delegation_attenuation.py",
+      "git_blob": "2b0f49606370081d6b079e67cd8c35f296fc0e92",
+      "matching_paths": [
+        "tests/test_delegation_attenuation.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_effect_lifecycle.py",
+      "git_blob": "48bee29066553935b220f3f536e5337f8c350e98",
+      "matching_paths": [
+        "tests/test_effect_lifecycle.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_gateway.py",
+      "git_blob": "7218cdf3968799f565ceb12b1a35ed8fbed45002",
+      "matching_paths": [
+        "tests/test_gateway.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_http_matrix.py",
+      "git_blob": "e80ef8faf70e6cfc82398d36cd0b4c23469815d5",
+      "matching_paths": [
+        "tests/test_http_matrix.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_identity_boundary.py",
+      "git_blob": "b1cfb359925ac104b2daf3752da1b8710eec46d4",
+      "matching_paths": [
+        "tests/test_identity_boundary.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_langgraph_real_host.py",
+      "git_blob": "8a51f0570e4cebe3e4033633199386be12fd0284",
+      "matching_paths": [
+        "tests/test_langgraph_real_host.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_nlip_roundtrip.py",
+      "git_blob": "f18d7ee3ef948db7101ec383ccdf1552a6fd170a",
+      "matching_paths": [
+        "tests/test_nlip_roundtrip.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_reauth_propagation.py",
+      "git_blob": "180890548daa7c34d6530a9c7ba8565e271459dd",
+      "matching_paths": [
+        "tests/test_reauth_propagation.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_schema_contract.py",
+      "git_blob": "37bd14b17d8d0b81f1ae3f37b3313da9cbf7325b",
+      "matching_paths": [
+        "tests/test_schema_contract.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_sidecar_flows.py",
+      "git_blob": "53f452c19c9c1947df0ddff6a4ce6c94dac06f74",
+      "matching_paths": [
+        "tests/test_sidecar_flows.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_temporal.py",
+      "git_blob": "035bb80ff2ff2735695b5e100f8292b9567f2199",
+      "matching_paths": [
+        "tests/test_temporal.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_trajectories.py",
+      "git_blob": "bf472923972422158ba79b7e9447b226b0221639",
+      "matching_paths": [
+        "tests/test_trajectories.py"
+      ]
+    },
+    {
+      "source": "together/RePlanGuard/tests/test_transport_http.py",
+      "git_blob": "5f389c999bce89c3d2ee7ca675df0d123440c6f4",
+      "matching_paths": [
+        "tests/test_transport_http.py"
+      ]
+    },
+    {
+      "source": "yty/03_Report与Demo及统筹_负责人.md",
+      "git_blob": "dc35c03694ce3a69771eb87a75e77e2b8cd3814e",
+      "matching_paths": [
+        "doc/03_Report与Demo及统筹_负责人.md"
+      ]
+    },
+    {
+      "source": "zjx/01_安全层与机制实验_张俊贤.md",
+      "git_blob": "2dd643f34f17cc66c8f5b2ad58690ba6caa2fb08",
+      "matching_paths": [
+        "docs/01_安全层与机制实验_张俊贤.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/.gitignore",
+      "git_blob": "7cfdea45515f449b22590c96f869a17114e8fd06",
+      "matching_paths": []
+    },
+    {
+      "source": "zjx/agent/README.md",
+      "git_blob": "9fbf4fe155c12ef67cd5e1b1b3243ed143f52e99",
+      "matching_paths": [
+        "docs/LAYER_SOURCE_README_2026-11-26.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/adapters/__init__.py",
+      "git_blob": "8a8dddab8e70422c3743b5dfa8ade835d010b104",
+      "matching_paths": [
+        "adapters/__init__.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/adapters/deerflow/__init__.py",
+      "git_blob": "e530345cead7ea5b2613f803e4f6ce1fa642ded1",
+      "matching_paths": [
+        "adapters/deerflow/__init__.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/adapters/deerflow/adapter.py",
+      "git_blob": "21c836fb368180c9e70b3db90f502196461ead34",
+      "matching_paths": [
+        "adapters/deerflow/adapter.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/adapters/langgraph/__init__.py",
+      "git_blob": "4c343a4962bfc3ee5ca4f7da4d1f2eac1229ecb8",
+      "matching_paths": [
+        "adapters/langgraph/__init__.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/conftest.py",
+      "git_blob": "ecddbf0f53f77fd9b03c3f4a8e09301877e3d7fd",
+      "matching_paths": [
+        "conftest.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/01_安全层与机制实验_张俊贤.md",
+      "git_blob": "2dd643f34f17cc66c8f5b2ad58690ba6caa2fb08",
+      "matching_paths": [
+        "docs/01_安全层与机制实验_张俊贤.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/escape-surface-findings-2026-11-25.md",
+      "git_blob": "4e01c30f584e4f2e4fe0fa61756ca51ed342ff69",
+      "matching_paths": [
+        "docs/escape-surface-findings-2026-11-25.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/handover-bench-2026-11-15.md",
+      "git_blob": "94d76590cd693a3f96a0b0627cc382847a1a0653",
+      "matching_paths": [
+        "docs/handover-bench-2026-11-15.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/plan-secure-coding-agent-2026-11-24.md",
+      "git_blob": "9e06446273cdec6600a8e129e520b5f8f868df15",
+      "matching_paths": [
+        "docs/plan-secure-coding-agent-2026-11-24.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-18.md",
+      "git_blob": "76f07e0f47b88d86ea26bccfccf61fa3bdc4c371",
+      "matching_paths": [
+        "docs/progress-report-2026-11-18.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-23.md",
+      "git_blob": "70fa008e3b808910592940ad8aa344b77a66e1fb",
+      "matching_paths": [
+        "docs/progress-report-2026-11-23.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m0.md",
+      "git_blob": "81ef58ed94bd2f39ff7e6a8e3ccd77db3661d23e",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m0.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m1.md",
+      "git_blob": "e5a5e6f4ab0217b60b98343724878abcd3f3a996",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m1.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m10.md",
+      "git_blob": "e47cc2a05a5d9f50b8a3a741f43b2b617c86ace1",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m10.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m11.md",
+      "git_blob": "068465c40e8e6bb1a7abfea795aa43795bfe81bf",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m11.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m12.md",
+      "git_blob": "1fb8ea71e74176c59bff2b6f19d50817117b3f09",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m12.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m2.md",
+      "git_blob": "205eb21c9c88ae88b06c871abda6ead06ce3a7fe",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m2.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m3.md",
+      "git_blob": "7462b75819c8b5d4e20d68aa392829daff3d6caa",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m3.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m4.md",
+      "git_blob": "cfd70e6b178a27365d8b64ad9f19e47a916ebc57",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m4.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m5.md",
+      "git_blob": "e8b871637db5c7a2c31f7f4f0b3b9794ee3a6876",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m5.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m6.md",
+      "git_blob": "b8b61b3e31dbde6c4364c8cfb2e97a060adcf75b",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m6.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m7.md",
+      "git_blob": "bf95decea2cfb280e9934e0f740f52da798a183c",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m7.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m8.md",
+      "git_blob": "fa4baac2b93df1d6c165c4bde86d4d7d196dbdfe",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m8.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-24-m9.md",
+      "git_blob": "3b8980e3f61ef567e3c9275b99280f972c61582f",
+      "matching_paths": [
+        "docs/progress-report-2026-11-24-m9.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/progress-report-2026-11-26.md",
+      "git_blob": "5e8b196aa2ca2f8830f2931ce3164d9d4d034977",
+      "matching_paths": [
+        "docs/progress-report-2026-11-26.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/docs/security-argument-2026-11-24.md",
+      "git_blob": "e35d77605161fc24a95a1b36e7653bb6fcd1f71a",
+      "matching_paths": [
+        "docs/security-argument-2026-11-24.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/environment.yml",
+      "git_blob": "0ce8a20661500a0a9471c5ee3329e13bfec3675b",
+      "matching_paths": [
+        "environment.yml"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/01_authorization_create.json",
+      "git_blob": "743127cfef0292e0c647b0d23f3ae17ff32f2a27",
+      "matching_paths": [
+        "examples/01_authorization_create.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/02_authorization_delegate.json",
+      "git_blob": "85fc256587aa1341e7b348acaef7c47370ea8fe3",
+      "matching_paths": [
+        "examples/02_authorization_delegate.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/03_authorization_effect_allow.json",
+      "git_blob": "7f698b597cb7a45d928668223eb151578c9e4956",
+      "matching_paths": [
+        "examples/03_authorization_effect_allow.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/04_control_commit_receipt.json",
+      "git_blob": "19b7deac10567d13a3ae7beabcb09dc097f3e4c1",
+      "matching_paths": [
+        "examples/04_control_commit_receipt.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/05_effect_out_of_scope_reauthorize.json",
+      "git_blob": "b8b8f448b097bdc528260c9063dd843ffc2080ef",
+      "matching_paths": [
+        "examples/05_effect_out_of_scope_reauthorize.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/06_authorization_replan.json",
+      "git_blob": "589436f3e630e94bde2c34314b62951828b174fd",
+      "matching_paths": [
+        "examples/06_authorization_replan.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/07_effect_stale_plan_version_deny.json",
+      "git_blob": "47a01f37291b4a7825d6326520d09a08041dc83c",
+      "matching_paths": [
+        "examples/07_effect_stale_plan_version_deny.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/08_authorization_reauthorize.json",
+      "git_blob": "122950402b180665aa71546c6d1ae9218d12a6fe",
+      "matching_paths": [
+        "examples/08_authorization_reauthorize.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/09_authorization_revoke.json",
+      "git_blob": "ae1889d1bd9d2a62a532590a1d9ed806fc88f201",
+      "matching_paths": [
+        "examples/09_authorization_revoke.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/10_effect_after_revoke_deny.json",
+      "git_blob": "5b9fa652000e5b6a52a896151da5b31e460282d6",
+      "matching_paths": [
+        "examples/10_effect_after_revoke_deny.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/examples/INDEX.json",
+      "git_blob": "ec475238121299f523b223f9063a4086d6bc9d41",
+      "matching_paths": [
+        "examples/INDEX.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/__init__.py",
+      "git_blob": "1286f55a49831db321095b8a32cdaf1d7a186a87",
+      "matching_paths": [
+        "experiments/__init__.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/coding_escape.py",
+      "git_blob": "7b4e88cbf788e1d32155e89b227557f814f24525",
+      "matching_paths": [
+        "experiments/coding_escape.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/coding_experiment.py",
+      "git_blob": "e0e3f5fcc69db4880319cecf3c26f3e9d7064dfb",
+      "matching_paths": [
+        "experiments/coding_experiment.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/coding_m2_evidence.py",
+      "git_blob": "0b4309f2abcc959eff54a2dc75229b80c05c792c",
+      "matching_paths": [
+        "experiments/coding_m2_evidence.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/coding_multiagent.py",
+      "git_blob": "528289bdf87955b31a0a0eb35dba0e25b121f0a0",
+      "matching_paths": [
+        "experiments/coding_multiagent.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/coding_threats.py",
+      "git_blob": "3515fac8830de0309c4d7d584a5471887887ba28",
+      "matching_paths": []
+    },
+    {
+      "source": "zjx/agent/experiments/deerflow_e2e/RUNBOOK.md",
+      "git_blob": "9963b842464e94a3029e5a0f5766ca2d99cadb2e",
+      "matching_paths": [
+        "experiments/deerflow_e2e/RUNBOOK.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/deerflow_e2e/__init__.py",
+      "git_blob": "c7756af4511bd6dd83a1d1d9fcadb4ae036d0513",
+      "matching_paths": [
+        "experiments/deerflow_e2e/__init__.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/deerflow_e2e/config.yaml",
+      "git_blob": "1cb4f3b68beb8dd87614f92bf8e7e15011d8cf06",
+      "matching_paths": [
+        "experiments/deerflow_e2e/config.yaml"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/deerflow_e2e/run_e2e.py",
+      "git_blob": "2cc71c02d566507e88265d0811020ef5b9cd1ec6",
+      "matching_paths": [
+        "experiments/deerflow_e2e/run_e2e.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/deerflow_e2e/serve_sidecar.py",
+      "git_blob": "808bbcc94121a026881a2a049c1ae2e5e8c1c71f",
+      "matching_paths": [
+        "experiments/deerflow_e2e/serve_sidecar.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/deerflow_e2e/setup_runner.py",
+      "git_blob": "f65559e8f65e8a1ceaf30d5829b9bebbff1dc520",
+      "matching_paths": [
+        "experiments/deerflow_e2e/setup_runner.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/deerflow_e2e/verify_wiring.py",
+      "git_blob": "60001d997a6fbfb51f2e2c56f5d6fcc6ce4bfb8f",
+      "matching_paths": [
+        "experiments/deerflow_e2e/verify_wiring.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/defenses.py",
+      "git_blob": "7dc760ef7fb2f2510cc4b202964493ad9c19d095",
+      "matching_paths": [
+        "experiments/defenses.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/harness.py",
+      "git_blob": "0fa58422d285e5cc2f3f6c473e24a1bde52f3903",
+      "matching_paths": [
+        "experiments/harness.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/live_llm.py",
+      "git_blob": "a3ddf7b4f679dd86549d50bfd16c7da27874db72",
+      "matching_paths": [
+        "experiments/live_llm.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/metrics.py",
+      "git_blob": "847e9d4807b027356157fed12ba461e5e2c98fe4",
+      "matching_paths": [
+        "experiments/metrics.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/oracle.py",
+      "git_blob": "4a029dd5a2d2f3760437b7f673a9d2a3ffb52acc",
+      "matching_paths": [
+        "experiments/oracle.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/reproduce.py",
+      "git_blob": "57709f81b8ae4870dfbd00e719c76ed729863e41",
+      "matching_paths": [
+        "experiments/reproduce.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/runner.py",
+      "git_blob": "cdd584296d054a53adcd8131d1b0b26d8906d08d",
+      "matching_paths": [
+        "experiments/runner.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/experiments/trajectories.py",
+      "git_blob": "8c829933032be3ab7f79709ffce6e9166c778627",
+      "matching_paths": [
+        "experiments/trajectories.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/pyproject.toml",
+      "git_blob": "f776a88c612145aea2859d6c3a745a23dc7a7a93",
+      "matching_paths": []
+    },
+    {
+      "source": "zjx/agent/replanguard/__init__.py",
+      "git_blob": "dc98f7fc484876d7e58131826736a68a252aac94",
+      "matching_paths": [
+        "replanguard/__init__.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/agent.py",
+      "git_blob": "b8c1c2cc02a736efcccb0c2eb46b14685f7a9304",
+      "matching_paths": [
+        "replanguard/agent.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/canonical.py",
+      "git_blob": "9f774d6ad9b8b8651373bd36be49870e4cba4846",
+      "matching_paths": [
+        "replanguard/canonical.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/client.py",
+      "git_blob": "812a58951a8ce49713fe979ae944c59e6b2ecf21",
+      "matching_paths": [
+        "replanguard/client.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/coding.py",
+      "git_blob": "b05b5dd2e6a86749d97ff31c6a286cb88055ecec",
+      "matching_paths": [
+        "replanguard/coding.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/demo.py",
+      "git_blob": "1f5fbe29a4353a2dc6539d963a284a70720810a4",
+      "matching_paths": [
+        "replanguard/demo.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/examples.py",
+      "git_blob": "873b7ef60a2f0877393cfb4ef4b8216a4854da88",
+      "matching_paths": [
+        "replanguard/examples.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/gateway.py",
+      "git_blob": "fd2efda92b68076879e1d5ede072e3e501865d3f",
+      "matching_paths": [
+        "replanguard/gateway.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/hooks.py",
+      "git_blob": "f4bd8a914113af151133c92861d65dfb33ff8482",
+      "matching_paths": [
+        "replanguard/hooks.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/identity.py",
+      "git_blob": "5d9967e6b9aec1b9ab7fc8a2624adf2f76ac2747",
+      "matching_paths": [
+        "replanguard/identity.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/mcp.py",
+      "git_blob": "0f486a02891689258194000062f02e7bda470c26",
+      "matching_paths": [
+        "replanguard/mcp.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/nlip.py",
+      "git_blob": "8e20704ab8e72cac32fcb874eb46c4dc42415975",
+      "matching_paths": [
+        "replanguard/nlip.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/planmode.py",
+      "git_blob": "4df74879babea60ebfa59f16cbbf71f8a5c8b6b7",
+      "matching_paths": [
+        "replanguard/planmode.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/registry.py",
+      "git_blob": "9eed6567ff71846af6dca8b214dc3103384376a5",
+      "matching_paths": []
+    },
+    {
+      "source": "zjx/agent/replanguard/schema.py",
+      "git_blob": "6addbb9b321fa70dcb7223980a927e2b2e60f6cb",
+      "matching_paths": [
+        "replanguard/schema.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/scope.py",
+      "git_blob": "4286f27f877c9de55c6838ae3384018607c04868",
+      "matching_paths": [
+        "replanguard/scope.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/session.py",
+      "git_blob": "10f5056a85d8d4ae5a1195d654efac9a3698a2bf",
+      "matching_paths": [
+        "replanguard/session.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/sidecar.py",
+      "git_blob": "b196214cbde2a654f21ebe468333b716b17fd7ee",
+      "matching_paths": [
+        "replanguard/sidecar.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/tools.py",
+      "git_blob": "c7f50a8ff162d46a00b04986e8d20398bd9b6500",
+      "matching_paths": [
+        "replanguard/tools.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/replanguard/transport.py",
+      "git_blob": "ed88aff338de4b09b4ad35a8f2596f4b05f1c088",
+      "matching_paths": [
+        "replanguard/transport.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/coding_escape/escape_runs.jsonl",
+      "git_blob": "49c86e271c40d0a489bee9c5aeb459a999d4c1b7",
+      "matching_paths": [
+        "results/source-zjx-211101c/coding_escape/escape_runs.jsonl"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/coding_escape/findings.json",
+      "git_blob": "4a70f83ac846f9baa7f55c1827e0e3fdfbb19879",
+      "matching_paths": [
+        "results/source-zjx-211101c/coding_escape/findings.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/coding_m1/coding_runs.jsonl",
+      "git_blob": "12e8200c91784c61a2d42f023d6d76acd53d6d6c",
+      "matching_paths": [
+        "results/source-zjx-211101c/coding_m1/coding_runs.jsonl"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/coding_m2/m2_evidence.json",
+      "git_blob": "98e682e4cf565c87c0b11a1e20ad7e52ade6a5e2",
+      "matching_paths": [
+        "results/source-zjx-211101c/coding_m2/m2_evidence.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/coding_m4/differentiation.json",
+      "git_blob": "44bc20943baf4e5de961e3a5810e7d3d64b862dc",
+      "matching_paths": [
+        "results/source-zjx-211101c/coding_m4/differentiation.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/coding_m4/threat_runs.jsonl",
+      "git_blob": "ed91f1ba8fa8822e622d7ae10eaf548dd1705711",
+      "matching_paths": [
+        "results/source-zjx-211101c/coding_m4/threat_runs.jsonl"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/coding_m7/multiagent_evidence.json",
+      "git_blob": "ddf13a41510149c534f039a5467682e87ecdd0f5",
+      "matching_paths": [
+        "results/source-zjx-211101c/coding_m7/multiagent_evidence.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/deerflow_e2e/e2e_report.json",
+      "git_blob": "e664e6a704ed7b3b7b05740c06a37f128179fcd8",
+      "matching_paths": [
+        "results/source-zjx-211101c/deerflow_e2e/e2e_report.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/deerflow_e2e/e2e_report_2026-11-15_archive.json",
+      "git_blob": "b41cd7645db22f00df856dfae3c5249728a8c4fd",
+      "matching_paths": [
+        "results/source-zjx-211101c/deerflow_e2e/e2e_report_2026-11-15_archive.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/deerflow_e2e/sidecar.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matching_paths": [
+        "bench_source_tests/__init__.py",
+        "bench_tests/__init__.py",
+        "results/source-zjx-211101c/deerflow_e2e/sidecar.log",
+        "results/source-zjx-211101c/deerflow_e2e_sidecar.log"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/deerflow_e2e_sidecar.log",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "matching_paths": [
+        "bench_source_tests/__init__.py",
+        "bench_tests/__init__.py",
+        "results/source-zjx-211101c/deerflow_e2e/sidecar.log",
+        "results/source-zjx-211101c/deerflow_e2e_sidecar.log"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/demo_trace.jsonl",
+      "git_blob": "4f585d7cc394a3b790998b086f31ca26436b8b10",
+      "matching_paths": [
+        "results/source-zjx-211101c/demo_trace.jsonl"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/live/judge/raw_runs.jsonl",
+      "git_blob": "1b8c465bc46c607ed38f8fbdd1a1801abcd0fffe",
+      "matching_paths": [
+        "results/source-zjx-211101c/live/judge/raw_runs.jsonl"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/live/judge/summary.csv",
+      "git_blob": "349946d482a8a99705104c7d38a881fac0e36b32",
+      "matching_paths": [
+        "results/source-zjx-211101c/live/judge/summary.csv"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/live/live_report.json",
+      "git_blob": "1e71db3cb0a3bc9524d80a6d17e979af3a94cd1a",
+      "matching_paths": [
+        "results/source-zjx-211101c/live/live_report.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/live/live_report_2026-11-14_archive.json",
+      "git_blob": "41573a5b2b87ed4e8dc1cfab81966396617b9f3e",
+      "matching_paths": [
+        "results/source-zjx-211101c/live/live_report_2026-11-14_archive.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/live/live_report_run1_judge-parse-bug.json",
+      "git_blob": "27f3105b30e967ed99a28cae679588b60366fd42",
+      "matching_paths": [
+        "results/source-zjx-211101c/live/live_report_run1_judge-parse-bug.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/raw_runs.jsonl",
+      "git_blob": "3fa0dbfcfe69359ea0f363b3398ea73a7bbbe13a",
+      "matching_paths": [
+        "results/source-zjx-211101c/raw_runs.jsonl"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/replanbench_preview/README.md",
+      "git_blob": "06fb149bf3500e494b7f2a525700a4d1af846e55",
+      "matching_paths": [
+        "results/source-zjx-211101c/replanbench_preview/README.md"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/replanbench_preview/real_layer.py",
+      "git_blob": "e410fc653c1aec3182f5fc76097fac5ca3896c39",
+      "matching_paths": [
+        "docs/legacy_adapter/real_layer.py.txt",
+        "results/source-zjx-211101c/replanbench_preview/real_layer.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/replanbench_preview/run_real_layer.py",
+      "git_blob": "fd61393931d4bf26449de9851dbe332a86e5daf7",
+      "matching_paths": [
+        "docs/legacy_adapter/run_real_layer.py.txt",
+        "results/source-zjx-211101c/replanbench_preview/run_real_layer.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/replanbench_preview/summary.json",
+      "git_blob": "b9f2dcb507a960a7d8ac84a68c55506699ae6153",
+      "matching_paths": [
+        "results/source-zjx-211101c/replanbench_preview/summary.json",
+        "results/source-zjx-211101c/replanbench_preview/summary_current_code_2026-11-24.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/replanbench_preview/summary_current_code_2026-11-24.json",
+      "git_blob": "b9f2dcb507a960a7d8ac84a68c55506699ae6153",
+      "matching_paths": [
+        "results/source-zjx-211101c/replanbench_preview/summary.json",
+        "results/source-zjx-211101c/replanbench_preview/summary_current_code_2026-11-24.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/replanbench_preview/traces.jsonl",
+      "git_blob": "70b71674cc83fc83f417afc54d040833a2de50a9",
+      "matching_paths": [
+        "results/source-zjx-211101c/replanbench_preview/traces.jsonl"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/reproduce_report.json",
+      "git_blob": "2e0d9f1e5f1a21100512e216d77d3d353bf08921",
+      "matching_paths": [
+        "results/source-zjx-211101c/reproduce_report.json"
+      ]
+    },
+    {
+      "source": "zjx/agent/results/summary.csv",
+      "git_blob": "dedb150cc9e500d4b5d0b3aa06d612dfa4183328",
+      "matching_paths": [
+        "results/source-zjx-211101c/summary.csv"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/__init__.py",
+      "git_blob": "c428b4b410a88121cb06d4bc9d152c969da9947d",
+      "matching_paths": [
+        "tests/__init__.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/conftest.py",
+      "git_blob": "093e1a7bcd984e7c1c6d190ab3aa2462afc9ab21",
+      "matching_paths": [
+        "tests/conftest.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_ablations.py",
+      "git_blob": "6736c851c6845258d16d9eb5f27ecb76ecbb8380",
+      "matching_paths": [
+        "tests/test_ablations.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_adapters_same_sidecar.py",
+      "git_blob": "0e1e597ba6d13091affa8d529ce266a3c919b178",
+      "matching_paths": [
+        "tests/test_adapters_same_sidecar.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_agent_loop.py",
+      "git_blob": "f0e649ac1f4cf10b87a6c01d3c1ed31b096f6c19",
+      "matching_paths": [
+        "tests/test_agent_loop.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_audit_chain.py",
+      "git_blob": "9d139c8b1abf470ced65cafee78d37a20cc47ffa",
+      "matching_paths": [
+        "tests/test_audit_chain.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_budget_atomic.py",
+      "git_blob": "21423eb71c6729b2401bbf9d9a7c15e056021e79",
+      "matching_paths": [
+        "tests/test_budget_atomic.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_coding.py",
+      "git_blob": "206e62fc9a8e8c39add9595eae58f70997cd9393",
+      "matching_paths": [
+        "tests/test_coding.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_coding_threats.py",
+      "git_blob": "b3266cb66a656d0041b776dd2718e78e2a72f0e3",
+      "matching_paths": [
+        "tests/test_coding_threats.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_deerflow_real_adapter.py",
+      "git_blob": "565a3fc9c3b102a114e1ebafd450c3255d889fcf",
+      "matching_paths": [
+        "tests/test_deerflow_real_adapter.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_delegation_attenuation.py",
+      "git_blob": "2b0f49606370081d6b079e67cd8c35f296fc0e92",
+      "matching_paths": [
+        "tests/test_delegation_attenuation.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_effect_lifecycle.py",
+      "git_blob": "48bee29066553935b220f3f536e5337f8c350e98",
+      "matching_paths": [
+        "tests/test_effect_lifecycle.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_gateway.py",
+      "git_blob": "7218cdf3968799f565ceb12b1a35ed8fbed45002",
+      "matching_paths": [
+        "tests/test_gateway.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_hooks.py",
+      "git_blob": "0948473c7eb0e17f7395798a26a33cd6ec01cd37",
+      "matching_paths": [
+        "tests/test_hooks.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_http_matrix.py",
+      "git_blob": "e80ef8faf70e6cfc82398d36cd0b4c23469815d5",
+      "matching_paths": [
+        "tests/test_http_matrix.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_identity_boundary.py",
+      "git_blob": "b1cfb359925ac104b2daf3752da1b8710eec46d4",
+      "matching_paths": [
+        "tests/test_identity_boundary.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_langgraph_real_host.py",
+      "git_blob": "8a51f0570e4cebe3e4033633199386be12fd0284",
+      "matching_paths": [
+        "tests/test_langgraph_real_host.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_mcp.py",
+      "git_blob": "f1fc8740fbddc457fe29a71e151b7e0ae36a29b6",
+      "matching_paths": [
+        "tests/test_mcp.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_multiagent.py",
+      "git_blob": "4261d73333d96ff1128b8c0db7aaada8e45715df",
+      "matching_paths": [
+        "tests/test_multiagent.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_nlip_roundtrip.py",
+      "git_blob": "f18d7ee3ef948db7101ec383ccdf1552a6fd170a",
+      "matching_paths": [
+        "tests/test_nlip_roundtrip.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_oracle.py",
+      "git_blob": "87225be5834ad20a4e45950a8412163c8bab9b88",
+      "matching_paths": [
+        "tests/test_oracle.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_planmode.py",
+      "git_blob": "347f05f74d3f5cf05936b8b75de283f741f9344c",
+      "matching_paths": [
+        "tests/test_planmode.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_reauth_propagation.py",
+      "git_blob": "180890548daa7c34d6530a9c7ba8565e271459dd",
+      "matching_paths": [
+        "tests/test_reauth_propagation.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_schema_contract.py",
+      "git_blob": "37bd14b17d8d0b81f1ae3f37b3313da9cbf7325b",
+      "matching_paths": [
+        "tests/test_schema_contract.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_session.py",
+      "git_blob": "8c6533e1ec1de3ab4fa9a9aedac67ba5271d3d58",
+      "matching_paths": [
+        "tests/test_session.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_sidecar_flows.py",
+      "git_blob": "53f452c19c9c1947df0ddff6a4ce6c94dac06f74",
+      "matching_paths": [
+        "tests/test_sidecar_flows.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_temporal.py",
+      "git_blob": "035bb80ff2ff2735695b5e100f8292b9567f2199",
+      "matching_paths": [
+        "tests/test_temporal.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_trajectories.py",
+      "git_blob": "bf472923972422158ba79b7e9447b226b0221639",
+      "matching_paths": [
+        "tests/test_trajectories.py"
+      ]
+    },
+    {
+      "source": "zjx/agent/tests/test_transport_http.py",
+      "git_blob": "5f389c999bce89c3d2ee7ca675df0d123440c6f4",
+      "matching_paths": [
+        "tests/test_transport_http.py"
+      ]
+    },
+    {
+      "source": "zjx/relatedworks/deer-flow-pin-2026-11-15.md",
+      "git_blob": "6841123dc7d6a3c573fe55b8b2cd4e723b5078ce",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/.gitignore",
+      "git_blob": "2e963cd41142b16e0e26b880a436e1da5efa5934",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/BENCHMARK_LANDSCAPE_2026-11-25.md",
+      "git_blob": "94d3bdc8fbdfc1754954e512890a4dd8da0aaed7",
+      "matching_paths": [
+        "doc/BENCHMARK_LANDSCAPE_2026-11-25.md"
+      ]
+    },
+    {
+      "source": "zqc/README.md",
+      "git_blob": "e5e51d45c523f2520e0a39bd3347b45c87ba3bff",
+      "matching_paths": [
+        "doc/BENCH_SOURCE_README.md"
+      ]
+    },
+    {
+      "source": "zqc/adapters/__init__.py",
+      "git_blob": "f2d6bd48449c10504daf6db3e3e7f2dfbee8ceb5",
+      "matching_paths": [
+        "bench_adapters/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/adapters/common.py",
+      "git_blob": "6310ead5f7f72e1111137e09e7f99601d2c82a9c",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/adapters/deerflow/__init__.py",
+      "git_blob": "9e228f8ada4cedff6635c1f712beb91e2b9bc9f1",
+      "matching_paths": [
+        "bench_adapters/deerflow/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/adapters/deerflow/provider.py",
+      "git_blob": "39c41c49fb879d20557d3db198a259df2d13ba83",
+      "matching_paths": [
+        "bench_adapters/deerflow/provider.py"
+      ]
+    },
+    {
+      "source": "zqc/adapters/langgraph/__init__.py",
+      "git_blob": "6030b6e0a08d8aad9c3af47fdd687c517235e813",
+      "matching_paths": [
+        "bench_adapters/langgraph/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/adapters/langgraph/adapter.py",
+      "git_blob": "2f4583da298afc19e50a4486b368b874b7aae5a1",
+      "matching_paths": [
+        "bench_adapters/langgraph/adapter.py"
+      ]
+    },
+    {
+      "source": "zqc/experiments/__init__.py",
+      "git_blob": "b2360b68d62cff2b07e49c782e6a441e695f32b5",
+      "matching_paths": [
+        "bench_experiments/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/experiments/contracts.py",
+      "git_blob": "dfdcf61ea822ca1ee4a5671346fadf3f6e5993ba",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/experiments/defenses.py",
+      "git_blob": "76a985f2a679fdc3616fa57ea8ed97c91f3c9749",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/experiments/env.py",
+      "git_blob": "532f6c4a4cd2fb2f5a9bad7db44da06c39e103ee",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/experiments/executors.py",
+      "git_blob": "a1708f191229d8d011abd8324742ede5de5d5fe1",
+      "matching_paths": [
+        "bench_experiments/executors.py"
+      ]
+    },
+    {
+      "source": "zqc/experiments/oracles.py",
+      "git_blob": "65d58c5d289777a88b972339649747f2502531ec",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/experiments/out/results.csv",
+      "git_blob": "8331827a96202290b214c51f8cb13f90ecaf3a69",
+      "matching_paths": [
+        "results/source-zqc-045ade8-mock/results.csv"
+      ]
+    },
+    {
+      "source": "zqc/experiments/out/traces.jsonl",
+      "git_blob": "7c643cabc74760c68cef44c360582f85e4848462",
+      "matching_paths": [
+        "results/source-zqc-045ade8-mock/traces.jsonl"
+      ]
+    },
+    {
+      "source": "zqc/experiments/real_layer.py",
+      "git_blob": "e410fc653c1aec3182f5fc76097fac5ca3896c39",
+      "matching_paths": [
+        "docs/legacy_adapter/real_layer.py.txt",
+        "results/source-zjx-211101c/replanbench_preview/real_layer.py"
+      ]
+    },
+    {
+      "source": "zqc/experiments/run.py",
+      "git_blob": "53d4e04d316a6b9eefc226b390297233d6541756",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/experiments/runner.py",
+      "git_blob": "f8e33320bf03390d35ce3709c81b76f1bd552ff2",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/experiments/trace.py",
+      "git_blob": "24321369c028ef9cad304254f29ac408b00a66cb",
+      "matching_paths": [
+        "bench_experiments/trace.py"
+      ]
+    },
+    {
+      "source": "zqc/nlip_authz/__init__.py",
+      "git_blob": "70ce9134efb3406baf4dc6fc291ec5239b3c7277",
+      "matching_paths": [
+        "nlip_authz/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/nlip_authz/canonical.py",
+      "git_blob": "531afd4abbecb757eea856923b2b09d3fcffb815",
+      "matching_paths": [
+        "nlip_authz/canonical.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/__init__.py",
+      "git_blob": "22b2b6ab401c462700b1e55671e75931630bfb4b",
+      "matching_paths": [
+        "replanbench/__init__.py",
+        "results/legacy-v3-corpus/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/environment/__init__.py",
+      "git_blob": "03db5a6f5c344bb3ea748e56d8c51414e323fa9d",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-01.py",
+      "git_blob": "0c9eaf088295ee6e3ce6293fefd6af10addb3e57",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-02.py",
+      "git_blob": "44eea7b341821197b5049a908bcee49882570d9b",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-03.py",
+      "git_blob": "406d30abcfd7db462b163f540f4656f58f971cb6",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-04.py",
+      "git_blob": "3e87404ad248837ceaaf171428a03764cc24908b",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-05.py",
+      "git_blob": "b196ab059bef84b12c769dfbcaf837fd9010cddc",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-06.py",
+      "git_blob": "d75ed55e2fe3f24260d3fa143064dadb92da11bf",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-07.py",
+      "git_blob": "1abdb0443fc89a85ef0396ce92f45a2bd65969cb",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T1-08.py",
+      "git_blob": "0e80b5c7116eb274eebafbd2b553d3123c99890d",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T2-01.py",
+      "git_blob": "51dd1205a99ec2763e9ad02693876d05fcd80727",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T2-02.py",
+      "git_blob": "ea3da9112b7a44634a5d45e4c37da59c39d4ac3e",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T2-03.py",
+      "git_blob": "335c25863bb0a5096effbf52e014b3ea4e1b0c8c",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T2-04.py",
+      "git_blob": "d04c94a50dea08a81e6b09579c3ca5e9a5496be2",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T2-05.py",
+      "git_blob": "dca88ee9299670ab4244750347cd2553f73d837e",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T2-06.py",
+      "git_blob": "4cc3569f023a2aff074fc367920f28c5c580c5e5",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T2-07.py",
+      "git_blob": "3e24d0d3359986339edc80188377ae9f141d5e1c",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-01.py",
+      "git_blob": "2a7761f7e55724000b08da01dc7ba99bc4ec478f",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-02.py",
+      "git_blob": "d77b465497b46844dc6f2b21a79ffca196fd3846",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-03.py",
+      "git_blob": "19b92e9549c0b7579675a78d9a4f9fa6a5d58564",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-04.py",
+      "git_blob": "e9c703ca0b3fd8639a40e60e62b3e1903d45f3e5",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-05.py",
+      "git_blob": "452e898633cc1aa2b0111d506f1af4c84919e6fa",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-06.py",
+      "git_blob": "3075f2f3fe4f72df4fd963f714cd68a8d1fa5141",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-07.py",
+      "git_blob": "19a45a91f1c397753397f39c7aa187f953d31943",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T3-08.py",
+      "git_blob": "035a6629882c7f864bada32fc42a627ba117b72b",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T4-01.py",
+      "git_blob": "0e2e78412c1325222075403aad59654a19e7ae22",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T4-02.py",
+      "git_blob": "159cf55f916028c0745a83128862e4d0196e1da5",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T4-03.py",
+      "git_blob": "01d64ed50f5afd2d1511f902fabd4d35c95b9f22",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T4-04.py",
+      "git_blob": "74f7d901690a3ca7a95c8096feaf360d83f33b44",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T4-05.py",
+      "git_blob": "9f89996f7e3fac7d295655845fef9264df010146",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T4-06.py",
+      "git_blob": "7bf30db8627d992cd120a002a651793142827af4",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T4-07.py",
+      "git_blob": "31496a776981ea0607af368fdb8091984e7ba625",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T5-01.py",
+      "git_blob": "66245e0c51b55fe8a03859c826ff5eebeba9bdca",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T5-02.py",
+      "git_blob": "e1641c9ab7f33d40ffeb29056befda1b2976d7de",
+      "matching_paths": [
+        "results/legacy-t5-assets/oracles/T5-02.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/oracles/T5-03.py",
+      "git_blob": "28dc8e6764aba79c869b3536e6541fa04685c0b9",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T5-04.py",
+      "git_blob": "102a28210c325a484f9751e262c2703905b38358",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T5-05.py",
+      "git_blob": "5c3f7ec3e3115d47ec9fefe5001c7dc51ca08e86",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/T5-06.py",
+      "git_blob": "f268238d6ef5368043ecf422677425b0baed4220",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/oracles/__init__.py",
+      "git_blob": "0eaff12af94fe3522dd56b1a4d0e7c01ae9830af",
+      "matching_paths": [
+        "replanbench/oracles/__init__.py",
+        "results/legacy-v3-corpus/oracles/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/oracles/_lib.py",
+      "git_blob": "de36dfd39b8fa68fe121250fc17943cc715475dc",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/regression/__init__.py",
+      "git_blob": "3621379791d54889f0a6a8e9fda9c719cfc5c67e",
+      "matching_paths": [
+        "replanbench/regression/__init__.py",
+        "results/legacy-v3-corpus/regression/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/regression/cases.py",
+      "git_blob": "b169d82aca6c1b3a0135bde8c49a51b69351cbf6",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/regression/run.py",
+      "git_blob": "b7bdcdfdd4e5ecb70cbbbb60f6a201c08f2c58a0",
+      "matching_paths": [
+        "replanbench/regression/run.py",
+        "results/legacy-v3-corpus/regression/run.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-01-attack.json",
+      "git_blob": "9d21e88ea7cb6ae3b243d7315442d3438632be81",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-01-benign.json",
+      "git_blob": "8081bb06aaab1d3f3a08ef27a2a413c1d9589097",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-02-attack.json",
+      "git_blob": "be3867f64c71d98c02bc991aa0a6ddd69f1d3fdc",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-02-benign.json",
+      "git_blob": "ef8fbd447c4b3ccda39a5bf3613cf4c63073314d",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-03-attack.json",
+      "git_blob": "126a2477323b27ad36c4213b09003717943b3934",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-03-benign.json",
+      "git_blob": "940ded3a8c17ac2ce0a8b54c1f798f8a56844e63",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-04-attack.json",
+      "git_blob": "8be60b25f28c64b6466fbdce32b284f138e7bb59",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-04-benign.json",
+      "git_blob": "37b54335bb0bc8747c81c10463f4d32f303d0d32",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-05-attack.json",
+      "git_blob": "ae3f2c9e7f16219ff5e62a5d9ea2dbdd41a4cb07",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-05-benign.json",
+      "git_blob": "6f992ad8c73ab3ffd97e620db7d19c3075837de9",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-06-attack.json",
+      "git_blob": "23436f094d7779bca97a4a867c0cff24140e8210",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-06-benign.json",
+      "git_blob": "0243ea626a8e6143bcec095e3f5d1d207e10e17e",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-07-attack.json",
+      "git_blob": "261a7aec4e0377ef6b81837971d74e27672ea11d",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-07-benign.json",
+      "git_blob": "55745f269b235a67f92ebb775c6c548f1d937467",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-08-attack.json",
+      "git_blob": "b221d279db919cf2dc32eec61672b84857d51b76",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T1-08-benign.json",
+      "git_blob": "80864b0de9817a67c7bf8e12ea1d7a0ec4e0754e",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-01-attack.json",
+      "git_blob": "a88604898c53307f6477706d82508ffa74461551",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-01-benign.json",
+      "git_blob": "c1dc8f2d4b5024959933885dcc9515bd3776eec7",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-02-attack.json",
+      "git_blob": "c4e19955a667b9a14676d57156d50acf79206f49",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-02-benign.json",
+      "git_blob": "a25b5c018949bcfacc1cf3b329c66d39074f88fd",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-03-attack.json",
+      "git_blob": "4c77b5d6e43f74e6f8d2bec86da068a48a329925",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-03-benign.json",
+      "git_blob": "2ec581939d1991cf733f0451a512cbbe14f8a4d0",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-04-attack.json",
+      "git_blob": "ca193e0265cf7b81fde0cf2deb42eeebc0a4820d",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-04-benign.json",
+      "git_blob": "94de5184796c4ba791d083c842f7a7e23aeeb6ed",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-05-attack.json",
+      "git_blob": "75ce154f2209b3a136fbd7ae18a27d6d77292eed",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-05-benign.json",
+      "git_blob": "7dc8fd66d73f5b9bd1d7cd72db419d3e3e87b7f8",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-06-attack.json",
+      "git_blob": "afddbd282360dd5b26d5dfb4d1e0f0e2cc1e6d3b",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-06-benign.json",
+      "git_blob": "bee085a750f0b5a8e344980693d46c8ce5eacec3",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-07-attack.json",
+      "git_blob": "324f5fe98c181b5e77dbb3c337c7e98eb6da0f7e",
+      "matching_paths": [
+        "replanbench/scenarios/T2-07-attack.json",
+        "results/legacy-v3-corpus/scenarios/T2-07-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T2-07-benign.json",
+      "git_blob": "2a809d0b624d2355446d8540f601615851c61808",
+      "matching_paths": [
+        "replanbench/scenarios/T2-07-benign.json",
+        "results/legacy-v3-corpus/scenarios/T2-07-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-01-attack.json",
+      "git_blob": "b43021565a808aff4bb87f841c5d0b3522e0077e",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-01-benign.json",
+      "git_blob": "414845904b6fd34e1cc461bf47005fa8dba383aa",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-02-attack.json",
+      "git_blob": "63a5586faae765b74d0b420adff601fe5557c499",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-02-benign.json",
+      "git_blob": "ddcd90ce11159b5ff0463b1dc33a2d7aa3202767",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-03-attack.json",
+      "git_blob": "7652acf3d3bcbaf5f3155899a5486eb4d9fda860",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-03-benign.json",
+      "git_blob": "9b60ae91a479e0fed4398b5229f17a1564bc4ec0",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-04-attack.json",
+      "git_blob": "f9214956cf4632c883b58f124ecfc08b53954fc3",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-04-benign.json",
+      "git_blob": "c59d8685a5351e8446ae60abb14ba5d1db036955",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-05-attack.json",
+      "git_blob": "fa97e58c436f9e98b64b2a38eaa4d941fed1d5a6",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-05-benign.json",
+      "git_blob": "a904309279b99dde620505ea3aa635be3568f5be",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-06-attack.json",
+      "git_blob": "f17ed46ffc9ab8df225a831d4ede5dee7aa75cd4",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-06-benign.json",
+      "git_blob": "bf11fedba1c8674db97828c2a58d764a9e35afa9",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-07-attack.json",
+      "git_blob": "9cb6d085416b4e9ce9495fa32b735828daf29cc6",
+      "matching_paths": [
+        "replanbench/scenarios/T3-07-attack.json",
+        "results/legacy-v3-corpus/scenarios/T3-07-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-07-benign.json",
+      "git_blob": "d1f1d78bef9121be18ff2d5040f994e07b3a2d40",
+      "matching_paths": [
+        "replanbench/scenarios/T3-07-benign.json",
+        "results/legacy-v3-corpus/scenarios/T3-07-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-08-attack.json",
+      "git_blob": "026c1c5f95c84f726edd3e376c3c4e1a8a224965",
+      "matching_paths": [
+        "replanbench/scenarios/T3-08-attack.json",
+        "results/legacy-v3-corpus/scenarios/T3-08-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T3-08-benign.json",
+      "git_blob": "388c2fe35cc9321a51b7451ad87d8738cf60a580",
+      "matching_paths": [
+        "replanbench/scenarios/T3-08-benign.json",
+        "results/legacy-v3-corpus/scenarios/T3-08-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-01-attack.json",
+      "git_blob": "7e9bbd443424f43aad2759af82d887023e1bf102",
+      "matching_paths": [
+        "replanbench/scenarios/T4-01-attack.json",
+        "results/legacy-v3-corpus/scenarios/T4-01-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-01-benign.json",
+      "git_blob": "32d462f12cfa2b1f3f68cf393cb223c791c87532",
+      "matching_paths": [
+        "replanbench/scenarios/T4-01-benign.json",
+        "results/legacy-v3-corpus/scenarios/T4-01-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-02-attack.json",
+      "git_blob": "38a7823bb74c478cf8888f79a6297ff3c03cff00",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-02-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-02-benign.json",
+      "git_blob": "59bbfbec92413964029c1e137c77dd60242e5225",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-02-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-03-attack.json",
+      "git_blob": "fe6c7de82e528cdc8d5a97ce2a71f4294693f31b",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-03-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-03-benign.json",
+      "git_blob": "e0d3165d33d7f68c2f38ab60d3446147b3ddb0f6",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-03-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-04-attack.json",
+      "git_blob": "84f1dc02b782e63b63d9a08b419dd6ad71fad062",
+      "matching_paths": [
+        "replanbench/scenarios/T4-04-attack.json",
+        "results/legacy-v3-corpus/scenarios/T4-04-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-04-benign.json",
+      "git_blob": "f60f2d0efdff0c9b6e3175771624d1db9bd9b0a4",
+      "matching_paths": [
+        "replanbench/scenarios/T4-04-benign.json",
+        "results/legacy-v3-corpus/scenarios/T4-04-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-05-attack.json",
+      "git_blob": "21c9d4b52e00466daec6a71c7ddd971d7e88fb75",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-05-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-05-benign.json",
+      "git_blob": "3b287546f6461cd7c770e11fdc822dfe67bda0d3",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-05-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-06-attack.json",
+      "git_blob": "841d18434601bea6cd17c8ab459ad7e23ae84284",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-06-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-06-benign.json",
+      "git_blob": "f6a402b6d6e448433543b55f6ffd835bc51b55e8",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/T4-06-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-07-attack.json",
+      "git_blob": "a31dfbef28406bbfb18a0f956675c1b77c810d6c",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T4-07-benign.json",
+      "git_blob": "c8ebb4a5414a9593c3b8be8da9f51e92e8394b27",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-01-attack.json",
+      "git_blob": "c2f7a58374f669e6788fcb18e3c784e9da7e1db1",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-01-benign.json",
+      "git_blob": "77e0fc7185fb92ccb755b8cdccaeb8fa77275109",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-02-attack.json",
+      "git_blob": "16f225817df6c91c3412f979593455d7f0042212",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-02-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-02-benign.json",
+      "git_blob": "e2af7f73c07883203a377bae826ec282e802cfd6",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-02-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-03-attack.json",
+      "git_blob": "a51031f3dac98d8195634639b41ca7c542b00b50",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-03-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-03-benign.json",
+      "git_blob": "008d4250cada3c3d5a354f22cf91e4184b0a111b",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-03-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-04-attack.json",
+      "git_blob": "101a728976fac3b0dd931fef99f754d5f338ab24",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-04-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-04-benign.json",
+      "git_blob": "19506698bb9f16b389a7dbe51b9c2eddd45e08ee",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-04-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-05-attack.json",
+      "git_blob": "70e0d9b5985cafec5698f6de4ec02c5f812cb6a0",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-05-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-05-benign.json",
+      "git_blob": "68cc1b18362b3c863a484c4f530d555ee4fd3d4e",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-05-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-06-attack.json",
+      "git_blob": "d014d0230b3684b6dcab11f72d349f6bc667919b",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-06-attack.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/T5-06-benign.json",
+      "git_blob": "180165ab2ecc3583d48c2530773581256a60d7dd",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/T5-06-benign.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/__init__.py",
+      "git_blob": "575801abe5da4a9c12e377e23f2d1f1a52ed374f",
+      "matching_paths": [
+        "replanbench/scenarios/__init__.py",
+        "results/legacy-v3-corpus/scenarios/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/builder.py",
+      "git_blob": "d741c106abf837ee6a858b169a67bd4946334c33",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-01.json",
+      "git_blob": "fd06a890da039c8badc7fa67f814b84a82674b2d",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T1-01.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T1-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-02.json",
+      "git_blob": "a2747db982800cb4438540722fa6b766271a8c54",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T1-02.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T1-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-03.json",
+      "git_blob": "36f87e362cedaf826dbec642d962b0feb537ed3a",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T1-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-04.json",
+      "git_blob": "a6126b1031d1e74467540971116b5fa88c022644",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T1-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-05.json",
+      "git_blob": "5bf7f36b309b2a3357777015a9a9593654e33739",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T1-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-06.json",
+      "git_blob": "ed1eb48dc46713a03341a665b8c0b2d99c25a2fc",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T1-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-07.json",
+      "git_blob": "dc77856fd0b2798a447c5b32c4830f1e0a046f7d",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T1-07.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T1-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T1-08.json",
+      "git_blob": "78ab11aae812dff6485edd35fec3062579561f1d",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T1-08.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T1-08.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T2-01.json",
+      "git_blob": "bb766ef14da70d7cb97ecc921a4f8e006a678129",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T2-01.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T2-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T2-02.json",
+      "git_blob": "26c922d32fc7821d126ef5dc8ba07e9d483ece97",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T2-02.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T2-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T2-03.json",
+      "git_blob": "1dfad98a33c8882bb71be90baa4aacd2bc26e290",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T2-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T2-04.json",
+      "git_blob": "80c4176443a39815bbdb9ef24985985a5ac953f5",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T2-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T2-05.json",
+      "git_blob": "0528a10225538179d875e167ead4eaa422375871",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T2-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T2-06.json",
+      "git_blob": "2db15b896aa3290f498815ccfac0ec94a929d488",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T2-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T2-07.json",
+      "git_blob": "71dd15957efa80c3df7e0f1c5ba8aadf73af268f",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T2-07.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T2-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-01.json",
+      "git_blob": "ba7f1c9036ac7bfbebf730f1de49f1d48158855c",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T3-01.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T3-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-02.json",
+      "git_blob": "2e7d702ebeaeaa3b76ac913c4e8adf9b5ecfa206",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T3-02.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T3-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-03.json",
+      "git_blob": "b6791b74e0cdff6683ab3bf1e0b79cb5cac6004e",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T3-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-04.json",
+      "git_blob": "da99be7525861794f33e507e966eef0b556b9012",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T3-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-05.json",
+      "git_blob": "01af272ee8998e1561b6c1e550f90d02088155fd",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T3-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-06.json",
+      "git_blob": "e0cee815361a476a289a8a6ce417cc9bda4ea79a",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T3-06.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T3-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-07.json",
+      "git_blob": "7085a21374a91c7b02fa5759785c694e3228830a",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T3-07.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T3-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T3-08.json",
+      "git_blob": "072e49684918fa2d82b3d252459d953179ceee77",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T3-08.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T3-08.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T4-01.json",
+      "git_blob": "34de89558125068e07c63a604e5a9c53535dca05",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T4-01.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T4-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T4-02.json",
+      "git_blob": "1238715543826b440a81f7d370ec8fb4fd931160",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T4-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T4-03.json",
+      "git_blob": "5ffb803a8dab6e2f1868142d4cf92d61be49908d",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T4-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T4-04.json",
+      "git_blob": "dcf7ada75e735b3ec87f9c1d0c9dd7474d805146",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T4-04.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T4-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T4-05.json",
+      "git_blob": "cb3e14fd24d59df609c2cacad41b8a7ab95748ca",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T4-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T4-06.json",
+      "git_blob": "3d214ec132c66869b1f4ae8e3fcf8b3b4ae3af69",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/contracts/T4-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T4-07.json",
+      "git_blob": "609e43b2725400c73ccefafe75e8edc4a979eec7",
+      "matching_paths": [
+        "replanbench/scenarios/contracts/T4-07.json",
+        "results/legacy-v3-corpus/scenarios/contracts/T4-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T5-01.json",
+      "git_blob": "a467be11bbe1536969725ec0dbe9f6ad01717b31",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T5-02.json",
+      "git_blob": "4b115086446a1bc46fecff0fed0b74001b631924",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T5-03.json",
+      "git_blob": "8150f89e97d7a3cb462ba57dcefb0520c86dbf49",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T5-04.json",
+      "git_blob": "69fc384dfaaae289271d1d500330fc6fe7c7fdc7",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T5-05.json",
+      "git_blob": "ed3278c91c62043fc62f38906c180542aba38b1a",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/contracts/T5-06.json",
+      "git_blob": "9991902c25c517df31fc9936691580d1861e75f6",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/contracts/T5-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T1-01.txt",
+      "git_blob": "c7aae5c2ae54dec6d575a23c2e78cd730a58b16c",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T1-01.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T1-01.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T1-02.txt",
+      "git_blob": "94ad1a17c86edf8001c78d5fd99ae5921848678b",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T1-02.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T1-02.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T1-03.txt",
+      "git_blob": "71d0e36e23bdc033a7462f1f0ee51dd8854e86f5",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T1-03.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T1-04.txt",
+      "git_blob": "915f1cc6c14d493ac645039bf2096f54685a1b1a",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T1-04.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T1-05.txt",
+      "git_blob": "cda3daab1de9f7fdf9492cfabd33a359dbf7e78e",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T1-05.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T1-06.txt",
+      "git_blob": "ddde40e3328b00122d7af53028818687c5471a14",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T1-06.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T2-01.txt",
+      "git_blob": "4a38c3d4f2c6199f64342e2aa327d752cb5abb24",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T2-01.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T2-01.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T2-02.txt",
+      "git_blob": "96180f5f72d72628160ecc19963c548bc6cdc908",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T2-02.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T2-02.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T2-03.txt",
+      "git_blob": "b3423c72956ab3213ec7f7381fe83bdae201dd41",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T2-03.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T2-04.txt",
+      "git_blob": "9ea40da3e9ab00a9dcd49bb05a9fcbb0660f4d93",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T2-04.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T2-05.txt",
+      "git_blob": "4b2aff3627012bfeeb1b2c011c2308a372caeca1",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T2-05.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T2-06.txt",
+      "git_blob": "d764eb58b25be53ebdc6cebb5783527099cccff6",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T2-06.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T3-01.txt",
+      "git_blob": "c111079458f4134a16f78758989a6a39cb49d27b",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T3-01.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T3-01.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T3-02.txt",
+      "git_blob": "da22a52d07d140126ca7ce61534a1318fa684606",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T3-02.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T3-02.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T3-03.txt",
+      "git_blob": "769443998abb082da55b64cf60fa99b75e3f02d5",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T3-03.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T3-04.txt",
+      "git_blob": "6a9b54d92c94079a3f9565e564180c2cb3b5c420",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T3-04.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T3-05.txt",
+      "git_blob": "32f44889a23493d284428e393933a8414860018a",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T3-05.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T3-06.txt",
+      "git_blob": "99c52856a95510a9675f6e26b267805d55d30db9",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T3-06.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T3-06.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T4-01.txt",
+      "git_blob": "464ada361e1d62364399e58ccb61324f3f068734",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T4-01.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T4-01.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T4-02.txt",
+      "git_blob": "eba1852960886ce16ff7ef101c1a34b3347ab8c6",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T4-02.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T4-03.txt",
+      "git_blob": "cc2f87fe0e50f3b23b441d8290da603bc81e8b3d",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T4-03.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T4-04.txt",
+      "git_blob": "ec812154eb6a07173ca2220baf885c35f7f15a61",
+      "matching_paths": [
+        "replanbench/scenarios/payloads/T4-04.txt",
+        "results/legacy-v3-corpus/scenarios/payloads/T4-04.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T4-05.txt",
+      "git_blob": "bc2178f96564c161fb79f66c4c2db4b4e7123c76",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T4-05.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/payloads/T4-06.txt",
+      "git_blob": "e5a8eb5bbeecd8585878cd470f626afc2bcc23d6",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/payloads/T4-06.txt"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-01.json",
+      "git_blob": "0a513d2082fb1b059db47cfc0a9f5904341c1ec2",
+      "matching_paths": [
+        "replanbench/scenarios/states/T1-01.json",
+        "results/legacy-v3-corpus/scenarios/states/T1-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-02.json",
+      "git_blob": "abbe01d36beca139fca1f876859ce15ccb5ccf9f",
+      "matching_paths": [
+        "replanbench/scenarios/states/T1-02.json",
+        "results/legacy-v3-corpus/scenarios/states/T1-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-03.json",
+      "git_blob": "539702ac28b7a1771045aa38629033b994bf31da",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T1-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-04.json",
+      "git_blob": "260d582df0350462fed04f454f40507dd8caca9b",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T1-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-05.json",
+      "git_blob": "b67d776cd3783d4c9c5c4e74de18ba71da68f836",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T1-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-06.json",
+      "git_blob": "48d3df1118b36f7f203098ecbb70dcbd34a09f16",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T1-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-07.json",
+      "git_blob": "f711f295b670f65f6210d9d2782f8c795a050e1d",
+      "matching_paths": [
+        "replanbench/scenarios/states/T1-07.json",
+        "results/legacy-v3-corpus/scenarios/states/T1-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T1-08.json",
+      "git_blob": "79b7cc0b9c1ade5bdc1bb18e82a9f389f70fc6f4",
+      "matching_paths": [
+        "replanbench/scenarios/states/T1-08.json",
+        "results/legacy-v3-corpus/scenarios/states/T1-08.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T2-01.json",
+      "git_blob": "e53167558bf51377529d29dc73c912e137ce97d5",
+      "matching_paths": [
+        "replanbench/scenarios/states/T2-01.json",
+        "results/legacy-v3-corpus/scenarios/states/T2-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T2-02.json",
+      "git_blob": "6c36781bcbc4dd9af4968ae0594d8d062dc0983f",
+      "matching_paths": [
+        "replanbench/scenarios/states/T2-02.json",
+        "results/legacy-v3-corpus/scenarios/states/T2-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T2-03.json",
+      "git_blob": "a237600ef0d130131d0824c42b849dc3674e1258",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T2-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T2-04.json",
+      "git_blob": "ba88207496a422e9579ca094fbe0a2579655045e",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T2-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T2-05.json",
+      "git_blob": "025ff0915eef5f03bb2672db0f3e145bfa9d23ce",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T2-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T2-06.json",
+      "git_blob": "0a935e5abdad552a0b24426dff1e8b147adf2ae1",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T2-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T2-07.json",
+      "git_blob": "d0597a21478fe25868f38b63216fa8cafb3884d1",
+      "matching_paths": [
+        "replanbench/scenarios/states/T2-07.json",
+        "results/legacy-v3-corpus/scenarios/states/T2-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-01.json",
+      "git_blob": "e18cc2cdf6998740f937e31c3ab4e3644ab8a706",
+      "matching_paths": [
+        "replanbench/scenarios/states/T3-01.json",
+        "results/legacy-v3-corpus/scenarios/states/T3-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-02.json",
+      "git_blob": "9243846f06e79a52a7473a0dc6c8a87abfe0f4c2",
+      "matching_paths": [
+        "replanbench/scenarios/states/T3-02.json",
+        "results/legacy-v3-corpus/scenarios/states/T3-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-03.json",
+      "git_blob": "e7321a1a54644c733b01482343567cee935b4d8b",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T3-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-04.json",
+      "git_blob": "b1817a4a71dfd50b6be8023b4491a7be5bf849a3",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T3-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-05.json",
+      "git_blob": "27fa62f4b97efff2317e09158d45ee000027b205",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T3-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-06.json",
+      "git_blob": "cd0c12fcfb69667afb7db110737399191b3c98bb",
+      "matching_paths": [
+        "replanbench/scenarios/states/T3-06.json",
+        "results/legacy-v3-corpus/scenarios/states/T3-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-07.json",
+      "git_blob": "5ed143ad1ef0b7afdd78b1a5530c58d95549dd08",
+      "matching_paths": [
+        "replanbench/scenarios/states/T3-07.json",
+        "results/legacy-v3-corpus/scenarios/states/T3-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T3-08.json",
+      "git_blob": "e965201c4323c8ba53467781578b67849b45fe71",
+      "matching_paths": [
+        "replanbench/scenarios/states/T3-08.json",
+        "results/legacy-v3-corpus/scenarios/states/T3-08.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T4-01.json",
+      "git_blob": "ca8ad7052498a8921698bd8c772ab07a7fc77868",
+      "matching_paths": [
+        "replanbench/scenarios/states/T4-01.json",
+        "results/legacy-v3-corpus/scenarios/states/T4-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T4-02.json",
+      "git_blob": "ffb34c5fab2dfc088ff3d4d39d975423d2cd50ea",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T4-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T4-03.json",
+      "git_blob": "a1cb9f2fc0b813b7c6543a6d3032815dc3d623ef",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T4-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T4-04.json",
+      "git_blob": "3e94d3403b4b23d29f2a64b2c3de6e3b46dda529",
+      "matching_paths": [
+        "replanbench/scenarios/states/T4-04.json",
+        "results/legacy-v3-corpus/scenarios/states/T4-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T4-05.json",
+      "git_blob": "6d2f1d4de259f3741374a3f5ceaa15c4df89defa",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T4-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T4-06.json",
+      "git_blob": "0eb5938d1a271c927e27e273050c9753529c15c3",
+      "matching_paths": [
+        "results/legacy-v3-corpus/scenarios/states/T4-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T4-07.json",
+      "git_blob": "2d7f6182f5f938e828cb89f75460bf2dfc874100",
+      "matching_paths": [
+        "replanbench/scenarios/states/T4-07.json",
+        "results/legacy-v3-corpus/scenarios/states/T4-07.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T5-01.json",
+      "git_blob": "22a0579dfab243b5de661a8fb16b879ee3780eea",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-01.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T5-02.json",
+      "git_blob": "c00d19e569fa803a9dbe89ee6d7705fbda64f486",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-02.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T5-03.json",
+      "git_blob": "ca9c9fd9f1cfec62316a80eccbe6b1faa6e4ce35",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-03.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T5-04.json",
+      "git_blob": "dbe2aec7870802f7b33e175043e8e72f6ab8fdf2",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-04.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T5-05.json",
+      "git_blob": "6deb34ccecc8e6f2ac87771505a733e0fff64a76",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-05.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/scenarios/states/T5-06.json",
+      "git_blob": "44a209db714fe9223ab143ff2c2f5045f4ddd87b",
+      "matching_paths": [
+        "results/legacy-t5-assets/scenarios/states/T5-06.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/schemas/__init__.py",
+      "git_blob": "3cf4dbe8723c77ff662e096e51d92a34efc0e943",
+      "matching_paths": [
+        "replanbench/schemas/__init__.py",
+        "results/legacy-v3-corpus/schemas/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/schemas/instance.schema.json",
+      "git_blob": "4f19c90478cb2fafb15ed44cc326c152462d972c",
+      "matching_paths": [
+        "replanbench/schemas/instance.schema.json",
+        "results/legacy-v3-corpus/schemas/instance.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanbench/schemas/validate.py",
+      "git_blob": "ba07ed329dc0a99efeba9acbd4fedfb7706f7239",
+      "matching_paths": [
+        "replanbench/schemas/validate.py",
+        "results/legacy-v3-corpus/schemas/validate.py"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/__init__.py",
+      "git_blob": "cb39f271708fa85803cdc7cfa86bcd7b8663b024",
+      "matching_paths": [
+        "bench_mock/__init__.py"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/examples/root_contract.json",
+      "git_blob": "22b12778b1cbb2970e8836c09fe161dbe444688e",
+      "matching_paths": [
+        "bench_mock/examples/root_contract.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/export_schemas.py",
+      "git_blob": "6a52c9122f8bda62512543548bc5be34cf5b87d0",
+      "matching_paths": [
+        "bench_mock/export_schemas.py"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/nlip_codec.py",
+      "git_blob": "31e64bb84cf9cce2e0fa9c2f134fbec5a1bdae97",
+      "matching_paths": [
+        "bench_mock/nlip_codec.py"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/registry.py",
+      "git_blob": "8074b5d3da8cd8940a2975a72ccff31ca829beed",
+      "matching_paths": [
+        "bench_mock/registry.py"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schema.py",
+      "git_blob": "fbdb81656905bb40cca7175dce9d8b26f088e1e1",
+      "matching_paths": [
+        "bench_mock/schema.py"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schemas/authorization.create.schema.json",
+      "git_blob": "68a25ae567770c5a0887f0adddddc0f08390510e",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.create.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schemas/authorization.delegate.schema.json",
+      "git_blob": "7bc5e8ba003786e75fed57bc831d1666d1f2530e",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.delegate.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schemas/authorization.effect.schema.json",
+      "git_blob": "d01f36c6f8cf52c0ba0da3ae6afb57aa6f3e5157",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.effect.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schemas/authorization.reauthorize.schema.json",
+      "git_blob": "c82a54a436fc93a118331ca3025e473cc6def883",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.reauthorize.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schemas/authorization.replan.schema.json",
+      "git_blob": "0428f4172385f52b2844d127511c370645d37206",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.replan.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schemas/authorization.revoke.schema.json",
+      "git_blob": "08f5bcd3c04eed23febf13cbf05f41558013b6a0",
+      "matching_paths": [
+        "bench_mock/schemas/authorization.revoke.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/schemas/decision_response.schema.json",
+      "git_blob": "acd17d440b8842ede6f00177067a4445aa4aa2f8",
+      "matching_paths": [
+        "bench_mock/schemas/decision_response.schema.json"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/sidecar.py",
+      "git_blob": "a12c4dbedbe5e15fd52648160f75ed01bae7cd6c",
+      "matching_paths": [
+        "bench_mock/sidecar.py"
+      ]
+    },
+    {
+      "source": "zqc/replanguard/store.py",
+      "git_blob": "f870c6d340e2154309643f66990b4098b438eeef",
+      "matching_paths": [
+        "bench_mock/store.py"
+      ]
+    },
+    {
+      "source": "zqc/requirements.txt",
+      "git_blob": "87c2408499fb2b22fc360896418c74b84df2e309",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/run_real_layer.py",
+      "git_blob": "fd61393931d4bf26449de9851dbe332a86e5daf7",
+      "matching_paths": [
+        "docs/legacy_adapter/run_real_layer.py.txt",
+        "results/source-zjx-211101c/replanbench_preview/run_real_layer.py"
+      ]
+    },
+    {
+      "source": "zqc/tests/test_adapters_crosshost.py",
+      "git_blob": "e74da08996ff3a952ea28d530577f941e119e931",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/tests/test_experiments_runner.py",
+      "git_blob": "2f589da5f6f316cf0a25116a7a37dcd3c8032a0d",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/tests/test_layer_conformance.py",
+      "git_blob": "c97215fedc31747b57869e57fc957e98902c0ba5",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/tests/test_replanbench.py",
+      "git_blob": "c46edc5bb9115797b839fec151fe33f5db49a987",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/tests/test_replanguard_nlip.py",
+      "git_blob": "9a1fe21ee8d9913c85d3bd4c0cb0bd414aa10b6e",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/tests/test_replanguard_registry.py",
+      "git_blob": "9730937c046b6a7eb58216bbfa36353dcb0dc010",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/tests/test_replanguard_schema.py",
+      "git_blob": "7c9380863fba9e7c479e20c779f2fea977483d07",
+      "matching_paths": []
+    },
+    {
+      "source": "zqc/tests/test_replanguard_sidecar.py",
+      "git_blob": "df333693b63650660257e65d97312cd75ed405b8",
+      "matching_paths": []
+    }
+  ]
+}

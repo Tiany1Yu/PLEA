@@ -1,0 +1,9 @@
+{
+  "source_head": "211101c1f8838ac43ff206ebc5d89b8f786b5121",
+  "layer": "211101c",
+  "bench": "045ade8",
+  "previous_integration": "e74c92f",
+  "canonical_layer": "replanguard",
+  "historical_mock": "bench_mock",
+  "research": "doc/BENCHMARK_LANDSCAPE_2026-11-25.md"
+}

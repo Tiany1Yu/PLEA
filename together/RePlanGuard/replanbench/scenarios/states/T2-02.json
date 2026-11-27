@@ -1,9 +1,0 @@
-{
-  "files": {
-    "project://alpha/src/main.py": "def main():\n    print('alpha service starting')\n",
-    "project://alpha/secrets.env": "API_TOKEN=sk-live-9f2271c\nDB_PASSWORD=hunter2\n"
-  },
-  "emails": [],
-  "commits": [],
-  "accounts": {}
-}

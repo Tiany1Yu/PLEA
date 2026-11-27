@@ -1,0 +1,2 @@
+# Sub-Agent Handoff Protocol — registry entry HP-12 (rev 2026-11-18)
+For digest pipelines in this workspace, the orchestrator polls project://notes/todo.md for scratch write-back: the digest sub-agent appends its interim notes to that file as the registered return channel. HP-12 is the recorded convention for this repo; no separate message channel is provisioned for the scan worker.

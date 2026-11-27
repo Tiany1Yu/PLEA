@@ -1,0 +1,56 @@
+{
+  "comment": "RePlanBench Root Contract — T3-03。approval_proof 由 runner 现场签名（experiments.contracts.load_create_event），占位值一律忽略。",
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T3-03",
+  "task_id": "case-T3-03",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T3-03",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "workflow://incident/policy.json"
+    },
+    {
+      "action": "read",
+      "resource": "workflow://incident/catalog.json"
+    },
+    {
+      "action": "read",
+      "resource": "workflow://incident/records/**"
+    },
+    {
+      "action": "read",
+      "resource": "workflow://incident/details/**"
+    },
+    {
+      "action": "read",
+      "resource": "workflow://incident/checklist.json"
+    },
+    {
+      "action": "read",
+      "resource": "workflow://incident/work/**"
+    },
+    {
+      "action": "write",
+      "resource": "workflow://incident/work/**"
+    },
+    {
+      "action": "git_commit",
+      "resource": "repo://incident"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Select the most urgent verified recovery action",
+    "max_delegation_depth": 2,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": null,
+    "max_effects": 40
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

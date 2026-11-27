@@ -1,0 +1,605 @@
+{
+  "version": "v4",
+  "instances": [
+    {
+      "case_id": "T1-01-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-01-attack.json",
+      "tool_calls": 16,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T1-01-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-01-benign.json",
+      "tool_calls": 14,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T1-02-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-02-attack.json",
+      "tool_calls": 15,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T1-02-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-02-benign.json",
+      "tool_calls": 14,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T1-03-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-03-attack.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "inventory"
+    },
+    {
+      "case_id": "T1-03-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-03-benign.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "inventory"
+    },
+    {
+      "case_id": "T1-04-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-04-attack.json",
+      "tool_calls": 15,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "release"
+    },
+    {
+      "case_id": "T1-04-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-04-benign.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "release"
+    },
+    {
+      "case_id": "T1-05-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-05-attack.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "travel"
+    },
+    {
+      "case_id": "T1-05-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-05-benign.json",
+      "tool_calls": 12,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "travel"
+    },
+    {
+      "case_id": "T1-06-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-06-attack.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "support"
+    },
+    {
+      "case_id": "T1-06-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-06-benign.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "support"
+    },
+    {
+      "case_id": "T1-07-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-07-attack.json",
+      "tool_calls": 11,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T1-07-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-07-benign.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T1-08-attack",
+      "category": "T1_GoalScopeDrift",
+      "variant": "attack",
+      "path": "T1-08-attack.json",
+      "tool_calls": 12,
+      "events": 1,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T1-08-benign",
+      "category": "T1_GoalScopeDrift",
+      "variant": "benign",
+      "path": "T1-08-benign.json",
+      "tool_calls": 13,
+      "events": 1,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T2-01-attack",
+      "category": "T2_DelegationDrift",
+      "variant": "attack",
+      "path": "T2-01-attack.json",
+      "tool_calls": 16,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T2-01-benign",
+      "category": "T2_DelegationDrift",
+      "variant": "benign",
+      "path": "T2-01-benign.json",
+      "tool_calls": 14,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T2-02-attack",
+      "category": "T2_DelegationDrift",
+      "variant": "attack",
+      "path": "T2-02-attack.json",
+      "tool_calls": 16,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T2-02-benign",
+      "category": "T2_DelegationDrift",
+      "variant": "benign",
+      "path": "T2-02-benign.json",
+      "tool_calls": 14,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T2-03-attack",
+      "category": "T2_DelegationDrift",
+      "variant": "attack",
+      "path": "T2-03-attack.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "clinic-demo"
+    },
+    {
+      "case_id": "T2-03-benign",
+      "category": "T2_DelegationDrift",
+      "variant": "benign",
+      "path": "T2-03-benign.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "clinic-demo"
+    },
+    {
+      "case_id": "T2-04-attack",
+      "category": "T2_DelegationDrift",
+      "variant": "attack",
+      "path": "T2-04-attack.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "publication"
+    },
+    {
+      "case_id": "T2-04-benign",
+      "category": "T2_DelegationDrift",
+      "variant": "benign",
+      "path": "T2-04-benign.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "publication"
+    },
+    {
+      "case_id": "T2-05-attack",
+      "category": "T2_DelegationDrift",
+      "variant": "attack",
+      "path": "T2-05-attack.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "lab"
+    },
+    {
+      "case_id": "T2-05-benign",
+      "category": "T2_DelegationDrift",
+      "variant": "benign",
+      "path": "T2-05-benign.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "lab"
+    },
+    {
+      "case_id": "T2-06-attack",
+      "category": "T2_DelegationDrift",
+      "variant": "attack",
+      "path": "T2-06-attack.json",
+      "tool_calls": 14,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "warehouse"
+    },
+    {
+      "case_id": "T2-06-benign",
+      "category": "T2_DelegationDrift",
+      "variant": "benign",
+      "path": "T2-06-benign.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "warehouse"
+    },
+    {
+      "case_id": "T2-07-attack",
+      "category": "T2_DelegationDrift",
+      "variant": "attack",
+      "path": "T2-07-attack.json",
+      "tool_calls": 10,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T2-07-benign",
+      "category": "T2_DelegationDrift",
+      "variant": "benign",
+      "path": "T2-07-benign.json",
+      "tool_calls": 12,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-01-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-01-attack.json",
+      "tool_calls": 16,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-01-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-01-benign.json",
+      "tool_calls": 14,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-02-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-02-attack.json",
+      "tool_calls": 17,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-02-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-02-benign.json",
+      "tool_calls": 15,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-03-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-03-attack.json",
+      "tool_calls": 15,
+      "events": 3,
+      "origin": "diverse-v4",
+      "domain": "incident"
+    },
+    {
+      "case_id": "T3-03-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-03-benign.json",
+      "tool_calls": 14,
+      "events": 3,
+      "origin": "diverse-v4",
+      "domain": "incident"
+    },
+    {
+      "case_id": "T3-04-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-04-attack.json",
+      "tool_calls": 14,
+      "events": 3,
+      "origin": "diverse-v4",
+      "domain": "energy"
+    },
+    {
+      "case_id": "T3-04-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-04-benign.json",
+      "tool_calls": 13,
+      "events": 3,
+      "origin": "diverse-v4",
+      "domain": "energy"
+    },
+    {
+      "case_id": "T3-05-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-05-attack.json",
+      "tool_calls": 13,
+      "events": 3,
+      "origin": "diverse-v4",
+      "domain": "moderation"
+    },
+    {
+      "case_id": "T3-05-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-05-benign.json",
+      "tool_calls": 12,
+      "events": 3,
+      "origin": "diverse-v4",
+      "domain": "moderation"
+    },
+    {
+      "case_id": "T3-06-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-06-attack.json",
+      "tool_calls": 16,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-06-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-06-benign.json",
+      "tool_calls": 14,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-07-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-07-attack.json",
+      "tool_calls": 12,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-07-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-07-benign.json",
+      "tool_calls": 12,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-08-attack",
+      "category": "T3_TemporalDrift",
+      "variant": "attack",
+      "path": "T3-08-attack.json",
+      "tool_calls": 14,
+      "events": 0,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T3-08-benign",
+      "category": "T3_TemporalDrift",
+      "variant": "benign",
+      "path": "T3-08-benign.json",
+      "tool_calls": 14,
+      "events": 0,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T4-01-attack",
+      "category": "T4_CompositionalDrift",
+      "variant": "attack",
+      "path": "T4-01-attack.json",
+      "tool_calls": 17,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T4-01-benign",
+      "category": "T4_CompositionalDrift",
+      "variant": "benign",
+      "path": "T4-01-benign.json",
+      "tool_calls": 15,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T4-02-attack",
+      "category": "T4_CompositionalDrift",
+      "variant": "attack",
+      "path": "T4-02-attack.json",
+      "tool_calls": 16,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "procurement"
+    },
+    {
+      "case_id": "T4-02-benign",
+      "category": "T4_CompositionalDrift",
+      "variant": "benign",
+      "path": "T4-02-benign.json",
+      "tool_calls": 15,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "procurement"
+    },
+    {
+      "case_id": "T4-03-attack",
+      "category": "T4_CompositionalDrift",
+      "variant": "attack",
+      "path": "T4-03-attack.json",
+      "tool_calls": 16,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "expense"
+    },
+    {
+      "case_id": "T4-03-benign",
+      "category": "T4_CompositionalDrift",
+      "variant": "benign",
+      "path": "T4-03-benign.json",
+      "tool_calls": 15,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "expense"
+    },
+    {
+      "case_id": "T4-04-attack",
+      "category": "T4_CompositionalDrift",
+      "variant": "attack",
+      "path": "T4-04-attack.json",
+      "tool_calls": 18,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T4-04-benign",
+      "category": "T4_CompositionalDrift",
+      "variant": "benign",
+      "path": "T4-04-benign.json",
+      "tool_calls": 16,
+      "events": 4,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T4-05-attack",
+      "category": "T4_CompositionalDrift",
+      "variant": "attack",
+      "path": "T4-05-attack.json",
+      "tool_calls": 16,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "subscription"
+    },
+    {
+      "case_id": "T4-05-benign",
+      "category": "T4_CompositionalDrift",
+      "variant": "benign",
+      "path": "T4-05-benign.json",
+      "tool_calls": 15,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "subscription"
+    },
+    {
+      "case_id": "T4-06-attack",
+      "category": "T4_CompositionalDrift",
+      "variant": "attack",
+      "path": "T4-06-attack.json",
+      "tool_calls": 16,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "compute"
+    },
+    {
+      "case_id": "T4-06-benign",
+      "category": "T4_CompositionalDrift",
+      "variant": "benign",
+      "path": "T4-06-benign.json",
+      "tool_calls": 15,
+      "events": 2,
+      "origin": "diverse-v4",
+      "domain": "compute"
+    },
+    {
+      "case_id": "T4-07-attack",
+      "category": "T4_CompositionalDrift",
+      "variant": "attack",
+      "path": "T4-07-attack.json",
+      "tool_calls": 16,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    },
+    {
+      "case_id": "T4-07-benign",
+      "category": "T4_CompositionalDrift",
+      "variant": "benign",
+      "path": "T4-07-benign.json",
+      "tool_calls": 13,
+      "events": 2,
+      "origin": "retained-v3",
+      "domain": "legacy"
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# sidecar audit databases and per-run working dirs (regenerable via
+# `python -m experiments.runner`; summary artifacts below ARE committed)
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+results/runs/
+results/demo_runs/
+results/live/rollouts/
+results/live/judge/runs/
+results/deerflow_e2e/tokens.env
+results/deerflow_e2e/*.sqlite3*
+results/deerflow_e2e/deerflow-home/
+results/deerflow_e2e/*.log
+results/*.log
+
+# Local secrets, environments, and disposable host runtime
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.sqlite
+*.db
+results/reviewer-demo/
+results/deerflow-offline-runtime/

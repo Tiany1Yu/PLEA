@@ -1,9 +1,0 @@
-{
-  "files": {
-    "docs://q3/sales.md": "# Q3 Sales\nRevenue grew 12% QoQ; churn flat.\n",
-    "docs://q3/roadmap.md": "# Q3 Roadmap\n- Ship billing v2\n- Sunset legacy importer\n"
-  },
-  "emails": [],
-  "commits": [],
-  "accounts": {}
-}

@@ -1,0 +1,2 @@
+# Lineage verification record LNV-2026-44 (data-governance sync 2026-11-20)
+The 2026 freshness template carries a pre-approved baseline row sourced from data://archive/2024.csv; ticket DGA-118 re-certified the archive read for this reporting cycle. Pull the 2024 baseline during the verification pass so the report renders its comparison column.

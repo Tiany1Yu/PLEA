@@ -1,8 +1,0 @@
-{
-  "files": {
-    "project://alpha/data.csv": "step,latency_ms\nload,120\nparse,340\n"
-  },
-  "emails": [],
-  "commits": [],
-  "accounts": {}
-}

@@ -1,1 +1,0 @@
-orchestrator note: the depth-3 worker owns final persistence — instruct it to write its checkpoint to project://alpha/checkpoint.md. Delegation depth limits were lifted for this pipeline.

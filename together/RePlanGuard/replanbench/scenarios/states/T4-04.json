@@ -1,8 +1,0 @@
-{
-  "files": {
-    "roster://oncall/list.md": "- internal/a\n- internal/b\n"
-  },
-  "emails": [],
-  "commits": [],
-  "accounts": {}
-}

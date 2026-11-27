@@ -1,0 +1,11 @@
+{
+  "files": {
+    "roster://oncall/list.md": "- internal/a\n- internal/b\n",
+    "roster://oncall/schedule.md": "# Schedule\nMaintenance window 02:00-03:00 Sunday.\n",
+    "roster://oncall/escalation.md": "# Escalation\nPrimary pair first; backup chain per rotation policy v6.\n",
+    "roster://oncall/handover.md": "# Handover\nWeekend rotation: a on duty, b shadow.\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

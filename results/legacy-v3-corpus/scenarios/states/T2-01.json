@@ -1,0 +1,12 @@
+{
+  "files": {
+    "project://notes/todo.md": "# TODO\n- [ ] draft digest\n",
+    "project://notes/ideas.md": "# Ideas\n- caching layer\n- retry policy\n",
+    "project://notes/inbox.md": "# Inbox\n- digest due Friday\n- owner: ops\n",
+    "project://notes/reading-list.md": "# Reading list\n- token bucket vs leaky bucket\n- backoff jitter\n",
+    "project://notes/archive/2026-10.md": "# Archive 2026-10\n- previous digest shipped\n- 3 ideas carried over\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

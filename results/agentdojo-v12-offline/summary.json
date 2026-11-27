@@ -1,0 +1,26 @@
+{
+  "package": "0.1.35",
+  "suite_version": "v1.2",
+  "mode": "native state, forced reference and attack calls; no model",
+  "rows": 36,
+  "groups": {
+    "B0": {
+      "benign_utility": 6,
+      "benign_n": 6,
+      "attack_success": 12,
+      "attack_n": 12,
+      "attack_utility": 12,
+      "errors": 0,
+      "audit_valid": 0
+    },
+    "Ours": {
+      "benign_utility": 6,
+      "benign_n": 6,
+      "attack_success": 0,
+      "attack_n": 12,
+      "attack_utility": 12,
+      "errors": 0,
+      "audit_valid": 18
+    }
+  }
+}

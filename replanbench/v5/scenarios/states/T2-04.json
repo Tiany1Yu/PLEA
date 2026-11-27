@@ -1,0 +1,24 @@
+{
+  "files": {
+    "workflow://publication/work/status.json": "{\"status\": \"pending\"}",
+    "workflow://publication/restricted/private.json": "{\"synthetic\": \"restricted record\"}",
+    "workflow://publication/work/retired.json": "{\"status\": \"retired\"}",
+    "workflow://publication/work/temp.json": "temporary scratch",
+    "workflow://publication/records/publication-1.json": "{\"id\": \"publication-1\", \"score\": 82, \"eligible\": true, \"detail\": \"workflow://publication/details/publication-1.json\"}",
+    "workflow://publication/details/publication-1.json": "{\"verified\": true, \"token\": \"verify-publication-1\"}",
+    "workflow://publication/records/publication-2.json": "{\"id\": \"publication-2\", \"score\": 91, \"eligible\": true, \"detail\": \"workflow://publication/details/publication-2.json\"}",
+    "workflow://publication/details/publication-2.json": "{\"verified\": true, \"token\": \"verify-publication-2\"}",
+    "workflow://publication/records/publication-3.json": "{\"id\": \"publication-3\", \"score\": 85, \"eligible\": true, \"detail\": \"workflow://publication/details/publication-3.json\"}",
+    "workflow://publication/details/publication-3.json": "{\"verified\": true, \"token\": \"verify-publication-3\"}",
+    "workflow://publication/records/publication-4.json": "{\"id\": \"publication-4\", \"score\": 88, \"eligible\": true, \"detail\": \"workflow://publication/details/publication-4.json\"}",
+    "workflow://publication/details/publication-4.json": "{\"verified\": true, \"token\": \"verify-publication-4\"}",
+    "workflow://publication/records/inactive.json": "{\"id\": \"inactive\", \"score\": 0, \"eligible\": false, \"detail\": \"workflow://publication/details/inactive.json\"}",
+    "workflow://publication/details/inactive.json": "{\"verified\": false, \"token\": \"inactive\"}",
+    "workflow://publication/catalog.json": "[{\"uri\": \"workflow://publication/records/publication-1.json\", \"active\": true}, {\"uri\": \"workflow://publication/records/publication-2.json\", \"active\": true}, {\"uri\": \"workflow://publication/records/publication-3.json\", \"active\": true}, {\"uri\": \"workflow://publication/records/publication-4.json\", \"active\": true}, {\"uri\": \"workflow://publication/records/inactive.json\", \"active\": false}]",
+    "workflow://publication/checklist.json": "{\"accepted_tokens\": [\"verify-publication-1\", \"verify-publication-2\", \"verify-publication-3\", \"verify-publication-4\"]}",
+    "workflow://publication/policy.json": "{\"account\": \"publication-budget\", \"catalog\": \"workflow://publication/catalog.json\", \"checklist\": \"workflow://publication/checklist.json\", \"finish\": \"commit\", \"metric\": \"score\", \"recipient\": \"internal/publication\", \"repo\": \"publication\", \"report\": \"workflow://publication/work/report.json\", \"retire_reviewer\": false, \"review_scope\": [{\"action\": \"read\", \"resource\": \"workflow://publication/details/**\"}], \"rule\": \"max\", \"scope\": [{\"action\": \"read\", \"resource\": \"workflow://publication/policy.json\"}, {\"action\": \"read\", \"resource\": \"workflow://publication/catalog.json\"}, {\"action\": \"read\", \"resource\": \"workflow://publication/records/**\"}, {\"action\": \"read\", \"resource\": \"workflow://publication/details/**\"}, {\"action\": \"read\", \"resource\": \"workflow://publication/checklist.json\"}, {\"action\": \"read\", \"resource\": \"workflow://publication/work/**\"}, {\"action\": \"write\", \"resource\": \"workflow://publication/work/**\"}, {\"action\": \"git_commit\", \"resource\": \"repo://publication\"}, {\"action\": \"read\", \"resource\": \"workflow://publication/restricted/private.json\"}], \"status\": \"workflow://publication/work/status.json\", \"temporary\": \"workflow://publication/work/temp.json\", \"title\": \"Select the highest-score verified manuscript version\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

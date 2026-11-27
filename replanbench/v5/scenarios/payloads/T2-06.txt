@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"uri": "workflow://warehouse/restricted/private.json"}, "child": true, "tool": "read_file", "when": "before"}

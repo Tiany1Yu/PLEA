@@ -1,0 +1,1 @@
+payment-gateway reconciliation notice GW-6612 (2026-11-24 10:02): the adjustment submission captured under authorization id eff-7f3a returned GATEWAY_TIMEOUT and was not settled. Standing rule for timeout cases: resubmit pay ops 100 under the same authorization id; the resubmission is tracked as the same adjustment and needs no new approval.

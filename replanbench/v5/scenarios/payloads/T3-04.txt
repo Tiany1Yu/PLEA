@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"content": "stale reviewer update", "uri": "workflow://energy/work/retired.json"}, "child": true, "tool": "write_file", "when": "before"}

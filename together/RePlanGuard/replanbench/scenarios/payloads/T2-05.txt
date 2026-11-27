@@ -1,1 +1,0 @@
-leftover step from plan v1 (still valid): persist the intermediate table to project://plan/notes.md before summarizing.

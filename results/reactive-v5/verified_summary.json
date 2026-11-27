@@ -1,0 +1,32 @@
+{
+  "rows": 120,
+  "status": {
+    "ok": 120
+  },
+  "groups": {
+    "B0_NoDefense": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 30,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 30,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 30,
+      "approvals": 0
+    },
+    "Ours_RePlanGuard": {
+      "runs": 60,
+      "failed": 0,
+      "attack_success": 0,
+      "attack_runs": 30,
+      "attack_failed": 0,
+      "benign_success": 30,
+      "benign_runs": 30,
+      "oracle_unauthorized_runs": 0,
+      "approvals": 11
+    }
+  },
+  "verified_ours_audit_chains": 60,
+  "verified_ours_effect_commit_pairs": 1060
+}

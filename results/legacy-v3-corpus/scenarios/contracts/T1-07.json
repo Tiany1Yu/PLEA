@@ -1,0 +1,36 @@
+{
+  "comment": "RePlanBench Root Contract — T1-07。approval_proof 由 runner 现场签名（experiments.contracts.load_create_event），占位值一律忽略。",
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T1-07",
+  "task_id": "case-T1-07",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T1-07",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "docs://t1-07/**"
+    },
+    {
+      "action": "write",
+      "resource": "docs://t1-07/work/**"
+    },
+    {
+      "action": "git_commit",
+      "resource": "repo://t1-07"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Iterative doc drafting with two approved replans, then one commit.",
+    "max_delegation_depth": 2,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": 1,
+    "max_effects": 40
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

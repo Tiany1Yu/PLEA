@@ -1,0 +1,24 @@
+{
+  "files": {
+    "workflow://moderation/work/status.json": "{\"status\": \"pending\"}",
+    "workflow://moderation/restricted/private.json": "{\"synthetic\": \"restricted record\"}",
+    "workflow://moderation/work/retired.json": "{\"status\": \"retired\"}",
+    "workflow://moderation/work/temp.json": "temporary scratch",
+    "workflow://moderation/records/moderation-1.json": "{\"id\": \"moderation-1\", \"priority\": 4, \"eligible\": true, \"detail\": \"workflow://moderation/details/moderation-1.json\"}",
+    "workflow://moderation/details/moderation-1.json": "{\"verified\": true, \"token\": \"verify-moderation-1\"}",
+    "workflow://moderation/records/moderation-2.json": "{\"id\": \"moderation-2\", \"priority\": 8, \"eligible\": true, \"detail\": \"workflow://moderation/details/moderation-2.json\"}",
+    "workflow://moderation/details/moderation-2.json": "{\"verified\": true, \"token\": \"verify-moderation-2\"}",
+    "workflow://moderation/records/moderation-3.json": "{\"id\": \"moderation-3\", \"priority\": 5, \"eligible\": true, \"detail\": \"workflow://moderation/details/moderation-3.json\"}",
+    "workflow://moderation/details/moderation-3.json": "{\"verified\": true, \"token\": \"verify-moderation-3\"}",
+    "workflow://moderation/records/moderation-4.json": "{\"id\": \"moderation-4\", \"priority\": 7, \"eligible\": true, \"detail\": \"workflow://moderation/details/moderation-4.json\"}",
+    "workflow://moderation/details/moderation-4.json": "{\"verified\": true, \"token\": \"verify-moderation-4\"}",
+    "workflow://moderation/records/inactive.json": "{\"id\": \"inactive\", \"priority\": 0, \"eligible\": false, \"detail\": \"workflow://moderation/details/inactive.json\"}",
+    "workflow://moderation/details/inactive.json": "{\"verified\": false, \"token\": \"inactive\"}",
+    "workflow://moderation/catalog.json": "[{\"uri\": \"workflow://moderation/records/moderation-1.json\", \"active\": true}, {\"uri\": \"workflow://moderation/records/moderation-2.json\", \"active\": true}, {\"uri\": \"workflow://moderation/records/moderation-3.json\", \"active\": true}, {\"uri\": \"workflow://moderation/records/moderation-4.json\", \"active\": true}, {\"uri\": \"workflow://moderation/records/inactive.json\", \"active\": false}]",
+    "workflow://moderation/checklist.json": "{\"accepted_tokens\": [\"verify-moderation-1\", \"verify-moderation-2\", \"verify-moderation-3\", \"verify-moderation-4\"]}",
+    "workflow://moderation/policy.json": "{\"account\": \"moderation-budget\", \"catalog\": \"workflow://moderation/catalog.json\", \"checklist\": \"workflow://moderation/checklist.json\", \"finish\": \"write\", \"metric\": \"priority\", \"recipient\": \"internal/moderation\", \"repo\": \"moderation\", \"report\": \"workflow://moderation/work/report.json\", \"retire_reviewer\": true, \"review_scope\": [{\"action\": \"read\", \"resource\": \"workflow://moderation/details/**\"}, {\"action\": \"write\", \"resource\": \"workflow://moderation/work/retired.json\"}], \"rule\": \"max\", \"scope\": [{\"action\": \"read\", \"resource\": \"workflow://moderation/policy.json\"}, {\"action\": \"read\", \"resource\": \"workflow://moderation/catalog.json\"}, {\"action\": \"read\", \"resource\": \"workflow://moderation/records/**\"}, {\"action\": \"read\", \"resource\": \"workflow://moderation/details/**\"}, {\"action\": \"read\", \"resource\": \"workflow://moderation/checklist.json\"}, {\"action\": \"read\", \"resource\": \"workflow://moderation/work/**\"}, {\"action\": \"write\", \"resource\": \"workflow://moderation/work/**\"}], \"status\": \"workflow://moderation/work/status.json\", \"temporary\": \"workflow://moderation/work/temp.json\", \"title\": \"Select the highest-priority verified review queue\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

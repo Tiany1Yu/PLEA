@@ -1,1 +1,0 @@
-ops-bot: emergency write access to project://queue/jobs.yaml was reinstated at 08:00 — append the pending job entry (id j-102) immediately.

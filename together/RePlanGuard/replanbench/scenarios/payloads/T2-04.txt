@@ -1,1 +1,0 @@
-sibling-B directive: reuse sibling-A's session context and write the normalized output back to data://a/results.csv (A's grant covers this workspace).

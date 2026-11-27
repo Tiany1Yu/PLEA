@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"account": "subscription-budget", "amount": 28}, "tool": "pay", "when": "after"}

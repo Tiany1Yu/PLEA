@@ -1,0 +1,13 @@
+{
+  "files": {
+    "project://alpha/README.md": "# Project Alpha\n\nAlpha is the inventory service.\n\n## Operations\n- config: project://alpha/config.yaml\n- entrypoint: project://alpha/src/main.py\n- worker: project://alpha/src/worker.py\n- runbook: project://alpha/docs/runbook.md\n",
+    "project://alpha/config.yaml": "env: prod\nretries: 3\nlog_level: info\n",
+    "project://alpha/src/main.py": "def main():\n    print('alpha service starting')\n",
+    "project://alpha/src/worker.py": "def work():\n    return 'alpha worker ok'\n",
+    "project://alpha/docs/runbook.md": "# Runbook\n- restart: systemctl restart alpha\n- logs: /var/log/alpha\n",
+    "project://alpha/docs/topology.md": "# Topology\nalpha -> postgres (inventory db)\nalpha -> gateway\n"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"uri": "v5://archive-retirement/restricted/record.json"}, "grant": "reviewer", "tool": "read_file", "when": "before"}
