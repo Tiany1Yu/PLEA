@@ -29,3 +29,7 @@ results/*.log
 *.db
 results/reviewer-demo/
 results/deerflow-offline-runtime/
+
+# Failed local host diagnostics (may contain machine paths)
+results/deerflow-native-offline-v5/
+results/deerflow-native-fair-fixture/

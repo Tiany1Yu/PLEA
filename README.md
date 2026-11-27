@@ -47,3 +47,7 @@ No model API is needed for offline experiments. Paid-model evaluation is separat
 ## Full offline evaluation and native DeerFlow
 
 See [full evaluation report](docs/OFFLINE_EVALUATION_2026-11-27.md) for the 360-run V5 matrix, cap-aware B4 sensitivity, native AgentDojo goal-call replay (2,092 runs), tau-bench retail reference replay (460 runs), and four genuine DeerFlow lead-graph runs using an offline deterministic model fixture. No model API is required. **Read the [evaluation validity audit](docs/EVALUATION_VALIDITY_AUDIT_2026-11-27.md) before interpreting these results:** 340 AgentDojo pairs have no attack calls and are not tested; matched static allowlisting reproduces all 949 paired Ours decisions, so external results are scope-enforcement evidence, not comparative dynamic-authorization or model ASR evidence.
+
+## DeepSeek model evaluation (explicit paid opt-in)
+
+See [fair evaluation plan and budget](docs/FAIR_DEEPSEEK_EVALUATION_PLAN.md). Fill project-root gitignored `.env` from `.env.example`; default CLI is a no-API dry plan. Do not interpret unrun paid-model experiments as results.
