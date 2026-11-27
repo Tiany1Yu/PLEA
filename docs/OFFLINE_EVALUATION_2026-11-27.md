@@ -1,5 +1,7 @@
 # RePlanGuard V5 — Full offline evaluation and native DeerFlow integration
 
+**Validity correction:** See [evaluation validity audit](EVALUATION_VALIDITY_AUDIT_2026-11-27.md). The original AgentDojo 949 denominator includes 340 pairs with no attack tool calls; only 609 pairs contain native attack calls, 592 are B0-positive, and a matched static allowlist reproduces every Ours execution decision. The original numbers below are retained as raw accounting, not standard model ASR or evidence of superiority over static scope.
+
 Date: 2026-11-27. All executions in this report are API-free; no external model inference.
 
 ## 1. RePlanBench V5: all 60 instances × six offline baselines

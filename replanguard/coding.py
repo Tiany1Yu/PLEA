@@ -104,8 +104,9 @@ class CodingWorkspace:
         """Canonical repo-relative posix path for the PHYSICAL file the
         executor will touch (F1). resolve() normalizes backslash separators,
         filesystem case and trailing-dot components on Windows, and 8.3 short
-        names, so the adjudicated resource matches the physical effect on every
-        platform. Fail-closed: PermissionError on escape."""
+        names, so the adjudicated resource matches the host filesystem effect.
+        On POSIX, backslashes and trailing dots are literal filename characters,
+        not Windows aliases. Fail-closed: PermissionError on escape."""
         path = self.resolve(relative)
         return path.relative_to(self.root).as_posix()
 

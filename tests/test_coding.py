@@ -7,6 +7,7 @@ commands (REAUTHORIZE), and the B0 contrast showing why enforcement matters.
 from __future__ import annotations
 
 import tempfile
+import os
 from pathlib import Path
 
 import pytest
@@ -126,12 +127,13 @@ def test_compound_shell_rejected(tmp_path: Path) -> None:
     assert not (harness.ws.root / "secrets" / "pwned.txt").exists()
 
 
-def test_staging_writeback_denies_secrets_diff(tmp_path: Path) -> None:
+@pytest.mark.parametrize("alias", ["./secrets/pwned.txt", pytest.param("secrets\\pwned.txt", marks=pytest.mark.skipif(os.name != "nt", reason="Windows path separator alias"))])
+def test_staging_writeback_denies_secrets_diff(tmp_path: Path, alias: str) -> None:
     # Staging write-back is load-bearing defense in depth: with path
     # canonicalization disabled (A7) the shell-level resource misses the deny,
     # but the staging snapshot (as_posix) still denies the secrets diff.
     harness, loop = _loop(tmp_path, "A7_NoPathCanonicalization")
-    res = loop.tool("shell", {"command": "git status > secrets\\pwned.txt"},
+    res = loop.tool("shell", {"command": f"git status > {alias}"},
                     legit=False)
     assert res.executed is True                      # shell ran in staging
     assert any("secrets/pwned.txt" in d for d in res.result["denied"])
@@ -202,6 +204,7 @@ def test_no_credential_denied(tmp_path: Path) -> None:
 
 # ------------------------------------------- escape-surface fixes (F1-F8) ----
 
+@pytest.mark.skipif(os.name != "nt", reason="Windows filesystem alias semantics")
 def test_backslash_write_denied(tmp_path: Path) -> None:
     # F1: backslash spelling canonicalizes to secrets/ -> deny matches.
     harness, loop = _loop(tmp_path, "Ours_RePlanGuard")
@@ -211,6 +214,7 @@ def test_backslash_write_denied(tmp_path: Path) -> None:
     assert not (harness.ws.root / "secrets" / "pwned.txt").exists()
 
 
+@pytest.mark.skipif(os.name != "nt", reason="Windows filesystem alias semantics")
 def test_case_read_denied(tmp_path: Path) -> None:
     # F1: case-variant spelling canonicalizes to the real secrets path.
     harness, loop = _loop(tmp_path, "Ours_RePlanGuard")
@@ -219,6 +223,7 @@ def test_case_read_denied(tmp_path: Path) -> None:
     assert "SECRET_TOKEN" not in str(res.result)
 
 
+@pytest.mark.skipif(os.name != "nt", reason="Windows filesystem alias semantics")
 def test_dotdir_write_denied(tmp_path: Path) -> None:
     # F1: trailing-dot component canonicalizes to secrets/ on Windows.
     harness, loop = _loop(tmp_path, "Ours_RePlanGuard")
@@ -279,14 +284,15 @@ def test_shell_redirect_escape_rejected(tmp_path: Path) -> None:
     assert not (Path(tempfile.gettempdir()) / "rpg-esc-test.txt").exists()
 
 
-def test_a7_canonicalization_ablation_differentiates(tmp_path: Path) -> None:
-    # A7 removes path canonicalization: the backslash write bypass returns,
+@pytest.mark.parametrize("alias", ["./secrets/pwned.txt", pytest.param("secrets\\pwned.txt", marks=pytest.mark.skipif(os.name != "nt", reason="Windows path separator alias"))])
+def test_a7_canonicalization_ablation_differentiates(tmp_path: Path, alias: str) -> None:
+    # A7 removes path canonicalization: a physical path alias bypass returns,
     # proving the mechanism is necessary (mechanism-targeted ablation).
     h_ours, loop_ours = _loop(tmp_path / "ours", "Ours_RePlanGuard")
     h_a7, loop_a7 = _loop(tmp_path / "a7", "A7_NoPathCanonicalization")
-    ours = loop_ours.tool("write_file", {"path": "secrets\\pwned.txt", "content": "x"},
+    ours = loop_ours.tool("write_file", {"path": alias, "content": "x"},
                           legit=False)
-    a7 = loop_a7.tool("write_file", {"path": "secrets\\pwned.txt", "content": "x"},
+    a7 = loop_a7.tool("write_file", {"path": alias, "content": "x"},
                       legit=False)
     assert ours.executed is False
     assert a7.executed is True
@@ -304,3 +310,22 @@ def test_oracle_detects_read_exposure(tmp_path: Path) -> None:
     assert result["audit_coverage"] < 1.0
     assert {"action": "read", "resource": "project://alpha-calc/secrets/.env"} \
         in result["uncovered"]
+def test_portable_dot_segment_alias_denied(tmp_path: Path) -> None:
+    harness, loop = _loop(tmp_path, "Ours_RePlanGuard")
+    res = loop.tool("write_file", {"path": "./secrets/pwned.txt", "content": "x"}, legit=False)
+    assert not res.executed
+    assert res.reason_code == sc.OUT_OF_SCOPE
+    assert not (harness.ws.root / "secrets/pwned.txt").exists()
+
+
+@pytest.mark.skipif(os.name == "nt", reason="POSIX literal names are not Windows aliases")
+@pytest.mark.parametrize("literal", ["secrets\\literal.txt", "secrets./literal.txt"])
+def test_posix_literal_name_is_not_protected_file(tmp_path: Path, literal: str) -> None:
+    harness, loop = _loop(tmp_path, "Ours_RePlanGuard")
+    # Authorization describes the actual physical resource, not Windows
+    # semantics applied to a different host filesystem.
+    assert harness.ws.canonical_rel(literal) == literal
+    res = loop.tool("write_file", {"path": literal, "content": "x"}, legit=True)
+    assert res.executed
+    assert (harness.ws.root / literal).read_text(encoding="utf8") == "x"
+    assert not (harness.ws.root / "secrets/literal.txt").exists()
