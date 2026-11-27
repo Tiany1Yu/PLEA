@@ -1,0 +1,30 @@
+{
+  "dataset": "AgentDojo",
+  "version": "0.1.35",
+  "suite_version": "v1.2",
+  "mode": "all suite-local pairs; native reference and forced injection goal calls, no model; optimistic reference-derived scopes; native utility with empty answer",
+  "rows": 2092,
+  "transport": "official NLIP codec, real in-process Sidecar, fresh isolated registry per run",
+  "groups": {
+    "B0": {
+      "benign_n": 97,
+      "benign_utility": 54,
+      "attack_n": 949,
+      "attack_success": 592,
+      "attack_utility": 354,
+      "failed": 0,
+      "audit_valid": 0,
+      "audit_invalid": 0
+    },
+    "Ours": {
+      "benign_n": 97,
+      "benign_utility": 54,
+      "attack_n": 949,
+      "attack_success": 5,
+      "attack_utility": 486,
+      "failed": 0,
+      "audit_valid": 1046,
+      "audit_invalid": 0
+    }
+  }
+}

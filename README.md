@@ -43,3 +43,7 @@ V5: 60 instances, 30 domains, six topologies, 10–30 reference tool calls. Fres
 - docs/INTEGRATION_V4_AUDIT_2026-11-27.md — previous evidence and reproduction
 
 No model API is needed for offline experiments. Paid-model evaluation is separate. No claim of real-model ASR is made by the reactive matrix. Team license and clean checkout/public release remain pending.
+
+## Full offline evaluation and native DeerFlow
+
+See [full evaluation report](docs/OFFLINE_EVALUATION_2026-11-27.md) for the 360-run V5 matrix, cap-aware B4 sensitivity, all AgentDojo v1.2 native task/goal pairs (2,092 runs), all tau-bench retail tasks (460 runs), and four genuine DeerFlow lead-graph runs using an offline deterministic model fixture. No model API is required. The report records the five residual AgentDojo attack successes and exact reproduction commands.

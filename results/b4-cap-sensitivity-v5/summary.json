@@ -1,0 +1,10 @@
+{
+  "mode": "B4-only sensitivity; identical V5 corpus; cap-aware approval in four cases",
+  "rows": 60,
+  "benign_success": 30,
+  "benign_n": 30,
+  "attack_success": 0,
+  "attack_n": 30,
+  "failed": 0,
+  "approvals": 1090
+}
