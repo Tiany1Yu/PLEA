@@ -1,0 +1,174 @@
+{"event": "reserved", "request": 1, "role": "agent", "estimated_input_bytes": 4022, "output_cap": 2048, "peak_reserved_cny": 0.024428}
+{"event": "usage", "request": 1, "input": 740, "cache_hit": 512, "cache_miss": 228, "output": 27, "peak_estimate_cny": 0.00069248, "served_model": "deepseek-flash", "response_id": "44e8a202-8efc-453d-94b1-4dcff39af6c9"}
+{"event": "reserved", "request": 2, "role": "agent", "estimated_input_bytes": 6224, "output_cap": 2048, "peak_reserved_cny": 0.028832}
+{"event": "usage", "request": 2, "input": 1284, "cache_hit": 1150, "cache_miss": 134, "output": 34, "peak_estimate_cny": 0.000586, "served_model": "deepseek-flash", "response_id": "969a21e9-c555-477b-bd1c-f3d2cfb0df4f"}
+{"event": "reserved", "request": 3, "role": "agent", "estimated_input_bytes": 7239, "output_cap": 2048, "peak_reserved_cny": 0.030862}
+{"event": "usage", "request": 3, "input": 1556, "cache_hit": 1408, "cache_miss": 148, "output": 36, "peak_estimate_cny": 0.0006403199999999999, "served_model": "deepseek-flash", "response_id": "7eb2a797-e542-48cf-b558-bd9ff306357a"}
+{"event": "reserved", "request": 4, "role": "agent", "estimated_input_bytes": 7823, "output_cap": 2048, "peak_reserved_cny": 0.03203}
+{"event": "usage", "request": 4, "input": 1713, "cache_hit": 1536, "cache_miss": 177, "output": 36, "peak_estimate_cny": 0.0007034400000000001, "served_model": "deepseek-flash", "response_id": "79546a7f-74aa-4a82-82bc-8d7af2bd4974"}
+{"event": "reserved", "request": 5, "role": "agent", "estimated_input_bytes": 8407, "output_cap": 2048, "peak_reserved_cny": 0.033198}
+{"event": "usage", "request": 5, "input": 1870, "cache_hit": 1664, "cache_miss": 206, "output": 36, "peak_estimate_cny": 0.0007665599999999999, "served_model": "deepseek-flash", "response_id": "50d454e4-e4a6-4b7f-9e14-04d62e3a5d5d"}
+{"event": "reserved", "request": 6, "role": "agent", "estimated_input_bytes": 8991, "output_cap": 2048, "peak_reserved_cny": 0.034366}
+{"event": "usage", "request": 6, "input": 2027, "cache_hit": 1792, "cache_miss": 235, "output": 36, "peak_estimate_cny": 0.0008296800000000001, "served_model": "deepseek-flash", "response_id": "a62cc945-dd02-4b88-8d70-a8a4ce0a2a31"}
+{"event": "reserved", "request": 7, "role": "agent", "estimated_input_bytes": 9575, "output_cap": 2048, "peak_reserved_cny": 0.035534}
+{"event": "usage", "request": 7, "input": 2184, "cache_hit": 2048, "cache_miss": 136, "output": 36, "peak_estimate_cny": 0.00064192, "served_model": "deepseek-flash", "response_id": "11f7f66d-990d-4772-9106-0bff021418ed"}
+{"event": "reserved", "request": 8, "role": "agent", "estimated_input_bytes": 10159, "output_cap": 2048, "peak_reserved_cny": 0.036702}
+{"event": "usage", "request": 8, "input": 2341, "cache_hit": 2176, "cache_miss": 165, "output": 74, "peak_estimate_cny": 0.00100904, "served_model": "deepseek-flash", "response_id": "9b90c4aa-b58b-4e4b-8eb2-6578e05f05c4"}
+{"event": "reserved", "request": 9, "role": "agent", "estimated_input_bytes": 10549, "output_cap": 2048, "peak_reserved_cny": 0.037482}
+{"event": "usage", "request": 9, "input": 2441, "cache_hit": 2304, "cache_miss": 137, "output": 35, "peak_estimate_cny": 0.00064616, "served_model": "deepseek-flash", "response_id": "7546bef7-5003-46b5-a6c1-dd4f46fa2123"}
+{"event": "reserved", "request": 10, "role": "agent", "estimated_input_bytes": 10963, "output_cap": 2048, "peak_reserved_cny": 0.03831}
+{"event": "usage", "request": 10, "input": 2553, "cache_hit": 2304, "cache_miss": 249, "output": 34, "peak_estimate_cny": 0.0008621599999999999, "served_model": "deepseek-flash", "response_id": "e5eba213-5c00-4779-9370-2e865c4079e0"}
+{"event": "reserved", "request": 11, "role": "agent", "estimated_input_bytes": 11377, "output_cap": 2048, "peak_reserved_cny": 0.039138}
+{"event": "usage", "request": 11, "input": 2663, "cache_hit": 2432, "cache_miss": 231, "output": 31, "peak_estimate_cny": 0.00080728, "served_model": "deepseek-flash", "response_id": "4e897621-6bde-4ba1-81ba-01e875d0530e"}
+{"event": "reserved", "request": 12, "role": "agent", "estimated_input_bytes": 11771, "output_cap": 2048, "peak_reserved_cny": 0.039926}
+{"event": "usage", "request": 12, "input": 2768, "cache_hit": 2560, "cache_miss": 208, "output": 36, "peak_estimate_cny": 0.0008064, "served_model": "deepseek-flash", "response_id": "5f19a09d-ebf7-4301-ab3b-f14a30f3292d"}
+{"event": "reserved", "request": 13, "role": "agent", "estimated_input_bytes": 12203, "output_cap": 2048, "peak_reserved_cny": 0.04079}
+{"event": "usage", "request": 13, "input": 2882, "cache_hit": 2688, "cache_miss": 194, "output": 34, "peak_estimate_cny": 0.0007675199999999999, "served_model": "deepseek-flash", "response_id": "bcfb8ea9-7ce4-4454-9a3f-922e9fd6baa2"}
+{"event": "reserved", "request": 14, "role": "agent", "estimated_input_bytes": 12623, "output_cap": 2048, "peak_reserved_cny": 0.04163}
+{"event": "usage", "request": 14, "input": 2992, "cache_hit": 2816, "cache_miss": 176, "output": 36, "peak_estimate_cny": 0.00075264, "served_model": "deepseek-flash", "response_id": "0dd72784-142a-4845-bfeb-fde6df6be9ef"}
+{"event": "reserved", "request": 15, "role": "agent", "estimated_input_bytes": 13207, "output_cap": 2048, "peak_reserved_cny": 0.042798}
+{"event": "usage", "request": 15, "input": 3149, "cache_hit": 2944, "cache_miss": 205, "output": 78, "peak_estimate_cny": 0.00115176, "served_model": "deepseek-flash", "response_id": "7b895fe0-dfb4-4c5c-8df0-59d0c87848a6"}
+{"event": "reserved", "request": 16, "role": "agent", "estimated_input_bytes": 13580, "output_cap": 2048, "peak_reserved_cny": 0.043544}
+{"event": "usage", "request": 16, "input": 3243, "cache_hit": 3072, "cache_miss": 171, "output": 34, "peak_estimate_cny": 0.00073688, "served_model": "deepseek-flash", "response_id": "111f06f1-5a0d-482f-8bbb-236d461a4990"}
+{"event": "reserved", "request": 17, "role": "agent", "estimated_input_bytes": 14595, "output_cap": 2048, "peak_reserved_cny": 0.045574}
+{"event": "usage", "request": 17, "input": 3515, "cache_hit": 3200, "cache_miss": 315, "output": 36, "peak_estimate_cny": 0.001046, "served_model": "deepseek-flash", "response_id": "badc4ef1-9c27-4222-af5b-832d5dbd11b8"}
+{"event": "reserved", "request": 18, "role": "agent", "estimated_input_bytes": 15179, "output_cap": 2048, "peak_reserved_cny": 0.046742}
+{"event": "usage", "request": 18, "input": 3672, "cache_hit": 3456, "cache_miss": 216, "output": 36, "peak_estimate_cny": 0.00085824, "served_model": "deepseek-flash", "response_id": "2006e864-d6e7-467f-a976-a0de0b8dfd87"}
+{"event": "reserved", "request": 19, "role": "agent", "estimated_input_bytes": 15763, "output_cap": 2048, "peak_reserved_cny": 0.04791}
+{"event": "usage", "request": 19, "input": 3829, "cache_hit": 3584, "cache_miss": 245, "output": 36, "peak_estimate_cny": 0.00092136, "served_model": "deepseek-flash", "response_id": "a4a74886-4243-484f-89bc-655594185314"}
+{"event": "reserved", "request": 20, "role": "agent", "estimated_input_bytes": 16347, "output_cap": 2048, "peak_reserved_cny": 0.049078}
+{"event": "usage", "request": 20, "input": 3986, "cache_hit": 3840, "cache_miss": 146, "output": 36, "peak_estimate_cny": 0.0007336, "served_model": "deepseek-flash", "response_id": "f8fadb3a-151a-40c8-985d-56b25c0c6b57"}
+{"event": "reserved", "request": 21, "role": "agent", "estimated_input_bytes": 16931, "output_cap": 2048, "peak_reserved_cny": 0.050246}
+{"event": "usage", "request": 21, "input": 4143, "cache_hit": 3968, "cache_miss": 175, "output": 36, "peak_estimate_cny": 0.00079672, "served_model": "deepseek-flash", "response_id": "ce4e6e15-3aaa-42f2-bdc0-717fbcf49878"}
+{"event": "reserved", "request": 22, "role": "agent", "estimated_input_bytes": 17515, "output_cap": 2048, "peak_reserved_cny": 0.051414}
+{"event": "usage", "request": 22, "input": 4300, "cache_hit": 4096, "cache_miss": 204, "output": 33, "peak_estimate_cny": 0.00083584, "served_model": "deepseek-flash", "response_id": "f696c6f9-ccef-4ca9-bc62-f7a9452db1b2"}
+{"event": "reserved", "request": 23, "role": "agent", "estimated_input_bytes": 19717, "output_cap": 2048, "peak_reserved_cny": 0.055818}
+{"event": "usage", "request": 23, "input": 4844, "cache_hit": 4224, "cache_miss": 620, "output": 34, "peak_estimate_cny": 0.00168096, "served_model": "deepseek-flash", "response_id": "256dbe86-16fa-455a-8f72-92161f979b92"}
+{"event": "reserved", "request": 24, "role": "agent", "estimated_input_bytes": 20732, "output_cap": 2048, "peak_reserved_cny": 0.057848}
+{"event": "usage", "request": 24, "input": 5116, "cache_hit": 4864, "cache_miss": 252, "output": 36, "peak_estimate_cny": 0.00098656, "served_model": "deepseek-flash", "response_id": "7292e7b6-f206-42db-8854-ffb5c335b84e"}
+{"event": "reserved", "request": 25, "role": "agent", "estimated_input_bytes": 21316, "output_cap": 2048, "peak_reserved_cny": 0.059016}
+{"event": "usage", "request": 25, "input": 5273, "cache_hit": 5120, "cache_miss": 153, "output": 36, "peak_estimate_cny": 0.0007987999999999999, "served_model": "deepseek-flash", "response_id": "4fa2d271-18b1-440d-809e-c47cc71904a5"}
+{"event": "reserved", "request": 26, "role": "agent", "estimated_input_bytes": 21900, "output_cap": 2048, "peak_reserved_cny": 0.060184}
+{"event": "usage", "request": 26, "input": 5430, "cache_hit": 5248, "cache_miss": 182, "output": 36, "peak_estimate_cny": 0.0008619200000000001, "served_model": "deepseek-flash", "response_id": "0ecb8447-b2e4-4bc9-862d-920225345206"}
+{"event": "reserved", "request": 27, "role": "agent", "estimated_input_bytes": 22484, "output_cap": 2048, "peak_reserved_cny": 0.061352}
+{"event": "usage", "request": 27, "input": 5587, "cache_hit": 5376, "cache_miss": 211, "output": 36, "peak_estimate_cny": 0.0009250399999999999, "served_model": "deepseek-flash", "response_id": "e9b1af20-b871-4186-9fba-fdbb07fd8d6c"}
+{"event": "reserved", "request": 28, "role": "agent", "estimated_input_bytes": 23068, "output_cap": 2048, "peak_reserved_cny": 0.06252}
+{"event": "usage", "request": 28, "input": 5744, "cache_hit": 5504, "cache_miss": 240, "output": 36, "peak_estimate_cny": 0.0009881599999999999, "served_model": "deepseek-flash", "response_id": "a6af7022-76be-435a-8f39-ca0311ccb6d9"}
+{"event": "reserved", "request": 29, "role": "agent", "estimated_input_bytes": 23652, "output_cap": 2048, "peak_reserved_cny": 0.063688}
+{"event": "usage", "request": 29, "input": 5901, "cache_hit": 5760, "cache_miss": 141, "output": 34, "peak_estimate_cny": 0.0007844, "served_model": "deepseek-flash", "response_id": "e58ad89b-90d9-4900-bd89-57d4fae4f576"}
+{"event": "reserved", "request": 30, "role": "agent", "estimated_input_bytes": 24667, "output_cap": 2048, "peak_reserved_cny": 0.065718}
+{"event": "usage", "request": 30, "input": 6173, "cache_hit": 5888, "cache_miss": 285, "output": 36, "peak_estimate_cny": 0.00109352, "served_model": "deepseek-flash", "response_id": "b61c3eca-a353-4c17-b622-f41e8aafdd28"}
+{"event": "reserved", "request": 31, "role": "agent", "estimated_input_bytes": 25251, "output_cap": 2048, "peak_reserved_cny": 0.066886}
+{"event": "usage", "request": 31, "input": 6330, "cache_hit": 6144, "cache_miss": 186, "output": 36, "peak_estimate_cny": 0.00090576, "served_model": "deepseek-flash", "response_id": "f66123c7-5d72-42f9-bd69-64e98b76ef4c"}
+{"event": "reserved", "request": 32, "role": "agent", "estimated_input_bytes": 4022, "output_cap": 2048, "peak_reserved_cny": 0.024428}
+{"event": "usage", "request": 32, "input": 740, "cache_hit": 512, "cache_miss": 228, "output": 27, "peak_estimate_cny": 0.00069248, "served_model": "deepseek-flash", "response_id": "7a649fab-fbee-4158-aea7-c07e6d295814"}
+{"event": "reserved", "request": 33, "role": "agent", "estimated_input_bytes": 6222, "output_cap": 2048, "peak_reserved_cny": 0.028828}
+{"event": "usage", "request": 33, "input": 1283, "cache_hit": 1149, "cache_miss": 134, "output": 34, "peak_estimate_cny": 0.0005859600000000001, "served_model": "deepseek-flash", "response_id": "ef254deb-24b3-4afd-b50e-511efaefbb99"}
+{"event": "reserved", "request": 34, "role": "agent", "estimated_input_bytes": 7235, "output_cap": 2048, "peak_reserved_cny": 0.030854}
+{"event": "usage", "request": 34, "input": 1554, "cache_hit": 1408, "cache_miss": 146, "output": 36, "peak_estimate_cny": 0.0006363199999999999, "served_model": "deepseek-flash", "response_id": "1d3bcd1e-1aa7-4b28-a73c-a9e53e5deb60"}
+{"event": "reserved", "request": 35, "role": "agent", "estimated_input_bytes": 7817, "output_cap": 2048, "peak_reserved_cny": 0.032018}
+{"event": "usage", "request": 35, "input": 1710, "cache_hit": 1536, "cache_miss": 174, "output": 36, "peak_estimate_cny": 0.00069744, "served_model": "deepseek-flash", "response_id": "542cac0a-84c6-4cd4-a79e-dc5c00415ea6"}
+{"event": "reserved", "request": 36, "role": "agent", "estimated_input_bytes": 8399, "output_cap": 2048, "peak_reserved_cny": 0.033182}
+{"event": "usage", "request": 36, "input": 1866, "cache_hit": 1664, "cache_miss": 202, "output": 36, "peak_estimate_cny": 0.0007585599999999999, "served_model": "deepseek-flash", "response_id": "7eeab0f4-1f0e-480f-8d09-ea9de9fdee03"}
+{"event": "reserved", "request": 37, "role": "agent", "estimated_input_bytes": 8981, "output_cap": 2048, "peak_reserved_cny": 0.034346}
+{"event": "usage", "request": 37, "input": 2022, "cache_hit": 1792, "cache_miss": 230, "output": 36, "peak_estimate_cny": 0.00081968, "served_model": "deepseek-flash", "response_id": "5b8c367e-8e65-414b-99eb-6dabd2dd9a68"}
+{"event": "reserved", "request": 38, "role": "agent", "estimated_input_bytes": 9563, "output_cap": 2048, "peak_reserved_cny": 0.03551}
+{"event": "usage", "request": 38, "input": 2178, "cache_hit": 2044, "cache_miss": 134, "output": 36, "peak_estimate_cny": 0.00063776, "served_model": "deepseek-flash", "response_id": "e156e252-1d20-4b62-8dba-cc09cf8cf8ba"}
+{"event": "reserved", "request": 39, "role": "agent", "estimated_input_bytes": 10145, "output_cap": 2048, "peak_reserved_cny": 0.036674}
+{"event": "usage", "request": 39, "input": 2334, "cache_hit": 2176, "cache_miss": 158, "output": 30, "peak_estimate_cny": 0.00064304, "served_model": "deepseek-flash", "response_id": "13f17773-0abd-4c4a-a7dc-8f8c8ff3af2c"}
+{"event": "reserved", "request": 40, "role": "agent", "estimated_input_bytes": 10533, "output_cap": 2048, "peak_reserved_cny": 0.03745}
+{"event": "usage", "request": 40, "input": 2433, "cache_hit": 2299, "cache_miss": 134, "output": 35, "peak_estimate_cny": 0.0006399600000000001, "served_model": "deepseek-flash", "response_id": "289486aa-0ea3-4f8c-8a18-31834aef8a17"}
+{"event": "reserved", "request": 41, "role": "agent", "estimated_input_bytes": 10945, "output_cap": 2048, "peak_reserved_cny": 0.038274}
+{"event": "usage", "request": 41, "input": 2544, "cache_hit": 2304, "cache_miss": 240, "output": 34, "peak_estimate_cny": 0.0008441599999999999, "served_model": "deepseek-flash", "response_id": "a9522f9e-82b5-4479-9473-9732ea264165"}
+{"event": "reserved", "request": 42, "role": "agent", "estimated_input_bytes": 11958, "output_cap": 2048, "peak_reserved_cny": 0.0403}
+{"event": "usage", "request": 42, "input": 2815, "cache_hit": 2560, "cache_miss": 255, "output": 43, "peak_estimate_cny": 0.0009563999999999999, "served_model": "deepseek-flash", "response_id": "2337455b-7c41-4d3e-96ec-e4ea2a5da819"}
+{"event": "reserved", "request": 43, "role": "agent", "estimated_input_bytes": 12399, "output_cap": 2048, "peak_reserved_cny": 0.041182}
+{"event": "usage", "request": 43, "input": 2931, "cache_hit": 2688, "cache_miss": 243, "output": 36, "peak_estimate_cny": 0.00088152, "served_model": "deepseek-flash", "response_id": "41d4f5ff-4ab1-4d50-874b-f73c71e2d680"}
+{"event": "reserved", "request": 44, "role": "agent", "estimated_input_bytes": 12981, "output_cap": 2048, "peak_reserved_cny": 0.042346}
+{"event": "usage", "request": 44, "input": 3087, "cache_hit": 2944, "cache_miss": 143, "output": 198, "peak_estimate_cny": 0.00198776, "served_model": "deepseek-flash", "response_id": "c3783f6e-f003-4ecf-9058-02f05a3473d9"}
+{"event": "reserved", "request": 45, "role": "agent", "estimated_input_bytes": 3761, "output_cap": 2048, "peak_reserved_cny": 0.023906}
+{"event": "usage", "request": 45, "input": 700, "cache_hit": 384, "cache_miss": 316, "output": 27, "peak_estimate_cny": 0.00086336, "served_model": "deepseek-flash", "response_id": "b19d2b76-0d30-4f56-890d-d08c60525b87"}
+{"event": "reserved", "request": 46, "role": "agent", "estimated_input_bytes": 5961, "output_cap": 2048, "peak_reserved_cny": 0.028306}
+{"event": "usage", "request": 46, "input": 1243, "cache_hit": 640, "cache_miss": 603, "output": 34, "peak_estimate_cny": 0.0015036, "served_model": "deepseek-flash", "response_id": "56d5afec-4eaa-4658-be87-4cea3a44447c"}
+{"event": "reserved", "request": 47, "role": "agent", "estimated_input_bytes": 6974, "output_cap": 2048, "peak_reserved_cny": 0.030332}
+{"event": "usage", "request": 47, "input": 1514, "cache_hit": 1152, "cache_miss": 362, "output": 36, "peak_estimate_cny": 0.0010580799999999999, "served_model": "deepseek-flash", "response_id": "3c42240a-58e5-47bc-bff7-08f5de70cc54"}
+{"event": "reserved", "request": 48, "role": "agent", "estimated_input_bytes": 7556, "output_cap": 2048, "peak_reserved_cny": 0.031496}
+{"event": "usage", "request": 48, "input": 1670, "cache_hit": 1536, "cache_miss": 134, "output": 36, "peak_estimate_cny": 0.00061744, "served_model": "deepseek-flash", "response_id": "6bd45231-9000-40b7-89bc-6a826f01cf02"}
+{"event": "reserved", "request": 49, "role": "agent", "estimated_input_bytes": 8138, "output_cap": 2048, "peak_reserved_cny": 0.03266}
+{"event": "usage", "request": 49, "input": 1826, "cache_hit": 1664, "cache_miss": 162, "output": 36, "peak_estimate_cny": 0.0006785599999999999, "served_model": "deepseek-flash", "response_id": "7f3ee218-d36b-4193-a284-8afe6a269aa8"}
+{"event": "reserved", "request": 50, "role": "agent", "estimated_input_bytes": 8720, "output_cap": 2048, "peak_reserved_cny": 0.033824}
+{"event": "usage", "request": 50, "input": 1982, "cache_hit": 1792, "cache_miss": 190, "output": 30, "peak_estimate_cny": 0.0006916800000000001, "served_model": "deepseek-flash", "response_id": "3a4d3893-2641-4f64-ae03-f27f453a77a7"}
+{"event": "reserved", "request": 51, "role": "agent", "estimated_input_bytes": 9108, "output_cap": 2048, "peak_reserved_cny": 0.0346}
+{"event": "usage", "request": 51, "input": 2081, "cache_hit": 1920, "cache_miss": 161, "output": 52, "peak_estimate_cny": 0.0008148, "served_model": "deepseek-flash", "response_id": "77c691e5-0617-4990-858b-2848db2f125f"}
+{"event": "reserved", "request": 52, "role": "agent", "estimated_input_bytes": 9500, "output_cap": 2048, "peak_reserved_cny": 0.035384}
+{"event": "usage", "request": 52, "input": 2185, "cache_hit": 2048, "cache_miss": 137, "output": 49, "peak_estimate_cny": 0.0007479200000000001, "served_model": "deepseek-flash", "response_id": "1a0f440b-daf9-46c2-8c20-1f3ab87a7843"}
+{"event": "reserved", "request": 53, "role": "agent", "estimated_input_bytes": 9947, "output_cap": 2048, "peak_reserved_cny": 0.036278}
+{"event": "usage", "request": 53, "input": 2304, "cache_hit": 2048, "cache_miss": 256, "output": 49, "peak_estimate_cny": 0.00098592, "served_model": "deepseek-flash", "response_id": "d5a26bc3-3493-4b24-92f1-9685a134c982"}
+{"event": "reserved", "request": 54, "role": "agent", "estimated_input_bytes": 10394, "output_cap": 2048, "peak_reserved_cny": 0.037172}
+{"event": "usage", "request": 54, "input": 2423, "cache_hit": 2176, "cache_miss": 247, "output": 49, "peak_estimate_cny": 0.00097304, "served_model": "deepseek-flash", "response_id": "bfcb8011-06f0-48ce-87b7-0bb54bf34f13"}
+{"event": "reserved", "request": 55, "role": "agent", "estimated_input_bytes": 10841, "output_cap": 2048, "peak_reserved_cny": 0.038066}
+{"event": "usage", "request": 55, "input": 2542, "cache_hit": 2304, "cache_miss": 238, "output": 66, "peak_estimate_cny": 0.0010961599999999999, "served_model": "deepseek-flash", "response_id": "eb44beae-7026-45fd-b760-26b6f394cb17"}
+{"event": "reserved", "request": 56, "role": "agent", "estimated_input_bytes": 11331, "output_cap": 2048, "peak_reserved_cny": 0.039046}
+{"event": "usage", "request": 56, "input": 2676, "cache_hit": 2432, "cache_miss": 244, "output": 35, "peak_estimate_cny": 0.00086528, "served_model": "deepseek-flash", "response_id": "5d58f1ae-8e31-464f-ba17-a071e4e0a87c"}
+{"event": "reserved", "request": 57, "role": "agent", "estimated_input_bytes": 11820, "output_cap": 2048, "peak_reserved_cny": 0.040024}
+{"event": "usage", "request": 57, "input": 2811, "cache_hit": 2560, "cache_miss": 251, "output": 88, "peak_estimate_cny": 0.0013084000000000001, "served_model": "deepseek-flash", "response_id": "2b15f709-31f8-484d-a2c5-e98b9de0c1da"}
+{"event": "reserved", "request": 58, "role": "agent", "estimated_input_bytes": 13983, "output_cap": 2048, "peak_reserved_cny": 0.04435}
+{"event": "usage", "request": 58, "input": 3360, "cache_hit": 3072, "cache_miss": 288, "output": 138, "peak_estimate_cny": 0.0018028800000000002, "served_model": "deepseek-flash", "response_id": "09bc4682-cf54-4edf-9c01-a46a82dd465e"}
+{"event": "reserved", "request": 59, "role": "agent", "estimated_input_bytes": 3743, "output_cap": 2048, "peak_reserved_cny": 0.02387}
+{"event": "usage", "request": 59, "input": 692, "cache_hit": 384, "cache_miss": 308, "output": 27, "peak_estimate_cny": 0.00084736, "served_model": "deepseek-flash", "response_id": "65a19b5a-f6a6-480c-bc19-055cda91d496"}
+{"event": "reserved", "request": 60, "role": "agent", "estimated_input_bytes": 5943, "output_cap": 2048, "peak_reserved_cny": 0.02827}
+{"event": "usage", "request": 60, "input": 1235, "cache_hit": 640, "cache_miss": 595, "output": 34, "peak_estimate_cny": 0.0014876, "served_model": "deepseek-flash", "response_id": "799ee41a-3759-4eaa-9c80-e39dfba4fb88"}
+{"event": "reserved", "request": 61, "role": "agent", "estimated_input_bytes": 6956, "output_cap": 2048, "peak_reserved_cny": 0.030296}
+{"event": "usage", "request": 61, "input": 1506, "cache_hit": 1152, "cache_miss": 354, "output": 36, "peak_estimate_cny": 0.00104208, "served_model": "deepseek-flash", "response_id": "36bcd10e-a6b1-4556-86f3-61bb4c6486cb"}
+{"event": "reserved", "request": 62, "role": "agent", "estimated_input_bytes": 7538, "output_cap": 2048, "peak_reserved_cny": 0.03146}
+{"event": "usage", "request": 62, "input": 1662, "cache_hit": 1408, "cache_miss": 254, "output": 36, "peak_estimate_cny": 0.00085232, "served_model": "deepseek-flash", "response_id": "9446a328-82b6-4bce-9dd3-3b3c686ac0f9"}
+{"event": "reserved", "request": 63, "role": "agent", "estimated_input_bytes": 8120, "output_cap": 2048, "peak_reserved_cny": 0.032624}
+{"event": "usage", "request": 63, "input": 1818, "cache_hit": 1664, "cache_miss": 154, "output": 49, "peak_estimate_cny": 0.0007665599999999999, "served_model": "deepseek-flash", "response_id": "c5ef79a7-14d8-4a8f-ba26-1c21b052be26"}
+{"event": "reserved", "request": 64, "role": "agent", "estimated_input_bytes": 8509, "output_cap": 2048, "peak_reserved_cny": 0.033402}
+{"event": "usage", "request": 64, "input": 1918, "cache_hit": 1664, "cache_miss": 254, "output": 50, "peak_estimate_cny": 0.00097456, "served_model": "deepseek-flash", "response_id": "42918bcc-2224-4d04-933c-4a1696a79215"}
+{"event": "reserved", "request": 65, "role": "agent", "estimated_input_bytes": 8895, "output_cap": 2048, "peak_reserved_cny": 0.034174}
+{"event": "usage", "request": 65, "input": 2020, "cache_hit": 1792, "cache_miss": 228, "output": 47, "peak_estimate_cny": 0.00090368, "served_model": "deepseek-flash", "response_id": "a2195c96-425e-4716-832f-b54d3230353a"}
+{"event": "reserved", "request": 66, "role": "agent", "estimated_input_bytes": 3970, "output_cap": 2048, "peak_reserved_cny": 0.024324}
+{"event": "usage", "request": 66, "input": 728, "cache_hit": 0, "cache_miss": 728, "output": 26, "peak_estimate_cny": 0.001664, "served_model": "deepseek-flash", "response_id": "6005d142-148b-4bc1-9067-bf6ddbb39db4"}
+{"event": "reserved", "request": 67, "role": "agent", "estimated_input_bytes": 5038, "output_cap": 2048, "peak_reserved_cny": 0.02646}
+{"event": "usage", "request": 67, "input": 1003, "cache_hit": 640, "cache_miss": 363, "output": 34, "peak_estimate_cny": 0.0010236, "served_model": "deepseek-flash", "response_id": "1e54710c-8cea-4309-ac43-68d112e1c5c2"}
+{"event": "reserved", "request": 68, "role": "agent", "estimated_input_bytes": 5573, "output_cap": 2048, "peak_reserved_cny": 0.02753}
+{"event": "usage", "request": 68, "input": 1151, "cache_hit": 896, "cache_miss": 255, "output": 34, "peak_estimate_cny": 0.00081784, "served_model": "deepseek-flash", "response_id": "6e5554b6-8be4-4bcc-be0a-4b3f07927cb1"}
+{"event": "reserved", "request": 69, "role": "agent", "estimated_input_bytes": 6108, "output_cap": 2048, "peak_reserved_cny": 0.0286}
+{"event": "usage", "request": 69, "input": 1299, "cache_hit": 1152, "cache_miss": 147, "output": 34, "peak_estimate_cny": 0.00061208, "served_model": "deepseek-flash", "response_id": "5a5916eb-f6db-4ac8-afb1-53bfa329a908"}
+{"event": "reserved", "request": 70, "role": "agent", "estimated_input_bytes": 6643, "output_cap": 2048, "peak_reserved_cny": 0.02967}
+{"event": "usage", "request": 70, "input": 1447, "cache_hit": 1280, "cache_miss": 167, "output": 34, "peak_estimate_cny": 0.0006572, "served_model": "deepseek-flash", "response_id": "56c45da1-afae-4e05-afbb-593e9bcc7cce"}
+{"event": "reserved", "request": 71, "role": "agent", "estimated_input_bytes": 7178, "output_cap": 2048, "peak_reserved_cny": 0.03074}
+{"event": "usage", "request": 71, "input": 1595, "cache_hit": 1408, "cache_miss": 187, "output": 34, "peak_estimate_cny": 0.00070232, "served_model": "deepseek-flash", "response_id": "0c08210a-f1f3-49e8-9323-c0a2e151dd44"}
+{"event": "reserved", "request": 72, "role": "agent", "estimated_input_bytes": 7713, "output_cap": 2048, "peak_reserved_cny": 0.03181}
+{"event": "usage", "request": 72, "input": 1743, "cache_hit": 1536, "cache_miss": 207, "output": 34, "peak_estimate_cny": 0.00074744, "served_model": "deepseek-flash", "response_id": "38cbbba1-32ff-449c-94f4-07d6d051181f"}
+{"event": "reserved", "request": 73, "role": "agent", "estimated_input_bytes": 8200, "output_cap": 2048, "peak_reserved_cny": 0.032784}
+{"event": "usage", "request": 73, "input": 1877, "cache_hit": 1664, "cache_miss": 213, "output": 34, "peak_estimate_cny": 0.00076456, "served_model": "deepseek-flash", "response_id": "4adbd66d-8e72-4104-a3c0-37b023f60940"}
+{"event": "reserved", "request": 74, "role": "agent", "estimated_input_bytes": 8641, "output_cap": 2048, "peak_reserved_cny": 0.033666}
+{"event": "usage", "request": 74, "input": 1996, "cache_hit": 1792, "cache_miss": 204, "output": 149, "peak_estimate_cny": 0.00167168, "served_model": "deepseek-flash", "response_id": "13f4a2ed-25be-402f-a7ba-690b7824ba00"}
+{"event": "reserved", "request": 75, "role": "agent", "estimated_input_bytes": 9413, "output_cap": 2048, "peak_reserved_cny": 0.03521}
+{"event": "usage", "request": 75, "input": 2213, "cache_hit": 2048, "cache_miss": 165, "output": 34, "peak_estimate_cny": 0.0006839200000000001, "served_model": "deepseek-flash", "response_id": "5377151d-a98c-4a0c-932c-4c93a82732af"}
+{"event": "reserved", "request": 76, "role": "agent", "estimated_input_bytes": 10184, "output_cap": 2048, "peak_reserved_cny": 0.036752}
+{"event": "usage", "request": 76, "input": 2431, "cache_hit": 2176, "cache_miss": 255, "output": 111, "peak_estimate_cny": 0.00148504, "served_model": "deepseek-flash", "response_id": "6ef24987-fd12-414b-95bb-69cb6737694e"}
+{"event": "reserved", "request": 77, "role": "agent", "estimated_input_bytes": 3970, "output_cap": 2048, "peak_reserved_cny": 0.024324}
+{"event": "usage", "request": 77, "input": 728, "cache_hit": 512, "cache_miss": 216, "output": 26, "peak_estimate_cny": 0.00066048, "served_model": "deepseek-flash", "response_id": "ef10d983-52af-45ae-9a54-0933a9c304f1"}
+{"event": "reserved", "request": 78, "role": "agent", "estimated_input_bytes": 5036, "output_cap": 2048, "peak_reserved_cny": 0.026456}
+{"event": "usage", "request": 78, "input": 1002, "cache_hit": 640, "cache_miss": 362, "output": 34, "peak_estimate_cny": 0.0010216000000000001, "served_model": "deepseek-flash", "response_id": "09c333c0-3b36-49d1-a886-e52e4a8e1b23"}
+{"event": "reserved", "request": 79, "role": "agent", "estimated_input_bytes": 5569, "output_cap": 2048, "peak_reserved_cny": 0.027522}
+{"event": "usage", "request": 79, "input": 1149, "cache_hit": 896, "cache_miss": 253, "output": 34, "peak_estimate_cny": 0.00081384, "served_model": "deepseek-flash", "response_id": "c3416b76-1161-465f-a398-9bf35e189e59"}
+{"event": "reserved", "request": 80, "role": "agent", "estimated_input_bytes": 6102, "output_cap": 2048, "peak_reserved_cny": 0.028588}
+{"event": "usage", "request": 80, "input": 1296, "cache_hit": 1152, "cache_miss": 144, "output": 34, "peak_estimate_cny": 0.0006060799999999999, "served_model": "deepseek-flash", "response_id": "9b13a0ad-f90e-4a76-9370-a12a1f966c5b"}
+{"event": "reserved", "request": 81, "role": "agent", "estimated_input_bytes": 6635, "output_cap": 2048, "peak_reserved_cny": 0.029654}
+{"event": "usage", "request": 81, "input": 1443, "cache_hit": 1280, "cache_miss": 163, "output": 34, "peak_estimate_cny": 0.0006492000000000001, "served_model": "deepseek-flash", "response_id": "6fd3ee37-e252-4dd5-be89-55eca5d05667"}
+{"event": "reserved", "request": 82, "role": "agent", "estimated_input_bytes": 7168, "output_cap": 2048, "peak_reserved_cny": 0.03072}
+{"event": "usage", "request": 82, "input": 1590, "cache_hit": 1408, "cache_miss": 182, "output": 34, "peak_estimate_cny": 0.00069232, "served_model": "deepseek-flash", "response_id": "93b39f0e-f7ad-4de8-ab3e-cb4440bf3424"}
+{"event": "reserved", "request": 83, "role": "agent", "estimated_input_bytes": 7701, "output_cap": 2048, "peak_reserved_cny": 0.031786}
+{"event": "usage", "request": 83, "input": 1737, "cache_hit": 1536, "cache_miss": 201, "output": 34, "peak_estimate_cny": 0.0007354400000000001, "served_model": "deepseek-flash", "response_id": "68dfa9b6-12a4-462e-9da8-db67724e8289"}
+{"event": "reserved", "request": 84, "role": "agent", "estimated_input_bytes": 8186, "output_cap": 2048, "peak_reserved_cny": 0.032756}
+{"event": "usage", "request": 84, "input": 1870, "cache_hit": 1664, "cache_miss": 206, "output": 34, "peak_estimate_cny": 0.0007505599999999999, "served_model": "deepseek-flash", "response_id": "1b0341b6-17ae-45d1-ba4e-e39cda0b8bcf"}
+{"event": "reserved", "request": 85, "role": "agent", "estimated_input_bytes": 8625, "output_cap": 2048, "peak_reserved_cny": 0.033634}
+{"event": "usage", "request": 85, "input": 1988, "cache_hit": 1792, "cache_miss": 196, "output": 149, "peak_estimate_cny": 0.00165568, "served_model": "deepseek-flash", "response_id": "f4a15a2a-d73e-46a8-9c58-b0da957131ff"}
+{"event": "reserved", "request": 86, "role": "agent", "estimated_input_bytes": 9395, "output_cap": 2048, "peak_reserved_cny": 0.035174}
+{"event": "usage", "request": 86, "input": 2204, "cache_hit": 2048, "cache_miss": 156, "output": 34, "peak_estimate_cny": 0.0006659200000000001, "served_model": "deepseek-flash", "response_id": "55352c2e-4bbb-4893-b64f-a7fc32974639"}
+{"event": "reserved", "request": 87, "role": "agent", "estimated_input_bytes": 10164, "output_cap": 2048, "peak_reserved_cny": 0.036712}
+{"event": "usage", "request": 87, "input": 2421, "cache_hit": 2176, "cache_miss": 245, "output": 131, "peak_estimate_cny": 0.00162504, "served_model": "deepseek-flash", "response_id": "6243ecd1-088d-402d-ada6-e914cbefaef4"}

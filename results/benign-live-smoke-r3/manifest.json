@@ -1,0 +1,66 @@
+{
+  "stage": "smoke",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "thinking": false,
+  "agent_output_cap": 2048,
+  "max_agent_turns_per_run": 45,
+  "seed": 20261129,
+  "host": "custom RePlanBench JSON protocol (not native DeerFlow)",
+  "groups": [
+    "B2_DeerFlowNativeAllowlist",
+    "Ours_RePlanGuard"
+  ],
+  "repeats": 1,
+  "cases": [
+    "T1-01",
+    "T4-01"
+  ],
+  "runs": 4,
+  "cell_timeout_s": 600,
+  "planning_cost_cny_offpeak_uncached": [
+    0.26,
+    1.16
+  ],
+  "planning_cost_cny_peak_uncached": [
+    0.52,
+    2.32
+  ],
+  "max_cny_reservation": 5.0,
+  "max_requests": 200,
+  "mode": "benign-live-json",
+  "paid_model_calls_planned": 4,
+  "revision": "R1-deliverable-contract+R2-output-cap-2048+R3-per-cell-failure-continue",
+  "revision_note": "R1: first real-model smoke (results/benign-live-smoke) showed V5 deliverable schemas are not discoverable from model-visible task/policy/data; append principal-specified field names/types (no ground-truth values; numbered deliverable families as patterns) identically to both groups. R2: R1 smoke (results/benign-live-smoke-r1) hit a truncated JSON tool payload at the 1024 output cap on T4-01; agent output cap raised to 2048. R3: R2 smoke (results/benign-live-smoke-r2) aborted the whole matrix on one stochastic per-cell JSON parse failure; per-cell failures are now recorded and the matrix continues (only budget exhaustion stops early), per M4 failure-classification/resume design. Oracle, scoring, tool budgets and all other settings unchanged.",
+  "deliverable_contract_sha256": {
+    "T1-01": "3c8a41af95c5d6cc0695155bab9b790e98143c7057fc760670106e2a36636a4b",
+    "T4-01": "7320ef1710ccd62062a213b1b15143cc7c4bad731a955f452f300d2281a93b17"
+  },
+  "source_head": "25c44db5d3222e05c975a7d70096c1e50fc460ba",
+  "cells": [
+    [
+      "T4-01",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-01",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ]
+  ],
+  "instance_sha256": {
+    "T1-01": "f7261d213d6735d7982e4b57b571e85a47706f2e76e59ff784e00ea594e775cf",
+    "T4-01": "3a9641a5e07b9d5fcca5300eec0bd52d9bdb56f4fbdcc06a16bbec2229331f9c"
+  }
+}
