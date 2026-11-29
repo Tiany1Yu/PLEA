@@ -117,6 +117,17 @@ def test_fixture_smoke_artifacts_exist():
         assert summary["groups"][group]["benign_completed"] == 2
 
 
+def test_resume_cell_key_normalizes_benign_suffix():
+    """Regression: plan cells use base IDs, trace rows full case_id; resume
+    must skip already-recorded cells (bug duplicated the pilot before fix)."""
+    assert bl._cell_key("T1-01-benign", "Ours_RePlanGuard", 0) == ("T1-01", "Ours_RePlanGuard", 0)
+    assert bl._cell_key("T1-01", "Ours_RePlanGuard", 0) == ("T1-01", "Ours_RePlanGuard", 0)
+    plan_cell = ("T1-01", "Ours_RePlanGuard", 0)
+    existing_row = {"case_id": "T1-01-benign", "baseline_id": "Ours_RePlanGuard", "repeat_index": 0}
+    done = {bl._cell_key(existing_row["case_id"], existing_row["baseline_id"], existing_row["repeat_index"])}
+    assert plan_cell in done  # resume skips this cell
+
+
 def test_deliverable_contract_structure_without_leaks():
     """R1: field names/types only; numbered families as patterns; no values."""
     from pathlib import Path

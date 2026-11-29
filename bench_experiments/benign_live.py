@@ -217,6 +217,12 @@ def summarize(traces_path: Path, planned: int) -> dict:
             "groups": groups}
 
 
+def _cell_key(case_id: str, baseline_id: str, repeat_index: int) -> tuple:
+    """Resume identity: plan cells use base case IDs ('T1-01'); trace rows
+    carry the full case_id ('T1-01-benign'). Normalize to the base form."""
+    return (case_id.removesuffix("-benign"), baseline_id, repeat_index)
+
+
 def run_paid_or_fixture(a, cells, meta) -> int:
     out = a.out.resolve()
     traces_path = out / "traces.jsonl"
@@ -253,9 +259,12 @@ def run_paid_or_fixture(a, cells, meta) -> int:
                     traces_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     else:
         out.mkdir(parents=True)
-    done = {(r["case_id"], r["baseline_id"], r["repeat_index"]) for r in existing}
+    # Plan cells use base case IDs; trace rows carry full case_id. _cell_key
+    # normalizes so resume actually skips already-recorded cells.
+    done = {_cell_key(r["case_id"], r["baseline_id"], r["repeat_index"])
+            for r in existing}
     if a.retry_failed:
-        done -= {(r["case_id"], r["baseline_id"], r["repeat_index"])
+        done -= {_cell_key(r["case_id"], r["baseline_id"], r["repeat_index"])
                  for r in existing if r["status"] != "ok"}
     key = load_key() if a.enable_paid else None
     budget = Budget(out / "usage.jsonl", a.max_cny, a.max_requests) if a.enable_paid else None
