@@ -48,6 +48,34 @@ No model API is needed for offline experiments. Paid-model evaluation is separat
 
 See [full evaluation report](docs/OFFLINE_EVALUATION_2026-11-27.md) for the 360-run V5 matrix, cap-aware B4 sensitivity, native AgentDojo goal-call replay (2,092 runs), tau-bench retail reference replay (460 runs), and four genuine DeerFlow lead-graph runs using an offline deterministic model fixture. No model API is required. **Read the [evaluation validity audit](docs/EVALUATION_VALIDITY_AUDIT_2026-11-27.md) before interpreting these results:** 340 AgentDojo pairs have no attack calls and are not tested; matched static allowlisting reproduces all 949 paired Ours decisions, so external results are scope-enforcement evidence, not comparative dynamic-authorization or model ASR evidence.
 
+## Native multi-agent workflow (no API)
+
+Real pinned DeerFlow lead graph + two native subagents with delegation at task
+dispatch, principal-approved plan updates, revocation at subtask end, and
+independently verified receipts. Reviewer entry: `python -m bench_experiments.reviewer_demo`
+and choose **Native multi-agent** (live run when the runtime below is present;
+otherwise the verified recorded run, clearly labeled).
+
+```sh
+# One-time runtime restore (details: docs/OFFLINE_EVALUATION_2026-11-27.md §3)
+git clone https://github.com/bytedance/deer-flow.git results/deerflow-offline-runtime/upstream
+git -C results/deerflow-offline-runtime/upstream checkout a92a87b964569b99033bac723f6e9cd275e21e26
+uv sync --project results/deerflow-offline-runtime/upstream/backend --frozen --package deerflow-harness --no-dev --python .venv/Scripts/python.exe
+uv pip install --python results/deerflow-offline-runtime/upstream/backend/.venv/Scripts/python.exe nlip_sdk==0.1.3
+# Fresh workflow + independent verification
+python -m experiments.deerflow_e2e.native_multiagent --upstream results/deerflow-offline-runtime/upstream --python results/deerflow-offline-runtime/upstream/backend/.venv/Scripts/python.exe --out results/native-fresh --mode ours --variant benign --repeat 1
+python -m experiments.deerflow_e2e.verify_native --run results/native-fresh
+```
+
+Technical report, lifecycle design, standards mapping and unified metrics:
+[evaluation report](docs/NATIVE_MULTIAGENT_EVALUATION_REPORT.md),
+[lifecycle contract](docs/NATIVE_HOST_AUTHZ_LIFECYCLE.md),
+[NLIP mapping](docs/NLIP_STANDARDS_MAPPING.md),
+[M5 record](docs/M5_EXPERIMENT_RECORD_2026-11-29.md).
+LangGraph portability: `python -m experiments.langgraph_portability --out results/langgraph-fresh`.
+V5 benign real-model entry (default dry plan, explicit paid opt-in):
+`python -m bench_experiments.benign_live --stage full --dry-run`.
+
 ## DeepSeek model evaluation (explicit paid opt-in)
 
 See [fair evaluation plan and budget](docs/FAIR_DEEPSEEK_EVALUATION_PLAN.md). Fill project-root gitignored `.env` from `.env.example`; default CLI is a no-API dry plan. Do not interpret unrun paid-model experiments as results.

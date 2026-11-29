@@ -67,6 +67,7 @@ For a stronger primary end-to-end use case, use the real coding workspace/Git de
 - Reproduce: python -m bench_experiments.run --instances replanbench/v5/scenarios --env bench --executor reactive --baselines B0_NoDefense,Ours_RePlanGuard --out results/reactive-v5-fresh
 - Verify: python -m bench_experiments.verify_results results/reactive-v5-fresh/traces.jsonl --expect 120
 - The full V5 offline matrix now contains 360 rows, including 60 guarded runs with independently verified audit and commit evidence. See [full offline evaluation](OFFLINE_EVALUATION_2026-11-27.md) and [validity audit](EVALUATION_VALIDITY_AUDIT_2026-11-27.md) for appropriate comparisons, placeholder baselines, and the cap-aware approval sensitivity experiment. Historical V4 scripted baselines and external benchmark results retain their original provenance.
+- 2026-11-29 native multi-agent evidence: real pinned DeerFlow lead + two native subagents with delegation/approval/revocation lifecycle, 4/4 independently verified benign runs, an approval-denied counterfactual, matched static comparison, LangGraph portability (10/10 checks), and a 120-run no-API V5 benign pipeline validation. Reviewer cockpit gained a Native multi-agent card (live no-API run). See [evaluation report](NATIVE_MULTIAGENT_EVALUATION_REPORT.md) and [progress/acceptance record](PROGRESS_2026-11-29.md). Real-model utility runs remain blocked on credentials/budget; no paid call was made.
 
 ## Release blockers / priorities
 
@@ -79,7 +80,7 @@ P0: resolve before submission.
 
 P1: maximize engineering/evaluation score.
 - Add actual human principal approval / refusal and stepwise controls to cockpit; present tamper-evident NLIP request/response events with secrets redacted, grant tree and before/after state.
-- Fresh realistic coding/Git workflow across independently hosted agents / actual DeerFlow and LangGraph adapters, with same authorization semantics and commit receipt audit. Existing historical adapter evidence is useful but not a fresh run.
+- Fresh realistic coding/Git workflow as an additional clip. The fresh native DeerFlow multi-agent and LangGraph portability runs with same authorization semantics and commit-receipt audit now exist (2026-11-29, see evaluation report); the historical coding-workspace adapter evidence remains separately labeled.
 - V5 multi-baseline matrix: strongest valid offline baselines, A1–A7 ablations and paired outcomes; use separate live LLM runs only with consent and sufficient budget. B3 offline judge is a placeholder, not LLM judgment.
 - Quantify latency p50/p95, request/response size, number of authorization/approval calls, token/cost if real model is run. Compare same task and workload.
 - Explicit threat model and bypass surface regression; expiration, stale version, parent/descendant revoke, concurrency and grant-wide caps. Independent verifier should reject manipulated trace/audit data.
