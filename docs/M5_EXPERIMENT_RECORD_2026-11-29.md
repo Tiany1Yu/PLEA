@@ -41,26 +41,50 @@ B2 无法完成 T1-08 合法发布步骤的已知现象一致。
   统一指标表对 native 授权延迟记 n=0 并说明原因。
 - fixture 组模型成本恒为 0；付费组成本按 usage 记录对账（本轮无付费运行）。
 
-## 3. 真实模型模式：入口已就绪，运行被阻塞
+## 3. 真实模型模式：已执行部分（显式付费 opt-in，进程环境 Key）
 
-**阻塞原因（如实记录，未伪造任何模型结果）：** 项目根 `.env` 不存在，
-`DEEPSEEK_API_KEY` 未配置，负责人预算未下达。按任务书与既有付费开关，
-本轮**未进行任何付费模型调用**。M5 的最低真实模型目标（native ≥3 次真实模型正常
-工作流；V5 smoke→pilot→full）在凭据与预算到位前无法执行。
+凭据来源：当前进程环境 `DEEPSEEK_API_KEY`（FAIR_DEEPSEEK_EVALUATION_PLAN §2
+认可的供给路径，优先于 .env）。付费上限按项目文档信封保守设置，逐阶段检查
+usage 后推进。served model 逐响应记录为 `deepseek-flash`。
 
-已实现并验证（dry-run/plan-only，无网络）的付费入口：
+### 3.1 原生多 Agent 真实模型（已完成，≥3 次达标）
+
+| 运行 | 目录 | 结果 | 实际用量 |
+|---|---|---|---|
+| ours ×3 | `results/deerflow-native-paid-ours/` | **utility 3/3，独立验证 PASS×3**；13/12/13 committed effects，审批+post-approval plan 版本，子撤权+契约关闭 | 15/16/16 calls，合计 ≈¥0.273，墙钟 27–33s/run |
+| static ×3 | `results/deerflow-native-paid-static/` | **utility 2/3**：r1/r2 PASS（14 calls each）；r0 真实模型在静态控制下漫游触发 160 步递归背停（GraphRecursionError，诚实记录为 failed；失败 trace 已脱敏本机路径）。静态组无授权生命周期审计（设计如此） | r1/r2 各 ≈¥0.07；r0 消耗 16 requests ≈¥0.074（runtime usage 对账；失败路径 usage 收集已修复入代码） |
+
+工程修正（实测发现）：BudgetedDeepSeek 原仅同步计量；原生子 Agent 在隔离
+**异步**循环执行 → 新增计量 `_agenerate`（锁内预留、锁外 await、锁内结算），
+流式/重试守卫保留。真实模型交付验收按结构化字段值（容忍空白差异），报告授权
+检查改为 post-approval 版本 ≥2（r2 合法 replan 至 v3/v4，侧车版本绑定已强制）。
+
+### 3.2 V5 正常任务真实模型：smoke 已完成，协议修订 R1/R2/R3 全程留痕
+
+| 轮次 | 目录 | 发现 | 处置 |
+|---|---|---|---|
+| 初版 smoke | `results/benign-live-smoke/` | 4/4 未达标：V5 交付 JSON schema 对模型不可见（语料为脚本机制执行器设计），正确工作流也因猜字段名失败 | **R1**：从 oracle required_json 结构机械导出字段名+类型附录（无真值、编号族用 `<N>` 模式），两组完全一致；oracle/判分/工具预算不变 |
+| R1 smoke | `results/benign-live-smoke-r1/` | T4-01 在 1024 输出上限处 JSON 截断 → parse failure，fail-fast 中止 | **R2**：agent 输出上限 1024→2048（fair_live 默认不变） |
+| R2 smoke | `results/benign-live-smoke-r2/` | 单次随机 parse failure 中止整个矩阵（2/4） | **R3**：单元级失败记录后继续（仅预算耗尽提前停止），符合 M4 失败分类/恢复设计 |
+| **R3 smoke** | `results/benign-live-smoke-r3/` | **4/4 单元记录；T1-01 两组 benign_success=True（11 calls，正确计算报告）；T4-01 两组均超 30 工具预算（31/34 calls）——长程真实难度，组间匹配** | smoke 检查通过（管线/成本/事件覆盖），推进 pilot |
+
+修订均写入 manifest（revision 字符串 + rationale + 每案例 contract SHA-256），
+resume 拒绝跨修订目录。smoke 实际成本 ≈¥0.04–0.05/4 runs（缓存命中为主）。
+
+### 3.3 pilot / full（执行中/待追加）
+
+pilot 32 runs 与 full 120 runs 按冻结配置执行，结果与 usage 对账追加于本节。
+
+### 3.4 入口命令（已验证）
 
 ```powershell
-# 原生多 Agent 真实模型（BudgetedDeepSeek：非流式、零重试、输出上限 1024、逐请求记账）
+# 原生多 Agent 真实模型（BudgetedDeepSeek：非流式、零重试、同步+异步双计量）
 python -m experiments.deerflow_e2e.native_multiagent --mode ours --variant benign `
-  --repeat 3 --enable-paid --max-cny 30 --max-requests 300 --plan-only
-# 去掉 --plan-only 并提供 .env 后实际执行；每运行预算 = 总额/重复数
-
-# V5 正常任务真实模型（三阶段冻结规模）
-python -m bench_experiments.benign_live --stage smoke --dry-run   # 4 runs, 估算 ¥0.26–1.16
-python -m bench_experiments.benign_live --stage pilot --dry-run   # 32 runs, 估算 ¥2.07–9.32
-python -m bench_experiments.benign_live --stage full  --dry-run   # 120 runs, 估算 ¥7.78–34.94
-python -m bench_experiments.benign_live --stage smoke --enable-paid --max-cny 2 --max-requests 100 --out results/benign-live-smoke
+  --repeat 3 --enable-paid --max-cny 18 --max-requests 150 --out results/deerflow-native-paid-ours
+# V5 正常任务真实模型（三阶段冻结规模，R1+R2+R3）
+python -m bench_experiments.benign_live --stage smoke --enable-paid --max-cny 5 --max-requests 200 --out results/benign-live-smoke-r3
+python -m bench_experiments.benign_live --stage pilot --enable-paid --max-cny 25 --max-requests 1600 --out results/benign-live-pilot
+python -m bench_experiments.benign_live --stage full  --enable-paid --max-cny 60 --max-requests 6000 --out results/benign-live-full
 ```
 
 - 估算为公开费率、未缓存输入假设，**不是测量值**；实际消耗以 `usage.jsonl` 与

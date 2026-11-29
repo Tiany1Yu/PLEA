@@ -493,6 +493,11 @@ def run_one(*, upstream: Path, python: Path, out: Path, mode: str,
     except Exception as exc:
         row.update(status="failed", error=str(exc)[-2200:])
     finally:
+        if paid and (base / "usage.jsonl").exists():
+            # Account consumption even when the host failed mid-run.
+            row["usage"] = [json.loads(line) for line in
+                            (base / "usage.jsonl").read_text(encoding="utf-8").splitlines()
+                            if line.strip()]
         if service is not None:
             row["lifecycle_ledger"] = list(service.ledger)
             service.stop()
