@@ -132,3 +132,10 @@ delegate/reauthorize/revoke 并记录台账。
 4. 子任务在隔离事件循环执行，跨循环回调必须线程安全（注册表加锁；回调服务在驱动独立线程）。
 5. `batch_task`（durable batch）路径本轮不启用：需要持久化仓库与 lease worker，
    超出无 API 最小闭环；文档记录为未覆盖功能。
+6. **GuardrailRequest.agent_id 是静态 `guardrails.passport`**（guardrails/middleware.py:91），
+   不是子 Agent 运行时名字；provider 插槽无法解析具体子 grant。因此子 Agent 效果调用
+   在 provider 侧只做结构准入（工具映射、路径合法、本线程存在活跃子绑定），
+   grant 绑定的 effect→claim→commit 裁决由 GatewayMiddleware（runtime context 携带
+   真实 agent_id）强制执行。多 Agent 接线**必须双插槽同时安装**（可信驱动保证）；
+   claim 原子性保证恰好一次执行，拒绝路径永不触达 handler。Lead 调用维持
+   provider 预留 + middleware 幂等重放的原语义。
