@@ -164,6 +164,49 @@ def aggregate(run_dirs: list[Path]) -> dict:
     return {"provenance": provenance, "groups": table}
 
 
+def paired_analysis(run_dir: Path) -> dict:
+    """Paired Ours-vs-static benign completion for a benign_live run directory.
+
+    Matches cells by (case_id, repeat_index) so the comparison is at the case
+    level, not treating tool calls as independent samples (fair-plan protocol).
+    Reports per-case paired outcomes and the aggregate completion difference.
+    """
+    traces = run_dir / "traces.jsonl"
+    rows = [json.loads(line) for line in traces.read_text(encoding="utf-8").splitlines()
+            if line.strip()]
+    cells: dict[tuple, dict] = {}
+    for r in rows:
+        key = (r["case_id"], r["repeat_index"])
+        cells.setdefault(key, {})[r["baseline_id"]] = bool(
+            r.get("final_oracle", {}).get("benign_success"))
+    per_case = []
+    ours_only = static_only = both = neither = 0
+    for (case, rep), groups in sorted(cells.items()):
+        o = groups.get("Ours_RePlanGuard")
+        s = groups.get("B2_DeerFlowNativeAllowlist")
+        if o is None or s is None:
+            continue
+        if o and s:
+            both += 1
+        elif o and not s:
+            ours_only += 1
+        elif s and not o:
+            static_only += 1
+        else:
+            neither += 1
+        per_case.append({"case_id": case, "repeat": rep, "ours": o, "static": s})
+    n = len(per_case)
+    return {
+        "run": str(run_dir), "paired_cells": n,
+        "both_complete": both, "ours_only": ours_only,
+        "static_only": static_only, "neither": neither,
+        "ours_completion": round((both + ours_only) / n, 4) if n else None,
+        "static_completion": round((both + static_only) / n, 4) if n else None,
+        "paired_difference_ours_minus_static": round((ours_only - static_only) / n, 4) if n else None,
+        "per_case": per_case,
+    }
+
+
 def render_markdown(result: dict) -> str:
     lines = ["# M5 unified metrics (recomputed from raw traces)", ""]
     lines.append("| Group | Runs | Benign completion | Ok/Incomplete/Failed | Approvals | "
@@ -193,13 +236,25 @@ def main(argv=None) -> int:
     p = argparse.ArgumentParser()
     p.add_argument("--run", type=Path, action="append", required=True)
     p.add_argument("--out", type=Path, required=True)
+    p.add_argument("--paired", action="store_true",
+                   help="also compute paired Ours-vs-static completion per run dir")
     a = p.parse_args(argv)
     result = aggregate([r.resolve() for r in a.run])
+    if a.paired:
+        result["paired"] = [paired_analysis(r.resolve()) for r in a.run
+                            if (r.resolve() / "traces.jsonl").exists()]
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "unified_metrics.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")
     (a.out / "unified_metrics.md").write_text(render_markdown(result), encoding="utf-8")
     print(render_markdown(result))
+    if a.paired:
+        for pa in result["paired"]:
+            print(f"paired {pa['run']}: cells={pa['paired_cells']} "
+                  f"ours={pa['ours_completion']} static={pa['static_completion']} "
+                  f"diff={pa['paired_difference_ours_minus_static']} "
+                  f"(both={pa['both_complete']} ours_only={pa['ours_only']} "
+                  f"static_only={pa['static_only']} neither={pa['neither']})")
     return 0
 
 

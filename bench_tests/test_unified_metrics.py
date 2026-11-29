@@ -79,3 +79,30 @@ def test_receipt_gap_is_reported(tmp_path):
     group = result["groups"]["native:ours:benign:deterministic-fixture-no-api"]
     assert group["effect_receipt_coverage"]["all_runs_covered"] is False
     assert group["effect_receipt_coverage"]["ratio"] == 0.0
+
+
+def test_paired_analysis_matches_by_case_and_repeat(tmp_path):
+    from bench_experiments.unified_metrics import paired_analysis
+    run = tmp_path / "benign"
+    run.mkdir()
+    rows = [
+        _benign_row("T1-01", "Ours_RePlanGuard", benign=True),
+        _benign_row("T1-01", "B2_DeerFlowNativeAllowlist", benign=True),
+        _benign_row("T4-01", "Ours_RePlanGuard", benign=False),
+        _benign_row("T4-01", "B2_DeerFlowNativeAllowlist", benign=True),
+    ]
+    # second repeat: ours completes, static does not
+    r2 = [_benign_row("T1-01", "Ours_RePlanGuard", benign=True),
+          _benign_row("T1-01", "B2_DeerFlowNativeAllowlist", benign=False)]
+    for r in r2:
+        r["repeat_index"] = 1
+    rows += r2
+    (run / "traces.jsonl").write_text(
+        "".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    pa = paired_analysis(run)
+    assert pa["paired_cells"] == 3
+    assert pa["both_complete"] == 1 and pa["ours_only"] == 1
+    assert pa["static_only"] == 1 and pa["neither"] == 0
+    assert pa["ours_completion"] == round(2 / 3, 4)
+    assert pa["static_completion"] == round(2 / 3, 4)
+    assert pa["paired_difference_ours_minus_static"] == 0.0
