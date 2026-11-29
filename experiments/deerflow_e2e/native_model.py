@@ -107,6 +107,15 @@ class LeadFixtureModel(_FixtureBase):
                 "path": nw.REPORT_PATH, "content": nw.canonical_json(report)})
         elif n == 6:
             answer = _call(self.prefix, n, "read_file", {"path": nw.REPORT_PATH})
+        elif n == 7:
+            # Close the plan: mark every item completed after the verified
+            # read-back, so the host todo state matches the finished work.
+            answer = _call(self.prefix, n, "write_todos", {"todos": [
+                {"content": "Collect source summary via review-a", "status": "completed"},
+                {"content": "Verify quality metrics via review-b", "status": "completed"},
+                {"content": "Publish final review report to outputs/review-report.json",
+                 "status": "completed"},
+            ]})
         else:
             answer = AIMessage(content=(
                 "Review workflow complete. Deliverable: " + nw.REPORT_PATH +

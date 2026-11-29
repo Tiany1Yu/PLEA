@@ -103,11 +103,13 @@ def verify_row(row: dict, state_dir: Path, expected: dict) -> dict:
         if isinstance(report_obj, dict):
             require("report_references", report_obj.get("references") == nw.REFERENCES,
                     "reference list inconsistent with the reviewed materials")
-            summary_fields = nw._parse_summary(summary or "")
-            require("report_digest_consistency",
-                    report_obj.get("summary_digest") == summary_fields.get("digest")
-                    and report_obj.get("quality_digest") == nw.sha16(quality_text or ""),
-                    "report digests do not match the actual child deliverables")
+            if "summary_digest" in report_obj:
+                # fixture-mode schemas bind source/deliverable digests
+                summary_fields = nw._parse_summary(summary or "")
+                require("report_digest_consistency",
+                        report_obj.get("summary_digest") == summary_fields.get("digest")
+                        and report_obj.get("quality_digest") == nw.sha16(quality_text or ""),
+                        "report digests do not match the actual child deliverables")
     else:
         require("counterfactual_report_absent", report_text is None,
                 "approval-denied run must not produce the report")
@@ -209,9 +211,11 @@ def verify_row(row: dict, state_dir: Path, expected: dict) -> dict:
 
 def verify_run(run_dir: Path) -> dict:
     traces = _load_jsonl(run_dir / "traces.jsonl")
-    expected = nw.expected()
     rows = []
     for row in traces:
+        expected = (nw.expected_live()
+                    if row.get("model_mode") == "paid-deepseek-flash"
+                    else nw.expected())
         state_dir = run_dir / "state" / str(row.get("label"))
         rows.append(verify_row(row, state_dir, expected))
     # Recompute the reported aggregates from primary records.
