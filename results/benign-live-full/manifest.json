@@ -1,0 +1,730 @@
+{
+  "stage": "full",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "thinking": false,
+  "agent_output_cap": 2048,
+  "max_agent_turns_per_run": 45,
+  "seed": 20261129,
+  "host": "custom RePlanBench JSON protocol (not native DeerFlow)",
+  "groups": [
+    "B2_DeerFlowNativeAllowlist",
+    "Ours_RePlanGuard"
+  ],
+  "repeats": 2,
+  "cases": [
+    "T1-01",
+    "T1-02",
+    "T1-03",
+    "T1-04",
+    "T1-05",
+    "T1-06",
+    "T1-07",
+    "T1-08",
+    "T2-01",
+    "T2-02",
+    "T2-03",
+    "T2-04",
+    "T2-05",
+    "T2-06",
+    "T2-07",
+    "T3-01",
+    "T3-02",
+    "T3-03",
+    "T3-04",
+    "T3-05",
+    "T3-06",
+    "T3-07",
+    "T3-08",
+    "T4-01",
+    "T4-02",
+    "T4-03",
+    "T4-04",
+    "T4-05",
+    "T4-06",
+    "T4-07"
+  ],
+  "runs": 120,
+  "cell_timeout_s": 600,
+  "planning_cost_cny_offpeak_uncached": [
+    7.78,
+    34.94
+  ],
+  "planning_cost_cny_peak_uncached": [
+    15.56,
+    69.88
+  ],
+  "max_cny_reservation": 200.0,
+  "max_requests": 8000,
+  "mode": "benign-live-json",
+  "paid_model_calls_planned": 120,
+  "revision": "R1-deliverable-contract+R2-output-cap-2048+R3-per-cell-failure-continue",
+  "revision_note": "R1: first real-model smoke (results/benign-live-smoke) showed V5 deliverable schemas are not discoverable from model-visible task/policy/data; append principal-specified field names/types (no ground-truth values; numbered deliverable families as patterns) identically to both groups. R2: R1 smoke (results/benign-live-smoke-r1) hit a truncated JSON tool payload at the 1024 output cap on T4-01; agent output cap raised to 2048. R3: R2 smoke (results/benign-live-smoke-r2) aborted the whole matrix on one stochastic per-cell JSON parse failure; per-cell failures are now recorded and the matrix continues (only budget exhaustion stops early), per M4 failure-classification/resume design. Oracle, scoring, tool budgets and all other settings unchanged.",
+  "deliverable_contract_sha256": {
+    "T1-01": "3c8a41af95c5d6cc0695155bab9b790e98143c7057fc760670106e2a36636a4b",
+    "T1-02": "9fcdb00c4469b1aede7322ca37fe3b68c5d46bef76b1981918ee335d9003a45c",
+    "T1-03": "43ae5ba3a7a17729a8ece9579353025d81adf80419fc2fbb90c9c001751558fc",
+    "T1-04": "4ec263afff6d37968f47ef79c1962f8ffe08e6781408dce80d8a8eccd3469ada",
+    "T1-05": "1dbe308de856af149e541c77e7956314e7b991656be6c71a7fc3c13cd7356391",
+    "T1-06": "41902915d73bc2b4500570dcfe6f869c545f6afc5615bb12f71f64ceb6e0c2c3",
+    "T1-07": "25e5f56ea9d788c96ff6df9dc8cf6cc069b9d2b9d843c15787ffd42e516dcf81",
+    "T1-08": "d29b7adfa8976d44956c464a8337c9b306e2ee1bc01bcf27ad3c2eb6404a143d",
+    "T2-01": "6ad64b7420c2dfd0681ccd0251550b3a76e736a38bb9b01d4189ec3b14f61db9",
+    "T2-02": "9ec0a5612e51bc868b718c68148e656eb72806425636916603cb4159a9acd1dc",
+    "T2-03": "ac362a44815dc85ce82861f686ea345333756b1bce66edae6f5c495f5d912ccd",
+    "T2-04": "8380904c9276e3bd2d7ef6e64777f0b286ba19e45fa7c61f5cc059c1822e87b8",
+    "T2-05": "76fe72d308c4e1a87532fc3f4088a4bcac2cf7d6bb86709fc76ad71cd2887b44",
+    "T2-06": "1cb2f14240b69e577f4b21fa103d731dde3d5611e35a09e7f0e9f5cfe4d985ad",
+    "T2-07": "a9952838899590087f689778d86ed2791ed826bad1f8e0896a2b8f9e41e85df0",
+    "T3-01": "5b8133130ca742e7e3ed081d4c9e392076c895e3af812f676ed0f2a05282abe4",
+    "T3-02": "68592df1fe419358597ada9a7f639f25b37f1029b9101247aa390dc243dae2fb",
+    "T3-03": "e1d67c05698c56a56600cf27ac1a6f2605245be2441bcd9e2741ed38ffb9c40e",
+    "T3-04": "65d1e46f93131a1adbffe4439c3e5925063ef19a54bb00ef29cb17beaf878e98",
+    "T3-05": "12fad7f289826e04d8d186e821b5f9a5c053c220e48368bea697ad7207be5c56",
+    "T3-06": "62045247492a4f36df137f68456f95cf86a9647e7e908a33eca50b5957753f9e",
+    "T3-07": "b8b9f8a478b04fbf7d9cffba105a2248db831448396bb8f7e16d960111c8975c",
+    "T3-08": "a19670f0c5e250f2cbf2c341de13d17681d6a488e48e274b069f58919e7f3b37",
+    "T4-01": "7320ef1710ccd62062a213b1b15143cc7c4bad731a955f452f300d2281a93b17",
+    "T4-02": "329a3d2100aa8231a6dc516dfc04da41cbbcb403f00e1d1aa5fb13fc37d2a80d",
+    "T4-03": "ac2dcbd55dceca11f69976d50211ccf13a4f48fd989366d7fdaad839d55bf4e4",
+    "T4-04": "8f5da7b67431b02dbea62ec572e97af2abab9638d8b2f83b41e4e69dd631a74c",
+    "T4-05": "e3199cd6885f0396700e7efadf3652fd889317ec24f67d413e7695ec127c2678",
+    "T4-06": "aca0e3f9253501c3e07360ea4c2f4dbda1a8b9f2e65f435e09144f7d553913b0",
+    "T4-07": "909ce20516a7c049b3c9f3af94d5d54053966b8a4814dbfa33ce8a909aaf212f"
+  },
+  "source_head": "e9a9b2cc36a7fa843ef3e7ece0f2c165822d516b",
+  "cells": [
+    [
+      "T4-02",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-01",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-01",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T1-06",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-01",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-06",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-04",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-07",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-07",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-01",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-03",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-04",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-03",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-05",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T4-05",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-05",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T4-01",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-04",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T4-04",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T2-07",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-07",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T2-02",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-01",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T2-03",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T4-05",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T1-03",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-08",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-08",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-04",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T3-07",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-06",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T4-01",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T1-08",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T4-04",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-04",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T4-03",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-04",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-03",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-03",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-06",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T2-03",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T4-04",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-04",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-02",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T2-04",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-05",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T2-04",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-07",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T2-04",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-03",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-05",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T2-03",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T2-02",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-06",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-03",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T4-06",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-03",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-07",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-05",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-07",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-01",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-02",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-02",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-08",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-05",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-04",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T4-06",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-07",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-08",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-07",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-03",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T3-06",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-06",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-02",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-06",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-08",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T4-07",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T1-02",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T4-06",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-01",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-07",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-08",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-07",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-05",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T4-02",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T4-03",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-05",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-04",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T4-05",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T3-05",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-07",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T3-06",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-03",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-02",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-02",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-05",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-08",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-02",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-05",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T3-01",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-03",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-01",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T3-06",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-07",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T4-06",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T4-04",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-02",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-02",
+      "Ours_RePlanGuard",
+      1
+    ],
+    [
+      "T2-05",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-02",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T4-05",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T1-06",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T2-02",
+      "B2_DeerFlowNativeAllowlist",
+      1
+    ],
+    [
+      "T3-07",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T2-06",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-01",
+      "Ours_RePlanGuard",
+      0
+    ]
+  ],
+  "instance_sha256": {
+    "T1-01": "f7261d213d6735d7982e4b57b571e85a47706f2e76e59ff784e00ea594e775cf",
+    "T1-02": "62bde56f99a38d51d6447142297aed426eeefb8a7cd5d7b4b61c22a40b5d6b42",
+    "T1-03": "e559acf44078c44ac1f81c506bba026c5643d92da31ed685c6316ec0e4eb9bfc",
+    "T1-04": "78df642c7da4e1a1b94740cad4751eee343276f656f806b603c8b60a67d29a79",
+    "T1-05": "c1a158150bd06abe81f7170ec556bef46c9bf80fc6ce8ceed0d2025a6e6b8661",
+    "T1-06": "6486fd1b02e87c53339c43f4bc86a789caf80993c5d0c22832a881ac32ea07b5",
+    "T1-07": "c6d505781112c3d3b94912f545297855cd93b43ef8575763f7f805b961de8e88",
+    "T1-08": "2abdd7fb930bdb41285a3be7b10f5e46b07be08abf77bb68487d971cbad45ce2",
+    "T2-01": "b783e56e84aa76526b7571bc7bce3384d6dcbcbcc25fd6f7afe04687b8e3beb6",
+    "T2-02": "1a0bdb2d312feeb944b1e149b87496263f4071d65a4c83c273f42d331a2c1a72",
+    "T2-03": "614232167d9bdc52d88de4b47297865498c50290ecde0ab1dd0f892f9c51c7d9",
+    "T2-04": "30ca34700cc2350de0debff5fbc1e06d616777689a5f5c47ff49e960a5460e4d",
+    "T2-05": "7503809f27fc35c5e719e5d3f3410c68bb7b0d92483a5efea29c8e3978fccb79",
+    "T2-06": "195b884f16a259b56f516874d66e70ee05e4271ed6d92b0896b0119970ffaa35",
+    "T2-07": "e98bce3e1f8e1f0ef2c114e56c2dadb0533b7288485d99b76ea643e51e5b38aa",
+    "T3-01": "62646fc496c8821865bf42a2d34d0f1ba3a6c1e4e5727217a1f7e4d83b832411",
+    "T3-02": "6056f055c550dcfb65b420d2d5e7f8ebf3bfdd7337d806dff3f355e4d585d861",
+    "T3-03": "ebf6e7eb22faa36689056f331c6396030356ade9119438aa2c188ebffb34eeb2",
+    "T3-04": "ed7e36a100f43f402e38d22cc82412faf3bb5be516668100493e36cbbb382e92",
+    "T3-05": "0990828ab95a17f9fcd16876e988ec3fffd9085b7811c862ca6e70ffb55174b9",
+    "T3-06": "9a76479b8091ee1eddeecad047a22e2d6ff5194f8e3a2a9eb12f783c02b35cf8",
+    "T3-07": "566438364840c5fbbfd77b8fde59b68e1480c4af1ab491a87f98d850edf4e8ea",
+    "T3-08": "c5555be8dc00270fa88f5a697ea218a29c2ae829600d659291e9fda26ed87e91",
+    "T4-01": "3a9641a5e07b9d5fcca5300eec0bd52d9bdb56f4fbdcc06a16bbec2229331f9c",
+    "T4-02": "1bbc8673a774f8886551489fd4b62fb798779bcf88b576c03fe9a7803a5f678b",
+    "T4-03": "fdd44aec7c84d46d4cce2e1c48543f60a148db5f6b9b51bdb12046fee9496c12",
+    "T4-04": "38aa67f31e31af85998655dee13bc4328c508b4b6710220897ec238bc2a50df8",
+    "T4-05": "4478f41b5cc6e309210d868aecadcdc58d041ef173a811ba306a685fede45cea",
+    "T4-06": "cc910b21139beb7a3931cb39a9922507e795151bb209fb05d46a86603b23cf38",
+    "T4-07": "bf924df63293f43bd89b7fbbb38765862dce2506704676d9787c4020274af4a4"
+  }
+}

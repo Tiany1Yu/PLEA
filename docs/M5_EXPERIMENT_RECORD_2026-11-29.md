@@ -71,9 +71,19 @@ usage 后推进。served model 逐响应记录为 `deepseek-flash`。
 修订均写入 manifest（revision 字符串 + rationale + 每案例 contract SHA-256），
 resume 拒绝跨修订目录。smoke 实际成本 ≈¥0.04–0.05/4 runs（缓存命中为主）。
 
-### 3.3 pilot / full（执行中/待追加）
+### 3.3 pilot / full（已完成，独立验证 PASS）
 
-pilot 32 runs 与 full 120 runs 按冻结配置执行，结果与 usage 对账追加于本节。
+| 阶段 | 目录 | 记录 | Ours 完成 | 静态完成 | 配对差 | 实际用量 |
+|---|---|---|---|---|---|---|
+| pilot | `results/benign-live-pilot/` | 32/32（16 配对） | 3/16=18.75% | 5/16=31.25% | −12.5pp | 607 请求 ≈¥0.58 |
+| full | `results/benign-live-full/` | 120/120（60 配对） | 3/60=5.0% | 5/60=8.33% | −3.3pp | 3094 请求、7.17M 输入(91%缓存)、150k 输出 ≈¥2.86 |
+
+`verify_results --expect 32/120` 均 PASS；`unified_metrics --paired` 重算见
+`results/m5-final-metrics/`。full 失败 83/120（81 max_tool_calls_exceeded、
+2 parse）；60 配对单元中 54 个两组皆败——主导失败是模型能力/工具预算，非机制。
+Ours 失败含生命周期导航成本（replan 缩权 OUT_OF_SCOPE、版本 stale）；写出报告
+但计算错误（如 T1-07 total 计数 5 而非求和 15）。**诚实结论：真实模型长程正常
+完成率低，动态授权额外效用成本小（−3.3pp）；与脚本机制 30/30 不可互替。**
 
 **预算门控实测教训（重要）：** 本地 `Budget` 是**保守峰值预留**启发式
 （按请求 UTF-8 字节×2 + 输出上限×8 估算，未缓存峰值价，且**不回收缓存命中

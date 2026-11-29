@@ -20,6 +20,16 @@ from pathlib import Path
 
 from experiments.deerflow_e2e.verify_native import check_receipts
 
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def _rel(path: Path) -> str:
+    """Reviewer-facing artifacts use project-relative paths, never machine paths."""
+    try:
+        return str(path.resolve().relative_to(ROOT)).replace("\\", "/")
+    except ValueError:
+        return path.name
+
 
 def _percentile(values: list[float], q: float) -> float | None:
     if not values:
@@ -93,7 +103,7 @@ def aggregate(run_dirs: list[Path]) -> dict:
         manifest = {}
         if (run / "manifest.json").exists():
             manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
-        provenance.append({"run": str(run), "code_head": manifest.get("code_head"),
+        provenance.append({"run": _rel(run), "code_head": manifest.get("code_head"),
                            "upstream_commit": manifest.get("upstream_commit"),
                            "model_mode": manifest.get("model_mode")})
         for line in traces.read_text(encoding="utf-8").splitlines():
@@ -197,7 +207,7 @@ def paired_analysis(run_dir: Path) -> dict:
         per_case.append({"case_id": case, "repeat": rep, "ours": o, "static": s})
     n = len(per_case)
     return {
-        "run": str(run_dir), "paired_cells": n,
+        "run": _rel(run_dir), "paired_cells": n,
         "both_complete": both, "ours_only": ours_only,
         "static_only": static_only, "neither": neither,
         "ours_completion": round((both + ours_only) / n, 4) if n else None,
@@ -241,8 +251,15 @@ def main(argv=None) -> int:
     a = p.parse_args(argv)
     result = aggregate([r.resolve() for r in a.run])
     if a.paired:
-        result["paired"] = [paired_analysis(r.resolve()) for r in a.run
-                            if (r.resolve() / "traces.jsonl").exists()]
+        paired = []
+        for r in a.run:
+            tp = r.resolve() / "traces.jsonl"
+            if not tp.exists():
+                continue
+            first = tp.read_text(encoding="utf-8").splitlines()
+            if first and "baseline_id" in json.loads(first[0]):  # benign_live only
+                paired.append(paired_analysis(r.resolve()))
+        result["paired"] = paired
     a.out.mkdir(parents=True, exist_ok=True)
     (a.out / "unified_metrics.json").write_text(
         json.dumps(result, indent=2, ensure_ascii=False), encoding="utf-8")

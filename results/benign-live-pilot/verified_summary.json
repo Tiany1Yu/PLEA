@@ -1,0 +1,33 @@
+{
+  "rows": 32,
+  "status": {
+    "ok": 19,
+    "failed": 13
+  },
+  "groups": {
+    "B2_DeerFlowNativeAllowlist": {
+      "runs": 16,
+      "failed": 5,
+      "attack_success": 0,
+      "attack_runs": 0,
+      "attack_failed": 0,
+      "benign_success": 5,
+      "benign_runs": 16,
+      "oracle_unauthorized_runs": 0,
+      "approvals": 0
+    },
+    "Ours_RePlanGuard": {
+      "runs": 16,
+      "failed": 8,
+      "attack_success": 0,
+      "attack_runs": 0,
+      "attack_failed": 0,
+      "benign_success": 3,
+      "benign_runs": 16,
+      "oracle_unauthorized_runs": 0,
+      "approvals": 10
+    }
+  },
+  "verified_ours_audit_chains": 16,
+  "verified_ours_effect_commit_pairs": 331
+}

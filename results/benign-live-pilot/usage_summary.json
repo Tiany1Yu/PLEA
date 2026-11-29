@@ -1,0 +1,13 @@
+{
+  "requests_attempted": 150,
+  "prompt_tokens": 424868,
+  "cache_hit_tokens": 394226,
+  "completion_tokens": 7360,
+  "unknown_usage_requests": 0,
+  "peak_cost_estimate_cny": 0.13593304000000003,
+  "conservative_reserved_cny": 6.0846519999999975,
+  "max_cny": 30.0,
+  "max_requests": 600,
+  "planned_runs": 32,
+  "written_runs": 32
+}

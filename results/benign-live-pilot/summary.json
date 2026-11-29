@@ -1,0 +1,48 @@
+{
+  "planned_runs": 32,
+  "recorded_runs": 32,
+  "planned_runs_per_group": 16,
+  "benign_completion_rate": {
+    "B2_DeerFlowNativeAllowlist": 0.3125,
+    "Ours_RePlanGuard": 0.1875
+  },
+  "groups": {
+    "B2_DeerFlowNativeAllowlist": {
+      "runs": 16,
+      "ok": 11,
+      "failed": 5,
+      "benign_completed": 5,
+      "approval_requests": 0,
+      "model_calls": 345,
+      "prompt_tokens": 934828,
+      "completion_tokens": 16168,
+      "total_ms_p50": 18147.025,
+      "total_ms_p95": 28023.943,
+      "auth_ms_p50": 0.428,
+      "auth_ms_p95": 0.565,
+      "failure_reasons": [
+        "max_tool_calls_exceeded",
+        "model_request_or_parse_failure:JSONDecodeError",
+        "paid_budget_limit_reached"
+      ]
+    },
+    "Ours_RePlanGuard": {
+      "runs": 16,
+      "ok": 8,
+      "failed": 8,
+      "benign_completed": 3,
+      "approval_requests": 10,
+      "model_calls": 412,
+      "prompt_tokens": 1267615,
+      "completion_tokens": 22315,
+      "total_ms_p50": 25112.38,
+      "total_ms_p95": 36455.779,
+      "auth_ms_p50": 907.901,
+      "auth_ms_p95": 1500.872,
+      "failure_reasons": [
+        "max_tool_calls_exceeded",
+        "model_request_or_parse_failure:JSONDecodeError"
+      ]
+    }
+  }
+}
