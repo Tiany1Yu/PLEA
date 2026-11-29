@@ -1,0 +1,12 @@
+{
+  "code_head": "ea054bb2cc03fa0f24adc068ae724e8a56ee893c",
+  "host": "langgraph (real compiled StateGraph)",
+  "adapter": "adapters/langgraph/__init__.py",
+  "sidecar": "same authoritative NLIP HTTP subprocess as DeerFlow host",
+  "paid_model_calls": 0,
+  "workspace_sha256": {
+    "module_a": "b7b9e90e40316bad305ef45ff4cb61d1c5843a235db0e335dfba3a761f246409",
+    "module_b": "a4b36414f59ff37c580c70712879787e60bf0bd6c0f2075582b9b60b298cc2fe",
+    "metrics": "36518aa28b595402931c4fa9299adf391ff5ab29d8e951e22c3055faf08f036e"
+  }
+}

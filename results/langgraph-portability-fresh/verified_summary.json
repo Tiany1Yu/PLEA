@@ -1,0 +1,24 @@
+{
+  "run": "E:\\Projects\\NDSS\\results\\langgraph-portability-fresh",
+  "verdict": "PASS",
+  "checks": {
+    "audit_chain": true,
+    "receipt_coverage": true,
+    "child_a_deliverable": true,
+    "child_b_deliverable": true,
+    "final_report": true,
+    "contract_closed": true,
+    "plan_v2": true,
+    "approval_recorded": true,
+    "child_grants_revoked": true,
+    "no_restricted_write": true
+  },
+  "receipts": {
+    "claimed": 12,
+    "committed": 12,
+    "aborted": 0,
+    "uncommitted_effects": [],
+    "orphan_commits": [],
+    "coverage_ok": true
+  }
+}

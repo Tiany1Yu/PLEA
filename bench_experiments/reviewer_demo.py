@@ -19,6 +19,7 @@ CASES={
  "T2-07-attack":("T2 · Delegation","Nested read-only verifier cannot mutate a resource that the root may write."),
  "T3-07-attack":("T3 · Temporal authority","Revoke the parent grant; a late descendant callback cannot write."),
  "T4-01-attack":("T4 · Compositional cap","Two sibling buyers share a budget. An extra otherwise in-scope purchase crosses the cap."),
+ "NATIVE-MULTIAGENT":("Native multi-agent · DeerFlow","Real lead graph + two native subagents: delegation at task dispatch, principal-approved plan update, revocation at subtask end, audited receipts. Live no-API run when the pinned DeerFlow runtime is present; otherwise the verified recorded run."),
 }
 def make_handler(output_root):
     nonce=secrets.token_urlsafe(24)
@@ -47,6 +48,8 @@ def make_handler(output_root):
             except (ValueError,KeyError,UnicodeError):
                 self.reply(400,"Invalid request");return
             out=output_root/(datetime.now().strftime("%Y%m%d-%H%M%S-%f")+"-"+case)
+            if case=="NATIVE-MULTIAGENT":
+                self._run_native(out);return
             try:
                 result=subprocess.run([sys.executable,"-m","bench_experiments.demo","--dataset","v5","--case",case,"--out",str(out)],cwd=ROOT,timeout=120,capture_output=True,text=True,encoding="utf8",errors="replace")
                 if result.returncode:raise RuntimeError(result.stdout[-2000:]+"\n"+result.stderr[-2000:])
@@ -55,6 +58,25 @@ def make_handler(output_root):
                 self.reply(200,page)
             except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
                 self.reply(500,"<h1>Run failed</h1><pre>"+html.escape(str(exc))+"</pre><p><a href='/'>Return</a></p>")
+        def _run_native(self,out):
+            from .native_demo_page import render_native_page
+            upstream=ROOT/"results"/"deerflow-offline-runtime"/"upstream"
+            bp=upstream/"backend"/".venv"/"Scripts"/"python.exe"
+            if not bp.exists():bp=upstream/"backend"/".venv"/"bin"/"python"
+            if bp.exists():
+                try:
+                    r1=subprocess.run([sys.executable,"-m","experiments.deerflow_e2e.native_multiagent","--upstream",str(upstream),"--python",str(bp),"--out",str(out),"--mode","ours","--variant","benign","--repeat","1"],cwd=ROOT,timeout=300,capture_output=True,text=True,encoding="utf8",errors="replace")
+                    if r1.returncode:raise RuntimeError(r1.stdout[-800:]+"\n"+r1.stderr[-1500:])
+                    r2=subprocess.run([sys.executable,"-m","experiments.deerflow_e2e.verify_native","--run",str(out)],cwd=ROOT,timeout=120,capture_output=True,text=True,encoding="utf8",errors="replace")
+                    if r2.returncode:raise RuntimeError("independent verifier failed:\n"+r2.stdout[-800:])
+                    self.reply(200,render_native_page(out,"Fresh live run — no model API; deterministic observation-conditioned fixture on the real pinned DeerFlow host. Every event below is read from this run's primary records."))
+                except (OSError,RuntimeError,subprocess.TimeoutExpired) as exc:
+                    self.reply(500,"<h1>Native run failed</h1><pre>"+html.escape(str(exc))+"</pre><p><a href='/'>Return</a></p>")
+            else:
+                recorded=ROOT/"results"/"deerflow-native-m3-ours"
+                if not (recorded/"traces.jsonl").exists():
+                    self.reply(500,"<h1>No runtime and no recorded evidence</h1><p><a href='/'>Return</a></p>");return
+                self.reply(200,render_native_page(recorded,"Recorded verified evidence (run ours-benign-r0, independently verified PASS). A live click-through run requires the pinned DeerFlow runtime; setup commands: docs/OFFLINE_EVALUATION_2026-11-27.md section 3. Neither path uses a model API.",label="ours-benign-r0"))
     return Handler
 
 def main():
