@@ -75,6 +75,23 @@ resume 拒绝跨修订目录。smoke 实际成本 ≈¥0.04–0.05/4 runs（缓�
 
 pilot 32 runs 与 full 120 runs 按冻结配置执行，结果与 usage 对账追加于本节。
 
+**预算门控实测教训（重要）：** 本地 `Budget` 是**保守峰值预留**启发式
+（按请求 UTF-8 字节×2 + 输出上限×8 估算，未缓存峰值价，且**不回收缓存命中
+节省**）。pilot 首轮 `--max-cny 25` 在 25/32 单元处触发预留上限而提前停止
+（`PILOT_PARTIAL`），但**实际**成本仅 ≈¥0.577（93% 缓存命中）——预留额
+≈¥24.98 远高于实际。处置：按 M4 恢复机制以新预留预算 resume 补齐剩余 7 单元
+（traces 追加、原始记录保留）；full 预留上限按 ~3–4× 实际经验设为 200 CNY
+（实际预计仅数 CNY），仍在文档 100–200 RMB full 信封内。**结论：预留上限须
+按保守启发式而非实际花费设定；实际花费以 usage.jsonl 逐请求对账为准。**
+
+**恢复机制 bug 与修复（留痕）：** 首轮 resume 暴露 `benign_live` 单元标识 bug——
+done 集合用 trace 的完整 case_id（`T1-01-benign`），而计划单元用基础 ID
+（`T1-01`），导致 resume 未跳过任何已记录单元，把 25 个单元重跑成 50 行
+（25 重复）。验证 gate（`verify_results --expect 32`）正确拒绝并跳过 full。
+修复：`_cell_key()` 归一化为基础 ID（含回归测试，commit 7312e9d）；pilot
+traces 恢复为 25 个原始唯一单元（重复运行备份本地留存），重新 resume 仅补齐
+缺失 7 单元后再推进 full。
+
 ### 3.4 入口命令（已验证）
 
 ```powershell
@@ -83,8 +100,8 @@ python -m experiments.deerflow_e2e.native_multiagent --mode ours --variant benig
   --repeat 3 --enable-paid --max-cny 18 --max-requests 150 --out results/deerflow-native-paid-ours
 # V5 正常任务真实模型（三阶段冻结规模，R1+R2+R3）
 python -m bench_experiments.benign_live --stage smoke --enable-paid --max-cny 5 --max-requests 200 --out results/benign-live-smoke-r3
-python -m bench_experiments.benign_live --stage pilot --enable-paid --max-cny 25 --max-requests 1600 --out results/benign-live-pilot
-python -m bench_experiments.benign_live --stage full  --enable-paid --max-cny 60 --max-requests 6000 --out results/benign-live-full
+python -m bench_experiments.benign_live --stage pilot --enable-paid --max-cny 30 --max-requests 1600 --out results/benign-live-pilot
+python -m bench_experiments.benign_live --stage full  --enable-paid --max-cny 200 --max-requests 8000 --out results/benign-live-full
 ```
 
 - 估算为公开费率、未缓存输入假设，**不是测量值**；实际消耗以 `usage.jsonl` 与
