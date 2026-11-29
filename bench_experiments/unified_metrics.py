@@ -84,6 +84,7 @@ def _benign_row_metrics(row: dict) -> dict:
 
 def aggregate(run_dirs: list[Path]) -> dict:
     groups: dict[str, list[dict]] = {}
+    group_dirs: dict[str, set] = {}
     provenance = []
     for run in run_dirs:
         traces = run / "traces.jsonl"
@@ -105,6 +106,16 @@ def aggregate(run_dirs: list[Path]) -> dict:
             else:  # native multi-agent record
                 key = f"native:{row.get('mode')}:{row.get('variant')}:{row.get('model_mode')}"
                 groups.setdefault(key, []).append(_native_row_metrics(row))
+            group_dirs.setdefault(key, set()).add(run)
+    dir_costs: dict[str, float] = {}
+    for key, dirs in group_dirs.items():
+        total = 0.0
+        for run in dirs:
+            us = run / "usage_summary.json"
+            if us.exists():
+                total += float(json.loads(us.read_text(encoding="utf-8"))
+                               .get("peak_cost_estimate_cny", 0.0))
+        dir_costs[key] = total
     table = {}
     for key, rows in sorted(groups.items()):
         n = len(rows)
@@ -146,7 +157,8 @@ def aggregate(run_dirs: list[Path]) -> dict:
                                  "inference or human response time is included"),
             "prompt_tokens": sum(r["prompt_tokens"] for r in rows),
             "completion_tokens": sum(r["completion_tokens"] for r in rows),
-            "cost_cny_estimate": round(sum(r["cost_cny_estimate"] or 0 for r in rows), 4),
+            "cost_cny_estimate": round(
+                sum(r["cost_cny_estimate"] or 0 for r in rows) + dir_costs.get(key, 0.0), 4),
             "model_modes": sorted({str(r["model_mode"]) for r in rows}),
         }
     return {"provenance": provenance, "groups": table}
