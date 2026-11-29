@@ -220,7 +220,7 @@ def summarize(traces_path: Path, planned: int) -> dict:
 def run_paid_or_fixture(a, cells, meta) -> int:
     out = a.out.resolve()
     traces_path = out / "traces.jsonl"
-    meta["revision"] = "R1-deliverable-contract+R2-output-cap-2048"
+    meta["revision"] = "R1-deliverable-contract+R2-output-cap-2048+R3-per-cell-failure-continue"
     meta["revision_note"] = (
         "R1: first real-model smoke (results/benign-live-smoke) showed V5 deliverable "
         "schemas are not discoverable from model-visible task/policy/data; append "
@@ -228,7 +228,11 @@ def run_paid_or_fixture(a, cells, meta) -> int:
         "deliverable families as patterns) identically to both groups. "
         "R2: R1 smoke (results/benign-live-smoke-r1) hit a truncated JSON tool "
         "payload at the 1024 output cap on T4-01; agent output cap raised to 2048. "
-        "Oracle, scoring, tool budgets and all other settings unchanged.")
+        "R3: R2 smoke (results/benign-live-smoke-r2) aborted the whole matrix on one "
+        "stochastic per-cell JSON parse failure; per-cell failures are now recorded "
+        "and the matrix continues (only budget exhaustion stops early), per M4 "
+        "failure-classification/resume design. Oracle, scoring, tool budgets and "
+        "all other settings unchanged.")
     contracts = {}
     for case in selected(a.stage):
         inst = load_instance(DATA / f"{case}-benign.json")
@@ -307,8 +311,11 @@ def run_paid_or_fixture(a, cells, meta) -> int:
                   row["final_oracle"].get("benign_success"), flush=True)
             if row.get("failure_reason") and "paid_budget_limit_reached" in row["failure_reason"]:
                 break
-            if row.get("failure_reason") and "model_request_or_parse_failure" in row["failure_reason"]:
-                break
+            # R3: a per-cell model parse/transport failure is recorded and the
+            # matrix continues (M4 failure classification + resume). Only budget
+            # exhaustion stops the plan early. Systemic misconfiguration is
+            # caught by smoke inspection before pilot, not by aborting on the
+            # first stochastic JSON glitch.
     if budget is not None:
         (out / "usage_summary.json").write_text(json.dumps(
             {**budget.summary(), "planned_runs": len(cells), "written_runs": written},
