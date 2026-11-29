@@ -30,6 +30,7 @@ def test_render_recorded_native_evidence():
 
 def test_langgraph_portability_workflow(tmp_path):
     """Same normal workflow on the real LangGraph host: full independent PASS."""
+    pytest.importorskip("langgraph")  # host dependency (requirements-hosts.txt)
     from experiments.langgraph_portability import run
     row = run(tmp_path / "lg-port")
     assert row["verdict"] == "PASS", row["checks"]
