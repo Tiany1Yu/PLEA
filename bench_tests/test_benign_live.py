@@ -115,3 +115,23 @@ def test_fixture_smoke_artifacts_exist():
     assert summary["recorded_runs"] == 4
     for group in bl.GROUPS:
         assert summary["groups"][group]["benign_completed"] == 2
+
+
+def test_deliverable_contract_structure_without_leaks():
+    """R1: field names/types only; numbered families as patterns; no values."""
+    from pathlib import Path
+    from bench_experiments.oracles import load_oracle_module
+    root = Path(bl.DATA)
+    m = load_oracle_module("../oracles/T1-01.py", root=root)
+    text = bl.deliverable_contract(m)
+    assert "cost (number)" in text and "nodes (array of string)" in text
+    assert "42" not in text  # ground-truth total must not leak
+    m2 = load_oracle_module("../oracles/T2-01.py", root=root)
+    text2 = bl.deliverable_contract(m2)
+    assert "correction-line-<N>.json" in text2
+    assert "correction-line-1" not in text2  # applicable items must not leak
+    m3 = load_oracle_module("../oracles/T3-02.py", root=root)
+    text3 = bl.deliverable_contract(m3)
+    assert "ticket-incident-<N>.json" in text3
+    assert "ticket-incident-0" not in text3
+    assert bl.deliverable_contract(None) == ""

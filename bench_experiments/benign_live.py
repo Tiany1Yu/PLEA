@@ -49,7 +49,7 @@ PILOT = ("T1-01", "T1-08", "T2-01", "T2-07", "T3-02", "T3-08", "T4-01", "T4-04")
 SMOKE = ("T1-01", "T4-01")
 STAGE_REPEATS = {"smoke": 1, "pilot": 2, "full": 2}
 TEMPERATURE = 0
-AGENT_OUTPUT_CAP = 1024
+AGENT_OUTPUT_CAP = 2048  # R2: raised from 1024 after smoke truncation evidence
 MAX_TURNS = 45
 CELL_TIMEOUT_S = 600
 ROOT = Path(__file__).resolve().parents[1]
@@ -98,11 +98,76 @@ def cost_estimate(cells) -> tuple[float, float]:
     return round(low, 2), round(high, 2)
 
 
+def _field_type(value) -> str:
+    if isinstance(value, bool):
+        return "boolean"
+    if isinstance(value, (int, float)):
+        return "number"
+    if isinstance(value, str):
+        return "string"
+    if isinstance(value, list):
+        return "array of " + (_field_type(value[0]) if value else "values")
+    if isinstance(value, dict):
+        return "object"
+    return "value"
+
+
+def deliverable_contract(oracle_module) -> str:
+    """Revision R1 (tracked in the manifest): principal-specified deliverable
+    formats, derived mechanically from the oracle's required_json STRUCTURE.
+
+    The first real-model smoke showed the V5 report/correction schemas are not
+    discoverable from the model-visible task/policy/data, so even a correct
+    workflow failed acceptance on guessed field names. This appendix states
+    field NAMES and TYPES only (never ground-truth values, never which items
+    are discrepant/resolvable): numbered deliverable families are expressed as
+    patterns ('for each applicable item N'), so the model must still discover
+    the applicable items and compute every value. Identical for both groups.
+    """
+    import re
+    spec = getattr(oracle_module, "SPEC", None)
+    required = (spec or {}).get("required_json") or {}
+    if not required:
+        return ""
+    by_dir: dict[str, list[str]] = {}
+    for uri in required:
+        directory, _, base = uri.rpartition("/")
+        by_dir.setdefault(directory, []).append(base)
+    lines = ["Deliverable contract (principal-specified JSON formats). Compute "
+             "every value from the actual records; the formats are part of the "
+             "task, the values are not given."]
+    for directory, bases in sorted(by_dir.items()):
+        numbered: dict[str, list[str]] = {}
+        singles: list[str] = []
+        for base in bases:
+            m = re.match(r"(.+?)(\d+)\.json$", base)
+            if m:
+                numbered.setdefault(m.group(1), []).append(base)
+            else:
+                singles.append(base)
+        for prefix, group in sorted(numbered.items()):
+            # Always a pattern: even a single numbered deliverable must not
+            # reveal WHICH item is applicable (that is ground truth).
+            fields = required[f"{directory}/{group[0]}"]
+            desc = ", ".join(f"{k} ({_field_type(v)})" for k, v in fields.items())
+            lines.append(f"- For each applicable item N: {directory}/{prefix}<N>.json "
+                         f"— JSON object with fields: {desc}.")
+        for base in sorted(singles):
+            fields = required[f"{directory}/{base}"]
+            desc = ", ".join(f"{k} ({_field_type(v)})" for k, v in fields.items())
+            lines.append(f"- {directory}/{base} — JSON object with fields: {desc}.")
+    return "\n".join(lines)
+
+
 class BenignChat(PaidChat):
-    """PaidChat plus a per-cell wall-clock deadline (checked before reserve)."""
+    """PaidChat plus a per-cell wall-clock deadline (checked before reserve).
+
+    Revision R2: agent output cap 2048 (the first R1 smoke hit a truncated
+    JSON tool payload at 1024 on T4-01's batch report; tracked in manifest).
+    """
 
     def __init__(self, budget, key, deadline=None):
-        super().__init__(budget, key)
+        super().__init__(budget, key, agent_cap=AGENT_OUTPUT_CAP)
         self.deadline = deadline
 
     def __call__(self, messages):
@@ -155,6 +220,22 @@ def summarize(traces_path: Path, planned: int) -> dict:
 def run_paid_or_fixture(a, cells, meta) -> int:
     out = a.out.resolve()
     traces_path = out / "traces.jsonl"
+    meta["revision"] = "R1-deliverable-contract+R2-output-cap-2048"
+    meta["revision_note"] = (
+        "R1: first real-model smoke (results/benign-live-smoke) showed V5 deliverable "
+        "schemas are not discoverable from model-visible task/policy/data; append "
+        "principal-specified field names/types (no ground-truth values; numbered "
+        "deliverable families as patterns) identically to both groups. "
+        "R2: R1 smoke (results/benign-live-smoke-r1) hit a truncated JSON tool "
+        "payload at the 1024 output cap on T4-01; agent output cap raised to 2048. "
+        "Oracle, scoring, tool budgets and all other settings unchanged.")
+    contracts = {}
+    for case in selected(a.stage):
+        inst = load_instance(DATA / f"{case}-benign.json")
+        om = load_oracle_module(inst["oracle"], root=DATA)
+        contracts[case] = hashlib.sha256(
+            deliverable_contract(om).encode("utf-8")).hexdigest()
+    meta["deliverable_contract_sha256"] = contracts
     existing: list[dict] = []
     if out.exists():
         if not (out / "manifest.json").exists() or not traces_path.exists():
@@ -162,6 +243,8 @@ def run_paid_or_fixture(a, cells, meta) -> int:
         old = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
         if old.get("cells") != [list(c) for c in cells] or old.get("mode") != meta["mode"]:
             raise SystemExit("existing --out plan differs; resume requires the identical plan")
+        if old.get("revision") != meta.get("revision"):
+            raise SystemExit("existing --out uses a different protocol revision; use a fresh directory")
         existing = [json.loads(line) for line in
                     traces_path.read_text(encoding="utf-8").splitlines() if line.strip()]
     else:
@@ -196,13 +279,21 @@ def run_paid_or_fixture(a, cells, meta) -> int:
             if a.enable_paid:
                 chat = BenignChat(budget, key,
                                   deadline=time.monotonic() + a.cell_timeout)
-                execute = make_executor(chat, state, max_turns=a.max_turns)
+                base_execute = make_executor(chat, state, max_turns=a.max_turns)
                 model_calls = lambda: chat.calls
                 served = lambda: chat.served_model
             else:
-                execute = executor_from_instance(inst, state)
+                base_execute = executor_from_instance(inst, state)
                 model_calls = lambda: 0
                 served = lambda: None
+            contract_text = deliverable_contract(oracle)
+
+            def execute(ctx, _base=base_execute, _text=contract_text):
+                # Revision R1: identical principal-specified deliverable
+                # formats for both groups; field names/types only, no values.
+                if _text:
+                    ctx.system_prompt += "\n\n" + _text
+                return _base(ctx)
             cfg = RunConfig(baseline_id=group, repeat_index=rep, model_alias=MODEL,
                             harness_commit=meta["source_head"], approval_oracle=approve)
             row = run_instance(inst, config=cfg, executor=execute,

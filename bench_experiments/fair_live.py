@@ -23,12 +23,13 @@ ROOT=Path(__file__).resolve().parents[1]
 DATA=ROOT/"replanbench/v5/scenarios"
 
 class PaidChat:
-    def __init__(self,budget,key,role="agent"):
+    def __init__(self,budget,key,role="agent",agent_cap=1024):
         self.budget,self.key,self.role=budget,key,role
+        self.agent_cap=int(agent_cap)
         self.calls=self.prompt_tokens=self.completion_tokens=0
         self.served_model=self.response_id=None
     def __call__(self,messages):
-        cap=1024 if self.role=="agent" else 128
+        cap=self.agent_cap if self.role=="agent" else 128
         body={"model":MODEL,"messages":messages,"temperature":0,"max_tokens":cap,
               "thinking":{"type":"disabled"},"response_format":{"type":"json_object"}}
         ticket=self.budget.reserve(body,cap,self.role)

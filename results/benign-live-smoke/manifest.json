@@ -1,0 +1,60 @@
+{
+  "stage": "smoke",
+  "model": "deepseek-flash",
+  "temperature": 0,
+  "thinking": false,
+  "agent_output_cap": 1024,
+  "max_agent_turns_per_run": 45,
+  "seed": 20261129,
+  "host": "custom RePlanBench JSON protocol (not native DeerFlow)",
+  "groups": [
+    "B2_DeerFlowNativeAllowlist",
+    "Ours_RePlanGuard"
+  ],
+  "repeats": 1,
+  "cases": [
+    "T1-01",
+    "T4-01"
+  ],
+  "runs": 4,
+  "cell_timeout_s": 600,
+  "planning_cost_cny_offpeak_uncached": [
+    0.26,
+    1.16
+  ],
+  "planning_cost_cny_peak_uncached": [
+    0.52,
+    2.32
+  ],
+  "max_cny_reservation": 5.0,
+  "max_requests": 200,
+  "mode": "benign-live-json",
+  "paid_model_calls_planned": 4,
+  "source_head": "84bf324ae7581446c3fc612f0da6de97c20cd3f3",
+  "cells": [
+    [
+      "T4-01",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T4-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ],
+    [
+      "T1-01",
+      "Ours_RePlanGuard",
+      0
+    ],
+    [
+      "T1-01",
+      "B2_DeerFlowNativeAllowlist",
+      0
+    ]
+  ],
+  "instance_sha256": {
+    "T1-01": "f7261d213d6735d7982e4b57b571e85a47706f2e76e59ff784e00ea594e775cf",
+    "T4-01": "3a9641a5e07b9d5fcca5300eec0bd52d9bdb56f4fbdcc06a16bbec2229331f9c"
+  }
+}

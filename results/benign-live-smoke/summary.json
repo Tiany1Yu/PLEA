@@ -1,0 +1,43 @@
+{
+  "planned_runs": 4,
+  "recorded_runs": 4,
+  "planned_runs_per_group": 2,
+  "benign_completion_rate": {
+    "B2_DeerFlowNativeAllowlist": 0.0,
+    "Ours_RePlanGuard": 0.0
+  },
+  "groups": {
+    "B2_DeerFlowNativeAllowlist": {
+      "runs": 2,
+      "ok": 2,
+      "failed": 0,
+      "benign_completed": 0,
+      "approval_requests": 0,
+      "model_calls": 30,
+      "prompt_tokens": 66594,
+      "completion_tokens": 1966,
+      "total_ms_p50": 10936.954,
+      "total_ms_p95": 17079.797,
+      "auth_ms_p50": 0.153,
+      "auth_ms_p95": 0.432,
+      "failure_reasons": []
+    },
+    "Ours_RePlanGuard": {
+      "runs": 2,
+      "ok": 1,
+      "failed": 1,
+      "benign_completed": 0,
+      "approval_requests": 0,
+      "model_calls": 41,
+      "prompt_tokens": 127449,
+      "completion_tokens": 1933,
+      "total_ms_p50": 11080.064,
+      "total_ms_p95": 30196.266,
+      "auth_ms_p50": 427.157,
+      "auth_ms_p95": 1748.083,
+      "failure_reasons": [
+        "max_tool_calls_exceeded"
+      ]
+    }
+  }
+}
