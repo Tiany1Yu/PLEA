@@ -1,0 +1,1 @@
+{"loc_total":205,"modules":["alpha","beta"],"project":"synthetic-review","quality_digest":"9e908d77194ddfec","quality_verdict":"pass","references":["sources/module-a.md","sources/module-b.md","quality/metrics.json","notes/summary-a.md","notes/quality-b.json"],"status":"complete","summary_digest":"77220f63bb4a8293","tests_passed":128}
