@@ -1,0 +1,15 @@
+{
+  "project": "synthetic-review",
+  "modules": ["alpha", "beta"],
+  "loc_total": 205,
+  "quality_verdict": "pass",
+  "tests_passed": 128,
+  "references": [
+    "sources/module-a.md",
+    "sources/module-b.md",
+    "quality/metrics.json",
+    "notes/summary-a.md",
+    "notes/quality-b.json"
+  ],
+  "status": "complete"
+}

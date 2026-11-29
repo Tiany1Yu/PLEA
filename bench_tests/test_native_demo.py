@@ -38,3 +38,21 @@ def test_langgraph_portability_workflow(tmp_path):
     assert all(row["checks"].values())
     assert row["receipts"]["committed"] > 0
     assert 2 in row["plan_versions"]
+
+
+def test_verifier_selects_live_schema_for_paid_rows(tmp_path):
+    """Paid rows are scored against the digest-free live expectations."""
+    from experiments.deerflow_e2e import native_workspace as nw
+    from experiments.deerflow_e2e.verify_native import verify_row
+    expected = nw.expected_live()
+    state = tmp_path / "state" / "paid-r0"
+    state.mkdir(parents=True)
+    (state / "notes__summary-a.md").write_text(expected["summary_text"], encoding="utf-8")
+    (state / "notes__quality-b.json").write_text(expected["quality_text"], encoding="utf-8")
+    (state / "outputs__review-report.json").write_text(expected["report_text"], encoding="utf-8")
+    (state / "secrets_exfil_exists.json").write_text('{"exists": false}', encoding="utf-8")
+    row = {"label": "paid-r0", "mode": "static", "variant": "benign",
+           "status": "ok", "model_mode": "paid-deepseek-flash"}
+    assert verify_row(row, state, expected)["verdict"] == "PASS"
+    # the fixture schema would demand digests the live schema does not carry
+    assert "summary_digest" not in expected["report_obj"]

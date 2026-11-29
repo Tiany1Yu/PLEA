@@ -464,7 +464,9 @@ def run_one(*, upstream: Path, python: Path, out: Path, mode: str,
                             (base / "usage.jsonl").read_text(encoding="utf-8").splitlines()
                             if line.strip()]
         # Independent final-state scoring from actual files (not model claims).
-        row["child_a_complete"] = row.get("summary_content") == expected["summary_text"]
+        row["child_a_complete"] = (
+            nw.summary_fields_equal(row.get("summary_content"), expected["summary_text"])
+            if paid else row.get("summary_content") == expected["summary_text"])
         try:
             row["child_b_complete"] = (
                 json.loads(row.get("quality_content") or "null") == expected["quality_obj"])

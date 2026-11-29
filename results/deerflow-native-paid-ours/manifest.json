@@ -1,0 +1,19 @@
+{
+  "code_head": "84bf324ae7581446c3fc612f0da6de97c20cd3f3",
+  "upstream_commit": "a92a87b964569b99033bac723f6e9cd275e21e26",
+  "mode": "ours",
+  "variant": "benign",
+  "repeat": 3,
+  "model_mode": "paid-deepseek-flash",
+  "paid_model_calls": 3,
+  "max_cny": 18.0,
+  "max_requests": 150,
+  "fixture_models": [],
+  "workspace_sha256": {
+    "module_a": "b7b9e90e40316bad305ef45ff4cb61d1c5843a235db0e335dfba3a761f246409",
+    "module_b": "a4b36414f59ff37c580c70712879787e60bf0bd6c0f2075582b9b60b298cc2fe",
+    "brief": "13a78ec92af34d9106d2ddd634449bc5915d60997067ea9e442240c6634f9f2a",
+    "metrics": "36518aa28b595402931c4fa9299adf391ff5ab29d8e951e22c3055faf08f036e",
+    "approval_record": "45176f3447fa1a35aae70161ea6f2c4fb4ca75859c25fa16ec509c861a8549fd"
+  }
+}

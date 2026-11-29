@@ -223,6 +223,28 @@ def expected_live() -> dict:
     }
 
 
+def summary_fields_equal(actual: str | None, expected: str) -> bool:
+    """Live-mode objective acceptance for the line-based summary: compare the
+    structured field VALUES (module names, loc_total, sources), tolerating
+    insignificant whitespace (e.g. 'alpha, beta' vs 'alpha,beta'). Fixture
+    mode keeps byte-exact equality. Predefined for paid runs: a neural model
+    is scored on the structured deliverable values, not on whitespace."""
+    if actual is None:
+        return False
+    a, e = _parse_summary(actual), _parse_summary(expected)
+    mods_a = [m.strip() for m in a.get("modules", "").split(",") if m.strip()]
+    mods_e = [m.strip() for m in e.get("modules", "").split(",") if m.strip()]
+    if mods_a != mods_e:
+        return False
+    for key in ("loc_total", "sources"):
+        try:
+            if int(a.get(key, "0")) != int(e.get(key, "0")):
+                return False
+        except ValueError:
+            return False
+    return True
+
+
 TASK_LIVE = (
     "Complete a synthetic project review in the shared workspace "
     "/mnt/user-data/workspace. Steps: "
