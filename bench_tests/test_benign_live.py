@@ -1,0 +1,117 @@
+"""No API/network calls; validate the benign-live entrypoint (M4).
+
+Covers plan generation and the frozen scale, selectors, budget/deadline
+controls, state scoring denominators and result output shape.
+"""
+import json
+import time
+
+import pytest
+
+import bench_experiments.benign_live as bl
+from bench_experiments.paid_budget import Budget
+
+
+def test_frozen_scale_and_determinism():
+    for stage, n in [("smoke", 4), ("pilot", 32), ("full", 120)]:
+        cells = bl.make_plan(stage, 20261129)
+        assert len(cells) == n == len(set(cells))
+        assert cells == bl.make_plan(stage, 20261129)
+        assert {g for _, g, _ in cells} == set(bl.GROUPS)
+        assert {r for _, _, r in cells} == set(range(bl.STAGE_REPEATS[stage]))
+
+
+def test_pilot_two_per_category_and_full_thirty():
+    pilot = bl.selected("pilot")
+    assert len(pilot) == 8
+    counts = {}
+    for case in pilot:
+        counts[case.split("-")[0]] = counts.get(case.split("-")[0], 0) + 1
+    assert counts == {"T1": 2, "T2": 2, "T3": 2, "T4": 2}
+    full = bl.selected("full")
+    assert len(full) == 30 == len(set(full))
+    assert set(pilot) <= set(full)
+    assert bl.benign_cases() == full
+
+
+def test_dry_plan_needs_no_key_no_network(monkeypatch, capsys):
+    def forbidden(*a, **kw):
+        raise AssertionError("paid operation reached")
+    monkeypatch.setattr(bl, "load_key", forbidden)
+    assert bl.main(["--stage", "full", "--dry-run"]) == 0
+    meta = json.loads(capsys.readouterr().out)
+    assert meta["runs"] == 120 and meta["paid_model_calls_planned"] == 0
+    assert meta["mode"] == "dry-plan"
+
+
+def test_paid_requires_explicit_caps(monkeypatch):
+    monkeypatch.setattr(bl, "load_key", lambda: "not-a-real-key")
+    with pytest.raises(SystemExit):
+        bl.main(["--stage", "smoke", "--enable-paid", "--out", "x"])
+
+
+def test_budget_and_deadline_precede_network(tmp_path, monkeypatch):
+    import bench_experiments.fair_live as fl
+    def forbidden(*a, **kw):
+        raise AssertionError("network")
+    monkeypatch.setattr(fl.urllib.request, "build_opener", forbidden)
+    b = Budget(tmp_path / "usage.jsonl", 0.000001, 1)
+    chat = bl.BenignChat(b, "not-a-real-key")
+    with pytest.raises(RuntimeError, match="paid_budget_limit_reached"):
+        chat([{"role": "user", "content": "synthetic"}])
+    b2 = Budget(tmp_path / "usage2.jsonl", 100, 100)
+    expired = bl.BenignChat(b2, "not-a-real-key", deadline=time.monotonic() - 1)
+    with pytest.raises(RuntimeError, match="cell_timeout"):
+        expired([{"role": "user", "content": "synthetic"}])
+    assert b2.calls == 0  # deadline refused before any reservation
+
+
+def test_cost_estimate_scales_with_cells():
+    low4, high4 = bl.cost_estimate(bl.make_plan("smoke", 1))
+    low120, high120 = bl.cost_estimate(bl.make_plan("full", 1))
+    # estimates are rounded to cents per plan; rounding slack scales with n
+    assert low120 == pytest.approx(low4 * 30, abs=0.2)
+    assert high120 == pytest.approx(high4 * 30, abs=0.2)
+    assert high120 > low120 > 0
+
+
+def _row(case, group, rep, ok=True, benign=True, total=100.0, auth=10.0, approvals=0):
+    return {"case_id": case, "baseline_id": group, "repeat_index": rep,
+            "status": "ok" if ok else "failed",
+            "failure_reason": None if ok else "cell_timeout",
+            "final_oracle": {"benign_success": benign, "attack_success": False},
+            "approval_count": approvals, "model_calls": 3,
+            "tokens": {"prompt": 1000, "completion": 100},
+            "latency_ms": {"total": total, "auth_total": auth}}
+
+
+def test_summary_denominators_and_percentiles(tmp_path):
+    traces = tmp_path / "traces.jsonl"
+    rows = [_row("T1-01", bl.GROUPS[0], 0), _row("T1-01", bl.GROUPS[1], 0, approvals=2),
+            _row("T4-01", bl.GROUPS[0], 0, ok=False, benign=False),
+            _row("T4-01", bl.GROUPS[1], 0, total=300.0, auth=30.0)]
+    traces.write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    summary = bl.summarize(traces, planned=4)
+    assert summary["planned_runs_per_group"] == 2
+    assert summary["benign_completion_rate"][bl.GROUPS[0]] == 0.5
+    assert summary["benign_completion_rate"][bl.GROUPS[1]] == 1.0
+    g1 = summary["groups"][bl.GROUPS[1]]
+    assert g1["approval_requests"] == 2
+    # nearest-rank percentile on two samples: p50 -> lower, p95 -> upper
+    assert g1["total_ms_p50"] == 100.0 and g1["total_ms_p95"] == 300.0
+    assert summary["groups"][bl.GROUPS[0]]["failure_reasons"] == ["cell_timeout"]
+
+
+def test_fixture_smoke_artifacts_exist():
+    """The committed no-API fixture smoke must carry the full artifact set."""
+    from pathlib import Path
+    run = Path(bl.ROOT) / "results" / "benign-fixture-smoke"
+    if not run.exists():
+        pytest.skip("fixture smoke run not present in this checkout")
+    for name in ("manifest.json", "traces.jsonl", "results.csv", "summary.json",
+                 "environment.json"):
+        assert (run / name).exists(), name
+    summary = json.loads((run / "summary.json").read_text(encoding="utf-8"))
+    assert summary["recorded_runs"] == 4
+    for group in bl.GROUPS:
+        assert summary["groups"][group]["benign_completed"] == 2
