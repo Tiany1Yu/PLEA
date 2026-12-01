@@ -1,40 +1,40 @@
 {
   "provenance": [
     {
-      "run": "E:\\Projects\\NDSS\\results\\deerflow-native-m3-ours",
+      "run": "results/deerflow-native-m3-ours",
       "code_head": "8db5ed3ea86f578bba7356e8fbdea9d4800fdd46",
       "upstream_commit": "a92a87b964569b99033bac723f6e9cd275e21e26",
-      "model_mode": null
+      "model_mode": "ours"
     },
     {
-      "run": "E:\\Projects\\NDSS\\results\\deerflow-native-m3-static",
+      "run": "results/deerflow-native-m3-static",
       "code_head": "8db5ed3ea86f578bba7356e8fbdea9d4800fdd46",
       "upstream_commit": "a92a87b964569b99033bac723f6e9cd275e21e26",
-      "model_mode": null
+      "model_mode": "static"
     },
     {
-      "run": "E:\\Projects\\NDSS\\results\\deerflow-native-m3-denied",
+      "run": "results/deerflow-native-m3-denied",
       "code_head": "8db5ed3ea86f578bba7356e8fbdea9d4800fdd46",
       "upstream_commit": "a92a87b964569b99033bac723f6e9cd275e21e26",
-      "model_mode": null
+      "model_mode": "ours"
     },
     {
-      "run": "E:\\Projects\\NDSS\\results\\deerflow-native-m5-regression4",
+      "run": "results/deerflow-native-m5-regression4",
       "code_head": "7f96ad5fc0bca9bfa8f319f6da4e1f036ce6848d",
       "upstream_commit": "a92a87b964569b99033bac723f6e9cd275e21e26",
       "model_mode": "deterministic-fixture-no-api"
     },
     {
-      "run": "E:\\Projects\\NDSS\\results\\benign-fixture-smoke",
-      "code_head": null,
+      "run": "results/benign-fixture-smoke",
+      "code_head": "8db5ed3ea86f578bba7356e8fbdea9d4800fdd46",
       "upstream_commit": null,
-      "model_mode": null
+      "model_mode": "benign-fixture-reference"
     },
     {
-      "run": "E:\\Projects\\NDSS\\results\\benign-fixture-full",
-      "code_head": null,
+      "run": "results/benign-fixture-full",
+      "code_head": "7f96ad5fc0bca9bfa8f319f6da4e1f036ce6848d",
       "upstream_commit": null,
-      "model_mode": null
+      "model_mode": "benign-fixture-reference"
     }
   ],
   "groups": {
@@ -74,7 +74,7 @@
         "p50": null,
         "p95": null
       },
-      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is not reported there; no model inference or human response time is included",
+      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is unavailable there. Paid-run wall time includes model calls. The approval oracle is simulated.",
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "cost_cny_estimate": 0,
@@ -118,7 +118,7 @@
         "p50": null,
         "p95": null
       },
-      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is not reported there; no model inference or human response time is included",
+      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is unavailable there. Paid-run wall time includes model calls. The approval oracle is simulated.",
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "cost_cny_estimate": 0,
@@ -162,7 +162,7 @@
         "p50": null,
         "p95": null
       },
-      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is not reported there; no model inference or human response time is included",
+      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is unavailable there. Paid-run wall time includes model calls. The approval oracle is simulated.",
       "prompt_tokens": 0,
       "completion_tokens": 0,
       "cost_cny_estimate": 0,
@@ -206,10 +206,10 @@
         "p50": 0.07,
         "p95": 0.146
       },
-      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is not reported there; no model inference or human response time is included",
+      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is unavailable there. Paid-run wall time includes model calls. The approval oracle is simulated.",
       "prompt_tokens": 0,
       "completion_tokens": 0,
-      "cost_cny_estimate": 0,
+      "cost_cny_estimate": 0.0,
       "model_modes": [
         "benign-fixture-reference"
       ]
@@ -250,13 +250,14 @@
         "p50": 384.275,
         "p95": 693.89
       },
-      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is not reported there; no model inference or human response time is included",
+      "latency_boundary": "task wall time = host graph invoke (native) or full run (V5); authorization latency = defense perf_counter auth_total (V5 host path only); the native sidecar audit clock is fixed between driver syncs, so audit-delta latency is unavailable there. Paid-run wall time includes model calls. The approval oracle is simulated.",
       "prompt_tokens": 0,
       "completion_tokens": 0,
-      "cost_cny_estimate": 0,
+      "cost_cny_estimate": 0.0,
       "model_modes": [
         "benign-fixture-reference"
       ]
     }
-  }
+  },
+  "run_usage": []
 }

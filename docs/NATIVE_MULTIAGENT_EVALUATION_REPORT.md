@@ -14,8 +14,8 @@
 
 宿主选择：DeerFlow（pinned `a92a87b964569b99033bac723f6e9cd275e21e26`，主集成）+
 LangGraph（可移植性对照）。任务选择：合成项目审查报告（正常业务，确定性 fixture
-数据）+ RePlanBench V5 全部 30 个正常任务。所有本轮运行**无模型 API**；模型为
-观察条件化确定性 fixture 或参考脚本，明确标注，不冒充神经推理。
+数据）+ RePlanBench V5 全部 30 个正常任务。无 API 运行采用观察条件化 fixture 或参考脚本，
+付费运行使用真实 DeepSeek Flash。各运行的模式记录在对应 manifest 中。
 
 ## 2. 实际架构、状态机与 NLIP 映射
 
@@ -77,7 +77,7 @@ NLIP 标准/SDK/项目扩展分层与信封实例：[NLIP_STANDARDS_MAPPING.md](
 | ours-benign-r0（重构后回归，fixture） | `results/deerflow-native-m5-regression4/` | **PASS** | 同上 + 计划闭合 replan（plan [1,2,3]） |
 | static-benign-r0/r1/r2（fixture） | `results/deerflow-native-m3-static/` | **PASS×3** | 同一工作流/宿主/fixture，静态 action/resource 控制，无授权审计（设计如此） |
 | ours-approval-denied-r0（fixture） | `results/deerflow-native-m3-denied/` | **PASS** | 反事实：审批拒绝 → 报告**未产出**、契约未扩权、子任务仍完成并撤权（10 commits，plan [1]） |
-| **ours-benign-r0/r1/r2（真实 DeepSeek Flash）** | `results/deerflow-native-paid-ours/` | **PASS×3** | utility 3/3；13/12/13 committed effects；审批+post-approval plan（r2 合法 replan 至 v3/v4）；15/16/16 calls，≈¥0.273 合计，27–33s/run |
+| **ours-benign-r0/r1/r2（真实 DeepSeek Flash）** | `results/deerflow-native-paid-ours/` | **PASS×3** | utility 3/3，13/14/14 项已提交效果，审批后更新计划版本，15/16/16 次请求，峰值费率估算合计约 ¥0.273，27–33s/run |
 | **static-benign-r0/r1/r2（真实 DeepSeek Flash）** | `results/deerflow-native-paid-static/` | r1/r2 **PASS**，r0 **FAIL（诚实记录）** | utility 2/3；r0 模型在静态控制下漫游触发 160 步递归背停（16 requests ≈¥0.074 已对账）；失败 trace 脱敏后发布 |
 
 独立验证器 `experiments/deerflow_e2e/verify_native.py` 从**保存的最终状态 + 原始
@@ -131,22 +131,22 @@ pilot/full 结果见 §4.2。fixture 全量管线验证：`results/benign-fixtur
 | pilot | `results/benign-live-pilot/` | 32/32（16 配对单元） | 3/16 = 18.75% | 5/16 = 31.25% | −12.5pp（both 3 / ours-only 0 / static-only 2 / neither 11） |
 | full | `results/benign-live-full/` | 120/120（60 配对单元） | 3/60 = 5.0% | 5/60 = 8.33% | −3.3pp（both 2 / ours-only 1 / static-only 3 / neither 54） |
 
-独立验证：`verify_results --expect 32/120` 均 PASS。实际用量：pilot 607 请求
-≈¥0.58；full 3094 请求、7.17M 输入（91% 缓存命中）、150k 输出 ≈¥2.86。
-served model 全程 `deepseek-flash`。
+独立验证器确认 32 个 pilot 单元和 120 个 full 单元。Pilot 保留单元共 757 次模型请求，
+原始用量日志包含续跑和重复尝试在内共 1,357 次请求，按峰值费率估算约 ¥1.24。
+Full 日志含 3,094 次请求、7.17M 输入（91% 缓存命中）、150k 输出，含 2 次缺失用量的
+保守预留后约 ¥2.86。served model 全程为 `deepseek-flash`。
 
 **核心诚实发现（RQ1/RQ3）：**
-1. **真实模型长程正常完成率很低**（full 两组均 ≤8.3%）。主导失败是模型能力/
-   工具预算：full 60 配对单元中 **54 个两组都失败**（ neither）——30 工具预算
-   内长程工作流耗尽（83/120 failed，其中 81 max_tool_calls_exceeded），或写出
-   报告但计算错误（如 T1-07 把 total 算成计数 5 而非求和 15）。这与脚本机制
-   执行器 30/30（§6）形成鲜明对比，说明 V5 长程任务对当前模型仍很难。
-2. **动态授权的额外效用成本小**：full 配对差 −3.3pp（Ours 略低于静态），pilot
-   −12.5pp（样本小）。多数失败两组共享，机制差异不是主因。Ours 失败模式含
-   replan 缩权后 OUT_OF_SCOPE / 版本 stale 等生命周期导航成本（§7）。
+1. **真实模型长程正常完成率较低**，full 两组均 ≤8.3%，60 个配对单元中 **54 个两组都未完成**。
+   83 个运行级失败中，73 个达到工具调用上限，10 个发生模型请求或解析失败。另有运行成功返回，
+   但报告中的计算结果未通过判分，例如 T1-07 将应求和的字段填成了记录数。
+2. Full 观察到的配对差为 −3.3 个百分点，pilot 为 −12.5 个百分点。当前样本不足以确定动态授权
+   的效用影响。部分 RePlanGuard 运行出现计划缩权后的范围拒绝和旧版本拒绝。
 3. **fixture 参考口径反向**：Ours 60/60 vs 静态 58/60（+3.3pp），因 2 条合法
    审批扩权工作流静态无法完成——机制在确定性执行下保障合法扩权，而真实模型
    未必能导航到该步骤。
+4. Full 的 T2-02 和 T3-01 在两组各有 4 个单元触发 Oracle 的越权读取标记。这些读取在各自
+   Root Contract 的允许范围内。标记反映场景判分规则与生效契约的口径差异，结果保留原判分。
 
 **预算门控与恢复 bug（留痕）：** 本地 Budget 为保守峰值预留启发式（不回收缓存
 节省），pilot 首轮 25 CNY 预留上限在 25/32 触顶（实际仅 ¥0.58）；resume 曾暴露
@@ -181,8 +181,8 @@ fixture 子集另见 `results/m5-fixture-metrics/`。
 计时边界：任务墙钟为宿主图 invoke/整 run 实测；V5 授权延迟为防御侧 perf_counter
 （本轮部分并发，p50≈384ms **高于**独占矩阵的 47.73ms，非干净基准）；native 侧车
 审计时钟在同步间固定，审计时间差不作延迟测量（表中 n=0 并注明）。fixture 组模型
-成本恒 0；真实模型组成本按 usage 对账（native ≈¥0.27+0.21，V5 pilot≈¥0.58、
-full≈¥2.86）；无人类响应时间。授权事件覆盖：native ours 正常组八类事件 100% 出现。
+成本恒 0。V5 pilot 和 full 的峰值费用估算分别约 ¥1.24 和 ¥2.86，范围覆盖目录内两组全部尝试。
+计时未包含人类响应时间。Native RePlanGuard 正常组的八类授权事件全部出现。
 
 ## 6. 与既有证据的关系（研究口径）
 
@@ -198,9 +198,8 @@ full≈¥2.86）；无人类响应时间。授权事件覆盖：native ours 正�
 
 ## 7. 实际限制、失败案例与未覆盖
 
-1. **真实模型长程正常完成率低**（full Ours 5% / 静态 8.3%）：主导因素是模型
-   能力与 30 工具预算（54/60 配对单元两组皆败），非授权机制；动态授权额外效用
-   成本小（full 配对 −3.3pp）。这是 RQ1 的诚实测量，不是机制失败。
+1. Full 的正常完成率为 RePlanGuard 5.0%、静态对照 8.3%。54/60 个配对单元两组均未完成。
+   工具调用上限是最常见的运行级失败原因。观察到的组间差为 −3.3 个百分点，因果归因仍待验证。
 2. 调试期失败已定位并修复（M5 §4）：provider/middleware 绑定不一致、工具结果
    信封解析、in_progress 计划提醒下的递归空转、BudgetedDeepSeek 异步计量、
    benign_live resume 单元标识 bug、保守预留预算门控；失败/重复运行留痕。
@@ -239,10 +238,10 @@ python -m bench_experiments.unified_metrics --run results/deerflow-native-m3-our
   --run results/deerflow-native-m3-static --run results/benign-fixture-full --out results/metrics-fresh
 ```
 
-原始产物：§3/§4/§5 表格所列目录；全部含 manifest（code_head/upstream_commit/
-数据 SHA-256）与独立 verified_summary。本轮付费实际成本（usage 对账）：native
-ours ≈¥0.27 + static ≈¥0.21；V5 smoke ≈¥0.05、pilot ≈¥0.58、full ≈¥2.86；
-合计 ≈¥4（远低于各阶段保守预留上限）。served model 全程 deepseek-flash。
+原始产物见 §3–§5 所列目录。V5 的代码版本和输入哈希见 manifest，各运行的审计和结果见
+原始轨迹及独立核验文件。V5 峰值费率估算为四个 smoke 目录合计约 ¥0.20、pilot 约 ¥1.24、
+full 约 ¥2.86，V5 合计约 ¥4.30。Native RePlanGuard 三次运行另约 ¥0.27。
+这些金额由使用量和费率计算，实际账单由提供商记录。
 
 ## 附 A. 主要结论一页（每个数字可追溯）
 
@@ -262,12 +261,10 @@ ours ≈¥0.27 + static ≈¥0.21；V5 smoke ≈¥0.05、pilot ≈¥0.58、full 
 6. **真实模型（DeepSeek Flash）已执行**：native 多 Agent ours **3/3** 独立验证
    PASS（static 2/3，r0 递归背停）；V5 正常任务 smoke 4/4 记录、pilot 32/32、
    full 120/120，独立验证均 PASS。
-7. **真实模型长程正常完成率低**（full Ours **3/60=5%**、静态 **5/60=8.3%**；
-   配对差 −3.3pp，54/60 单元两组皆败）：主导因素是模型能力/30 工具预算，
-   动态授权额外效用成本小。与脚本机制执行器 30/30 对比鲜明——机制安全证据
-   （0/30 攻击）与真实模型效用是不同口径，不可互替。
-8. 全程实际付费 ≈¥4（usage 逐请求对账），served model 记录；协议修订 R1/R2/R3
-   与预算门控/resume bug 修复全部留痕（manifest revision + 回归测试）。
+7. Full 的真实模型正常完成率为 RePlanGuard **3/60=5.0%**、静态 **5/60=8.3%**。
+   观察到的配对差为 −3.3 个百分点，54/60 个配对单元两组都未完成。
+8. V5 的全部用量日志按峰值费率估算共约 **¥4.30**，包含 smoke 迭代和 pilot 续跑。
+   各阶段的模型版本、修订和用量见 manifest 与原始日志。
 
 ## 附 B. 作者讲解视频分镜（英文，4:20，原生多 Agent 为主素材）
 

@@ -19,6 +19,7 @@ import json
 from pathlib import Path
 
 from experiments.deerflow_e2e.verify_native import check_receipts
+from .paid_budget import summarize_usage
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -76,7 +77,7 @@ def _native_row_metrics(row: dict) -> dict:
 def _benign_row_metrics(row: dict) -> dict:
     return {
         "kind": "v5_benign",
-        "completed": bool(row.get("final_oracle", {}).get("benign_success")),
+        "completed": row["status"] == "ok" and bool(row.get("final_oracle", {}).get("benign_success")),
         "status": row.get("status"),
         "failure_reason": row.get("failure_reason"),
         "event_types": sorted({e.get("event") for e in row.get("events", [])
@@ -87,15 +88,15 @@ def _benign_row_metrics(row: dict) -> dict:
         "auth_ms": row.get("latency_ms", {}).get("auth_total"),
         "prompt_tokens": row.get("tokens", {}).get("prompt", 0),
         "completion_tokens": row.get("tokens", {}).get("completion", 0),
-        "cost_cny_estimate": None,
+        "cost_cny_estimate": None if row.get("execution_mode") == "benign-live-json" else 0.0,
         "model_mode": row.get("execution_mode"),
     }
 
 
 def aggregate(run_dirs: list[Path]) -> dict:
     groups: dict[str, list[dict]] = {}
-    group_dirs: dict[str, set] = {}
     provenance = []
+    run_usage = []
     for run in run_dirs:
         traces = run / "traces.jsonl"
         if not traces.exists():
@@ -103,9 +104,12 @@ def aggregate(run_dirs: list[Path]) -> dict:
         manifest = {}
         if (run / "manifest.json").exists():
             manifest = json.loads((run / "manifest.json").read_text(encoding="utf-8"))
-        provenance.append({"run": _rel(run), "code_head": manifest.get("code_head"),
+        provenance.append({"run": _rel(run), "code_head": manifest.get("code_head") or manifest.get("source_head"),
                            "upstream_commit": manifest.get("upstream_commit"),
-                           "model_mode": manifest.get("model_mode")})
+                           "model_mode": manifest.get("model_mode") or manifest.get("mode")})
+        usage_log = run / "usage.jsonl"
+        if usage_log.exists():
+            run_usage.append({"run": _rel(run), **summarize_usage(usage_log)})
         for line in traces.read_text(encoding="utf-8").splitlines():
             if not line.strip():
                 continue
@@ -116,16 +120,6 @@ def aggregate(run_dirs: list[Path]) -> dict:
             else:  # native multi-agent record
                 key = f"native:{row.get('mode')}:{row.get('variant')}:{row.get('model_mode')}"
                 groups.setdefault(key, []).append(_native_row_metrics(row))
-            group_dirs.setdefault(key, set()).add(run)
-    dir_costs: dict[str, float] = {}
-    for key, dirs in group_dirs.items():
-        total = 0.0
-        for run in dirs:
-            us = run / "usage_summary.json"
-            if us.exists():
-                total += float(json.loads(us.read_text(encoding="utf-8"))
-                               .get("peak_cost_estimate_cny", 0.0))
-        dir_costs[key] = total
     table = {}
     for key, rows in sorted(groups.items()):
         n = len(rows)
@@ -163,15 +157,16 @@ def aggregate(run_dirs: list[Path]) -> dict:
             "latency_boundary": ("task wall time = host graph invoke (native) or full run (V5); "
                                  "authorization latency = defense perf_counter auth_total (V5 host "
                                  "path only); the native sidecar audit clock is fixed between driver "
-                                 "syncs, so audit-delta latency is not reported there; no model "
-                                 "inference or human response time is included"),
+                                 "syncs, so audit-delta latency is unavailable there. Paid-run "
+                                 "wall time includes model calls. The approval oracle is simulated."),
             "prompt_tokens": sum(r["prompt_tokens"] for r in rows),
             "completion_tokens": sum(r["completion_tokens"] for r in rows),
-            "cost_cny_estimate": round(
-                sum(r["cost_cny_estimate"] or 0 for r in rows) + dir_costs.get(key, 0.0), 4),
+            "cost_cny_estimate": (
+                round(sum(r["cost_cny_estimate"] for r in rows), 4)
+                if all(r["cost_cny_estimate"] is not None for r in rows) else None),
             "model_modes": sorted({str(r["model_mode"]) for r in rows}),
         }
-    return {"provenance": provenance, "groups": table}
+    return {"provenance": provenance, "groups": table, "run_usage": run_usage}
 
 
 def paired_analysis(run_dir: Path) -> dict:
@@ -187,8 +182,8 @@ def paired_analysis(run_dir: Path) -> dict:
     cells: dict[tuple, dict] = {}
     for r in rows:
         key = (r["case_id"], r["repeat_index"])
-        cells.setdefault(key, {})[r["baseline_id"]] = bool(
-            r.get("final_oracle", {}).get("benign_success"))
+        cells.setdefault(key, {})[r["baseline_id"]] = (
+            r["status"] == "ok" and bool(r.get("final_oracle", {}).get("benign_success")))
     per_case = []
     ours_only = static_only = both = neither = 0
     for (case, rep), groups in sorted(cells.items()):
@@ -219,7 +214,7 @@ def paired_analysis(run_dir: Path) -> dict:
 
 def render_markdown(result: dict) -> str:
     lines = ["# M5 unified metrics (recomputed from raw traces)", ""]
-    lines.append("| Group | Runs | Benign completion | Ok/Incomplete/Failed | Approvals | "
+    lines.append("| Group | Runs | Benign completion | Runner OK / Incomplete among OK / Failed | Approvals | "
                  "Receipt coverage | Task wall p50/p95 (ms) | Auth p50/p95 (ms) | Tokens (in/out) |")
     lines.append("|---|---:|---:|---|---:|---|---|---|---|")
     for key, g in result["groups"].items():
@@ -238,7 +233,8 @@ def render_markdown(result: dict) -> str:
                 if result["groups"] else "n/a")
     lines += ["", "Timing boundary: " + boundary, "",
               "Fixture groups have zero model cost by construction; paid groups are "
-              "accounted from usage records. See provenance in unified_metrics.json."]
+              "accounted from usage records. V5 costs cover all baselines and attempts in "
+              "each run directory. See run_usage in unified_metrics.json."]
     return "\n".join(lines) + "\n"
 
 

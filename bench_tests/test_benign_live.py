@@ -10,6 +10,7 @@ import pytest
 
 import bench_experiments.benign_live as bl
 from bench_experiments.paid_budget import Budget
+from bench_experiments.verify_results import verify
 
 
 def test_frozen_scale_and_determinism():
@@ -126,6 +127,55 @@ def test_resume_cell_key_normalizes_benign_suffix():
     existing_row = {"case_id": "T1-01-benign", "baseline_id": "Ours_RePlanGuard", "repeat_index": 0}
     done = {bl._cell_key(existing_row["case_id"], existing_row["baseline_id"], existing_row["repeat_index"])}
     assert plan_cell in done  # resume skips this cell
+
+
+def test_budget_resume_accounts_for_legacy_sessions_and_unsettled_requests(tmp_path):
+    usage_log = tmp_path / "usage.jsonl"
+    initial = Budget(usage_log, 1, 5)
+    ticket = initial.reserve({}, 20, "agent")
+    initial.settle(ticket, {"prompt_tokens": 10, "completion_tokens": 5})
+    pending = initial.reserve({}, 20, "agent")
+    legacy_session = json.loads(usage_log.read_text(encoding="utf-8").splitlines()[0])
+    with usage_log.open("a", encoding="utf-8") as stream:
+        stream.write(json.dumps(legacy_session) + "\n")
+
+    resumed = Budget(usage_log, 1, 4)
+    assert resumed.calls == 3
+    assert resumed.summary()["unknown_usage_requests"] == 2
+    assert resumed.summary()["peak_cost_estimate_cny"] == pytest.approx(
+        0.00006 + pending[1] + legacy_session["peak_reserved_cny"])
+    assert resumed.reserved == pytest.approx(initial.reserved + legacy_session["peak_reserved_cny"])
+    assert resumed.reserve({}, 20, "agent")[0] == 4
+    with pytest.raises(RuntimeError, match="paid_budget_limit_reached"):
+        resumed.reserve({}, 20, "agent")
+
+
+def test_retry_retains_attempt_and_keeps_one_verifiable_row_per_cell(tmp_path, monkeypatch):
+    out = tmp_path / "run"
+    original = bl.run_instance
+    calls = []
+
+    def fail_first_attempt(*args, **kwargs):
+        row = original(*args, **kwargs)
+        if not calls:
+            row.update(status="failed", failure_reason="cell_timeout")
+        calls.append(row)
+        return row
+
+    args = ["--stage", "smoke", "--fixture", "--out", str(out)]
+    monkeypatch.setattr(bl, "run_instance", fail_first_attempt)
+    assert bl.main(args) == 0
+    assert len(calls) == 4
+    assert bl.main(args + ["--retry-failed"]) == 0
+    assert len(calls) == 5
+    assert calls[0]["case_id"] == calls[-1]["case_id"]
+    assert calls[0]["baseline_id"] == calls[-1]["baseline_id"]
+    assert len((out / "attempts.jsonl").read_text(encoding="utf-8").splitlines()) == 5
+    result = verify(out / "traces.jsonl")
+    assert result["rows"] == 4
+    assert result["status"] == {"ok": 4}
+    assert bl.main(args + ["--retry-failed"]) == 0
+    assert len(calls) == 5
 
 
 def test_deliverable_contract_structure_without_leaks():

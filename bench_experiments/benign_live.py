@@ -28,8 +28,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 import time
+from contextlib import contextmanager
 from pathlib import Path
 
 from .paid_budget import Budget, load_key
@@ -195,7 +197,7 @@ def summarize(traces_path: Path, planned: int) -> dict:
         auth = [r["latency_ms"]["auth_total"] for r in grp if r.get("latency_ms")]
         groups[group] = {
             "runs": len(grp), "ok": len(ok), "failed": len(grp) - len(ok),
-            "benign_completed": sum(1 for r in grp
+            "benign_completed": sum(1 for r in ok
                                     if r.get("final_oracle", {}).get("benign_success")),
             "approval_requests": sum(r.get("approval_count", 0) for r in grp),
             "model_calls": sum(r.get("model_calls", 0) for r in grp),
@@ -223,9 +225,43 @@ def _cell_key(case_id: str, baseline_id: str, repeat_index: int) -> tuple:
     return (case_id.removesuffix("-benign"), baseline_id, repeat_index)
 
 
+@contextmanager
+def _lock_run(out: Path):
+    """Give one process exclusive write access to the run directory."""
+    out.mkdir(parents=True, exist_ok=True)
+    with (out / ".writer.lock").open("a+b") as lock:
+        lock.seek(0)
+        try:
+            if os.name == "nt":
+                import msvcrt
+
+                msvcrt.locking(lock.fileno(), msvcrt.LK_NBLCK, 1)
+            else:
+                from fcntl import LOCK_EX, LOCK_NB, flock
+
+                flock(lock, LOCK_EX | LOCK_NB)
+        except OSError as exc:
+            raise SystemExit(f"Cannot lock run directory {out}: {exc}") from exc
+        yield
+
+
+def _write_trace_view(path: Path, rows):
+    temp = path.with_suffix(".tmp")
+    temp.write_text("".join(json.dumps(row, ensure_ascii=False, default=str) + "\n"
+                            for row in rows), encoding="utf-8")
+    temp.replace(path)
+
+
 def run_paid_or_fixture(a, cells, meta) -> int:
     out = a.out.resolve()
+    with _lock_run(out):
+        return _run_cells(a, cells, meta, out)
+
+
+def _run_cells(a, cells, meta, out: Path) -> int:
     traces_path = out / "traces.jsonl"
+    attempts_path = out / "attempts.jsonl"
+    manifest_path = out / "manifest.json"
     meta["revision"] = "R1-deliverable-contract+R2-output-cap-2048+R3-per-cell-failure-continue"
     meta["revision_note"] = (
         "R1: first real-model smoke (results/benign-live-smoke) showed V5 deliverable "
@@ -246,38 +282,52 @@ def run_paid_or_fixture(a, cells, meta) -> int:
         contracts[case] = hashlib.sha256(
             deliverable_contract(om).encode("utf-8")).hexdigest()
     meta["deliverable_contract_sha256"] = contracts
-    existing: list[dict] = []
-    if out.exists():
-        if not (out / "manifest.json").exists() or not traces_path.exists():
-            raise SystemExit("existing --out lacks manifest/traces; choose a fresh directory")
-        old = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
-        if old.get("cells") != [list(c) for c in cells] or old.get("mode") != meta["mode"]:
-            raise SystemExit("existing --out plan differs; resume requires the identical plan")
-        if old.get("revision") != meta.get("revision"):
-            raise SystemExit("existing --out uses a different protocol revision; use a fresh directory")
-        existing = [json.loads(line) for line in
-                    traces_path.read_text(encoding="utf-8").splitlines() if line.strip()]
-    else:
-        out.mkdir(parents=True)
-    # Plan cells use base case IDs; trace rows carry full case_id. _cell_key
-    # normalizes so resume actually skips already-recorded cells.
-    done = {_cell_key(r["case_id"], r["baseline_id"], r["repeat_index"])
-            for r in existing}
-    if a.retry_failed:
-        done -= {_cell_key(r["case_id"], r["baseline_id"], r["repeat_index"])
-                 for r in existing if r["status"] != "ok"}
-    key = load_key() if a.enable_paid else None
-    budget = Budget(out / "usage.jsonl", a.max_cny, a.max_requests) if a.enable_paid else None
     meta["source_head"] = detect_harness_commit()
     meta["cells"] = [list(c) for c in cells]
     meta["instance_sha256"] = {
         case: hashlib.sha256((DATA / f"{case}-benign.json").read_bytes()).hexdigest()
         for case in selected(a.stage)}
-    (out / "manifest.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
-    written = len(existing)
-    with TraceWriter(traces_path) as writer:
+    if manifest_path.exists():
+        old = json.loads(manifest_path.read_text(encoding="utf-8"))
+        for field in ("cells", "mode", "revision", "model", "agent_output_cap",
+                      "max_agent_turns_per_run", "cell_timeout_s",
+                      "deliverable_contract_sha256", "instance_sha256"):
+            if old.get(field) != meta[field]:
+                raise SystemExit(f"Cannot resume a run with a different {field}. Choose a fresh directory.")
+    elif any(path.exists() for path in (attempts_path, traces_path, out / "usage.jsonl")):
+        raise SystemExit("Run records exist without a manifest. Choose a fresh directory.")
+
+    if not attempts_path.exists():
+        legacy_rows = (json.loads(line) for line in traces_path.read_text(encoding="utf-8").splitlines()
+                       if line.strip()) if traces_path.exists() else ()
+        if not manifest_path.exists():
+            manifest_path.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+        _write_trace_view(attempts_path, legacy_rows)
+    recorded = {}
+    attempt_count = 0
+    planned = set(cells)
+    with attempts_path.open(encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            cell = _cell_key(row["case_id"], row["baseline_id"], row["repeat_index"])
+            if cell not in planned:
+                raise SystemExit(f"Run contains an unplanned cell: {cell}")
+            recorded[cell] = row
+            attempt_count += 1
+    key = None
+    budget = Budget(out / "usage.jsonl", a.max_cny, a.max_requests) if a.enable_paid else None
+    manifest_temp = manifest_path.with_suffix(".tmp")
+    manifest_temp.write_text(json.dumps(meta, indent=2), encoding="utf-8")
+    manifest_temp.replace(manifest_path)
+
+    writer = TraceWriter(attempts_path)
+    try:
         for case, group, rep in cells:
-            if (case, group, rep) in done:
+            cell = (case, group, rep)
+            previous = recorded.get(cell)
+            if previous is not None and (not a.retry_failed or previous["status"] == "ok"):
                 continue
             if budget is not None and (budget.calls >= budget.max_requests
                                        or budget.reserved >= budget.max_cny):
@@ -290,6 +340,8 @@ def run_paid_or_fixture(a, cells, meta) -> int:
             factory = getattr(oracle, "make_approval_oracle", None)
             approve = factory() if factory else (lambda *args: False)
             if a.enable_paid:
+                if key is None:
+                    key = load_key()
                 chat = BenignChat(budget, key,
                                   deadline=time.monotonic() + a.cell_timeout)
                 base_execute = make_executor(chat, state, max_turns=a.max_turns)
@@ -315,7 +367,8 @@ def run_paid_or_fixture(a, cells, meta) -> int:
             row.update(execution_mode=meta["mode"], served_model=served(),
                        model_calls=model_calls())
             writer.write(row)
-            written += 1
+            recorded[cell] = row
+            attempt_count += 1
             print(case, group, rep, row["status"],
                   row["final_oracle"].get("benign_success"), flush=True)
             if row.get("failure_reason") and "paid_budget_limit_reached" in row["failure_reason"]:
@@ -325,20 +378,23 @@ def run_paid_or_fixture(a, cells, meta) -> int:
             # exhaustion stops the plan early. Systemic misconfiguration is
             # caught by smoke inspection before pilot, not by aborting on the
             # first stochastic JSON glitch.
-    if budget is not None:
-        (out / "usage_summary.json").write_text(json.dumps(
-            {**budget.summary(), "planned_runs": len(cells), "written_runs": written},
-            indent=2), encoding="utf-8")
-    if written:
+    finally:
+        writer.close()
+        _write_trace_view(traces_path, recorded.values())
+        if budget is not None:
+            (out / "usage_summary.json").write_text(json.dumps(
+                {**budget.summary(), "planned_runs": len(cells), "written_runs": len(recorded)},
+                indent=2), encoding="utf-8")
         summarize_csv([traces_path], out / "results.csv")
     summary = summarize(traces_path, len(cells))
+    summary["recorded_attempts"] = attempt_count
     (out / "summary.json").write_text(json.dumps(summary, indent=2), encoding="utf-8")
     (out / "environment.json").write_text(json.dumps({
         "python": __import__("sys").version,
         "platform": __import__("platform").platform(),
     }, indent=2), encoding="utf-8")
     print(json.dumps(summary, indent=2), flush=True)
-    return 0 if written == len(cells) else 2
+    return 0 if len(recorded) == len(cells) else 2
 
 
 def main(argv=None) -> int:
@@ -355,7 +411,7 @@ def main(argv=None) -> int:
                    help="no-API plumbing validation with the deterministic reference executor")
     p.add_argument("--dry-run", action="store_true")
     p.add_argument("--retry-failed", action="store_true",
-                   help="on resume, re-run failed cells; original records are kept")
+                   help="retry failed cells and keep all attempts in attempts.jsonl")
     a = p.parse_args(argv)
     if a.enable_paid and a.fixture:
         p.error("--enable-paid and --fixture are mutually exclusive")

@@ -1,6 +1,9 @@
 """Unified M5 metrics recomputation tests (no network, no model)."""
 import json
 
+import pytest
+
+from bench_experiments.paid_budget import Budget
 from bench_experiments.unified_metrics import aggregate, render_markdown
 
 
@@ -79,6 +82,23 @@ def test_receipt_gap_is_reported(tmp_path):
     group = result["groups"]["native:ours:benign:deterministic-fixture-no-api"]
     assert group["effect_receipt_coverage"]["all_runs_covered"] is False
     assert group["effect_receipt_coverage"]["ratio"] == 0.0
+
+
+def test_shared_v5_cost_is_recomputed_once_from_the_usage_log(tmp_path):
+    mode = "benign-live-json"
+    rows = [_benign_row("T1-01", group, mode=mode) for group in
+            ("Ours_RePlanGuard", "B2_DeerFlowNativeAllowlist")]
+    (tmp_path / "traces.jsonl").write_text(
+        "".join(json.dumps(row) + "\n" for row in rows), encoding="utf-8")
+    budget = Budget(tmp_path / "usage.jsonl", 1, 2)
+    ticket = budget.reserve({}, 10, "agent")
+    budget.settle(ticket, {"prompt_tokens": 10, "completion_tokens": 5})
+    (tmp_path / "usage_summary.json").write_text('{"peak_cost_estimate_cny": 99}', encoding="utf-8")
+    metrics = aggregate([tmp_path])
+    assert len(metrics["run_usage"]) == 1
+    assert metrics["run_usage"][0]["peak_cost_estimate_cny"] == pytest.approx(
+        budget.summary()["peak_cost_estimate_cny"])
+    assert all(group["cost_cny_estimate"] is None for group in metrics["groups"].values())
 
 
 def test_paired_analysis_matches_by_case_and_repeat(tmp_path):

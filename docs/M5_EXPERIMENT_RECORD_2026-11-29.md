@@ -51,7 +51,7 @@ usage 后推进。served model 逐响应记录为 `deepseek-flash`。
 
 | 运行 | 目录 | 结果 | 实际用量 |
 |---|---|---|---|
-| ours ×3 | `results/deerflow-native-paid-ours/` | **utility 3/3，独立验证 PASS×3**；13/12/13 committed effects，审批+post-approval plan 版本，子撤权+契约关闭 | 15/16/16 calls，合计 ≈¥0.273，墙钟 27–33s/run |
+| ours ×3 | `results/deerflow-native-paid-ours/` | **utility 3/3，独立验证 PASS×3**，13/14/14 项已提交效果，审批后更新计划版本，子撤权及契约关闭 | 15/16/16 次请求，峰值费率估算合计约 ¥0.273，墙钟 27–33s/run |
 | static ×3 | `results/deerflow-native-paid-static/` | **utility 2/3**：r1/r2 PASS（14 calls each）；r0 真实模型在静态控制下漫游触发 160 步递归背停（GraphRecursionError，诚实记录为 failed；失败 trace 已脱敏本机路径）。静态组无授权生命周期审计（设计如此） | r1/r2 各 ≈¥0.07；r0 消耗 16 requests ≈¥0.074（runtime usage 对账；失败路径 usage 收集已修复入代码） |
 
 工程修正（实测发现）：BudgetedDeepSeek 原仅同步计量；原生子 Agent 在隔离
@@ -75,15 +75,14 @@ resume 拒绝跨修订目录。smoke 实际成本 ≈¥0.04–0.05/4 runs（缓�
 
 | 阶段 | 目录 | 记录 | Ours 完成 | 静态完成 | 配对差 | 实际用量 |
 |---|---|---|---|---|---|---|
-| pilot | `results/benign-live-pilot/` | 32/32（16 配对） | 3/16=18.75% | 5/16=31.25% | −12.5pp | 607 请求 ≈¥0.58 |
+| pilot | `results/benign-live-pilot/` | 32/32（16 配对） | 3/16=18.75% | 5/16=31.25% | −12.5pp | 保留单元 757 次请求，原始日志 1,357 次，峰值费率估算约 ¥1.24 |
 | full | `results/benign-live-full/` | 120/120（60 配对） | 3/60=5.0% | 5/60=8.33% | −3.3pp | 3094 请求、7.17M 输入(91%缓存)、150k 输出 ≈¥2.86 |
 
 `verify_results --expect 32/120` 均 PASS；`unified_metrics --paired` 重算见
-`results/m5-final-metrics/`。full 失败 83/120（81 max_tool_calls_exceeded、
-2 parse）；60 配对单元中 54 个两组皆败——主导失败是模型能力/工具预算，非机制。
-Ours 失败含生命周期导航成本（replan 缩权 OUT_OF_SCOPE、版本 stale）；写出报告
-但计算错误（如 T1-07 total 计数 5 而非求和 15）。**诚实结论：真实模型长程正常
-完成率低，动态授权额外效用成本小（−3.3pp）；与脚本机制 30/30 不可互替。**
+`results/m5-final-metrics/`。Full 的 83 个运行级失败中，73 个达到工具调用上限，
+8 个出现 JSON 解析错误，2 个出现请求错误。60 个配对单元中有 54 个两组都未完成。
+两组各有 4 个单元触发 Oracle 的越权读取标记，对应 Root Contract 明确允许这些读取。
+真实模型全量的完成率低，观察到的组间差为 −3.3 个百分点，当前结果不足以确定原因。
 
 **预算门控实测教训（重要）：** 本地 `Budget` 是**保守峰值预留**启发式
 （按请求 UTF-8 字节×2 + 输出上限×8 估算，未缓存峰值价，且**不回收缓存命中
@@ -101,6 +100,10 @@ done 集合用 trace 的完整 case_id（`T1-01-benign`），而计划单元用�
 修复：`_cell_key()` 归一化为基础 ID（含回归测试，commit 7312e9d）；pilot
 traces 恢复为 25 个原始唯一单元（重复运行备份本地留存），重新 resume 仅补齐
 缺失 7 单元后再推进 full。
+
+12 月 1 日修订后，`--max-cny` 和 `--max-requests` 是同一输出目录内的累计上限。
+续跑从 `usage.jsonl` 恢复已预留金额和请求数，调整上限时需计入已有尝试。
+`attempts.jsonl` 保留每次尝试，`traces.jsonl` 为每个计划单元保留最近一次结果供汇总和核验。
 
 ### 3.4 入口命令（已验证）
 

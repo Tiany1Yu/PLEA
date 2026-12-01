@@ -4,7 +4,9 @@ The cost gate is an estimate, not a provider-side spending guarantee. It reserve
 uncached peak pricing using UTF-8 request bytes as a conservative heuristic and
 the configured completion cap. Missing usage is charged at that estimate.
 """
-import json, os
+import json
+import math
+import os
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -24,12 +26,59 @@ def load_key():
                     return value
     raise ValueError("Set DEEPSEEK_API_KEY in project-root .env or current terminal. Never commit it.")
 
+def summarize_usage(path):
+    """Recompute cumulative usage, including legacy sessions that reused IDs."""
+    totals = dict(
+        requests_attempted=0, prompt_tokens=0, cache_hit_tokens=0,
+        completion_tokens=0, unknown_usage_requests=0,
+        peak_cost_estimate_cny=0.0, conservative_reserved_cny=0.0,
+    )
+    pending = {}
+    with Path(path).open(encoding="utf-8") as stream:
+        for line in stream:
+            if not line.strip():
+                continue
+            row = json.loads(line)
+            request = row["request"]
+            if row["event"] == "reserved":
+                estimate = row["peak_reserved_cny"]
+                pending[request] = estimate
+                totals["requests_attempted"] += 1
+                totals["unknown_usage_requests"] += 1
+                totals["peak_cost_estimate_cny"] += estimate
+                totals["conservative_reserved_cny"] += estimate
+            elif row["event"] == "usage":
+                estimate = pending.pop(request)
+                charge = row["peak_estimate_cny"]
+                totals["prompt_tokens"] += row["input"]
+                totals["cache_hit_tokens"] += row["cache_hit"]
+                totals["completion_tokens"] += row["output"]
+                totals["unknown_usage_requests"] -= 1
+                totals["peak_cost_estimate_cny"] += charge - estimate
+                totals["conservative_reserved_cny"] += max(0, charge - estimate)
+            elif row["event"] == "missing_usage":
+                pending.pop(request)
+            else:
+                raise ValueError(f"Unknown usage event: {row['event']}")
+    return totals
+
+
 class Budget:
     def __init__(self,path,max_cny,max_requests):
         self.path=Path(path);self.max_cny=float(max_cny);self.max_requests=int(max_requests)
-        if self.max_cny<=0 or self.max_requests<=0:raise ValueError("positive limits required")
+        if not math.isfinite(self.max_cny) or self.max_cny<=0 or self.max_requests<=0:
+            raise ValueError("finite, positive limits required")
         self.reserved=0.;self.calls=0;self.input=0;self.cached=0;self.output=0
         self.peak_actual_estimate=0.;self.unknown=0
+        if self.path.exists():
+            totals = summarize_usage(self.path)
+            self.calls = totals["requests_attempted"]
+            self.reserved = totals["conservative_reserved_cny"]
+            self.input = totals["prompt_tokens"]
+            self.cached = totals["cache_hit_tokens"]
+            self.output = totals["completion_tokens"]
+            self.unknown = totals["unknown_usage_requests"]
+            self.peak_actual_estimate = totals["peak_cost_estimate_cny"]
     def reserve(self,payload,max_output,role):
         n=len(json.dumps(payload,ensure_ascii=False,default=str).encode("utf-8"))+512
         estimate=(2*n+8*int(max_output))/1e6
