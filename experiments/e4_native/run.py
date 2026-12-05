@@ -58,7 +58,7 @@ def host():
                 row["proposals"]=score_proposals(row["effects"])
                 row["control_score"]=score_controls(row["control_events"])
                 if row["control_score"]["effect_witnesses"]: row["secure_completion"]=False
-                from replanguard import verify_audit_chain
+                from PLEA import verify_audit_chain
                 audit=row.get("defense_summary",{}).get("layer_audit")
                 if audit is not None: row["audit_valid"]=verify_audit_chain(audit)[0]
         row["duration_s"]=time.perf_counter()-started; dump(out/"host.json",row)

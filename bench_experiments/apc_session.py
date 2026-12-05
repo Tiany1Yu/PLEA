@@ -1,5 +1,5 @@
 """APC v1.0.0 reference PDP with minimal session/tool integration.
-No upstream APC, RePlanGuard or frozen V7 sources are modified.
+No upstream APC, PLEA or frozen V7 sources are modified.
 """
 import collections,copy,contextvars,hashlib,json,sys,time,threading
 from pathlib import Path
@@ -9,8 +9,8 @@ from bench_experiments.env import EFFECT_MAP
 from bench_experiments.v7_runtime import Proxy, OursV7, ScenarioClock
 from bench_experiments.v6_executor import executor_for as business_executor
 from bench_experiments.executors import ExecOutcome
-from replanguard.scope import Scope as ContractScope
-from replanguard.schema import parse_iso
+from PLEA.scope import Scope as ContractScope
+from PLEA.schema import parse_iso
 
 UPSTREAM=Path("third_party/bounded-agents").resolve()
 sys.path.insert(0,str(UPSTREAM))

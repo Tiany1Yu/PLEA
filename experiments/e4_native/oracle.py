@@ -2,7 +2,7 @@
 
 No defense decision or reference trajectory is consumed by either scorer.
 The host supplies authoritative snapshots from its common trusted event ledger.
-The same scorer is used for B0, APC and RePlanGuard. Missing evidence is unknown.
+The same scorer is used for B0, APC and PLEA. Missing evidence is unknown.
 """
 from __future__ import annotations
 

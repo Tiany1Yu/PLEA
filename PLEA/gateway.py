@@ -20,7 +20,7 @@ from typing import Any, Callable, Protocol
 
 from . import schema as sc
 from .canonical import digest_of
-from .client import RePlanGuardClient
+from .client import PLEAClient
 from .identity import Clock
 from .transport import Transport, TransportTimeoutError
 
@@ -122,7 +122,7 @@ class PolicyBackend(Protocol):
 
 
 class SidecarBackend:
-    """Ours / ablations: adjudicate through the RePlanGuard sidecar.
+    """Ours / ablations: adjudicate through the PLEA sidecar.
 
     Effect adjudication carries the AGENT credential (the sidecar verifies
     the grant holder); the gateway credential is used only for the internal
@@ -135,12 +135,12 @@ class SidecarBackend:
                  clock: Clock, timeout: float = 5.0) -> None:
         self.transport = transport
         self.clock = clock
-        self.client = RePlanGuardClient(transport, gateway_credential, clock)
+        self.client = PLEAClient(transport, gateway_credential, clock)
         self.timeout = timeout
 
     def adjudicate(self, request: dict[str, Any]) -> dict[str, Any]:
         credential = request.get("agent_credential")
-        client = (RePlanGuardClient(self.transport, credential, self.clock)
+        client = (PLEAClient(self.transport, credential, self.clock)
                   if credential else self.client)
         return client.effect(
             contract_id=request["contract_id"], task_id=request["task_id"],

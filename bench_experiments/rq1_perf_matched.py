@@ -6,10 +6,10 @@ import argparse, json, os, platform, secrets, statistics, tempfile, threading, t
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
-import replanguard as r
-from replanguard import schema as sc
-from replanguard.nlip import decode_message,encode_decision,SDK_AVAILABLE
-from replanguard.scope import Scope
+import PLEA as r
+from PLEA import schema as sc
+from PLEA.nlip import decode_message,encode_decision,SDK_AVAILABLE
+from PLEA.scope import Scope
 from .rq1 import dump,source_hashes
 from .rq1_perf import stats
 
@@ -54,7 +54,7 @@ def trial(group,mode,c,count,warmup,repeat):
             if mode=="http":server=r.HttpSidecarServer(endpoint).start();trans=r.HttpTransport(server.url,timeout=20)
             else:trans=r.InProcessTransport(endpoint)
             def client(name,role):
-                return r.RePlanGuardClient(trans,auth.issue_credential(name,role),clock,default_task_id=tid)
+                return r.PLEAClient(trans,auth.issue_credential(name,role),clock,default_task_id=tid)
             grant="perf-grant"
             if core:
                 p=client("principal-perf","principal")

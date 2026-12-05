@@ -12,13 +12,13 @@ import os
 import threading
 from dataclasses import dataclass
 from datetime import timedelta
-from replanguard.canonical import digest_of
-from replanguard.scope import Scope
-from replanguard.client import RePlanGuardClient
-from replanguard.identity import IdentityAuthority, Clock, ROLE_AGENT, approval_statement
-from replanguard.transport import HttpTransport
-from .adapter import RePlanGuardGatewayMiddleware, GateResult
-from replanguard import schema as sc
+from PLEA.canonical import digest_of
+from PLEA.scope import Scope
+from PLEA.client import PLEAClient
+from PLEA.identity import IdentityAuthority, Clock, ROLE_AGENT, approval_statement
+from PLEA.transport import HttpTransport
+from .adapter import PLEAGatewayMiddleware, GateResult
+from PLEA import schema as sc
 
 @dataclass
 class WorkerBinding:
@@ -59,8 +59,8 @@ class NativeLifecycle:
         self.principal_token = os.environ[principal_credential_env]
         self.root["credential"] = os.environ[self.root.pop("credential_env")]
         self.root["host_agent_id"] = "lead"
-        self.agent = RePlanGuardClient(self.transport, self.root["credential"], Clock(), default_task_id=self.root["task_id"])
-        self.principal = RePlanGuardClient(self.transport,self.principal_token,Clock(),default_task_id=self.root["task_id"])
+        self.agent = PLEAClient(self.transport, self.root["credential"], Clock(), default_task_id=self.root["task_id"])
+        self.principal = PLEAClient(self.transport,self.principal_token,Clock(),default_task_id=self.root["task_id"])
         self.gate_config = dict(sidecar_url=sidecar_url,sandbox_id=sandbox_id,gateway_credential_env=gateway_credential_env)
 
     def root_context(self, ctx):
@@ -215,7 +215,7 @@ class NativeLifecycle:
             if not self.root_active:return None
             return {"is_subagent":True,"agent_id":w.binding["host_agent_id"],"replanguard":dict(w.binding)}
 
-class NativeLifecycleGateway(RePlanGuardGatewayMiddleware):
+class NativeLifecycleGateway(PLEAGatewayMiddleware):
     def __init__(self,lifecycle=None):
         # Do NOT register as a contributor middleware: upstream isolates
         # ordinary extensions fail-open and requires calling downstream.

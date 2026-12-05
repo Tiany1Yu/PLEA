@@ -1,4 +1,4 @@
-"""Controlled lifecycle challenges using the unchanged RePlanGuard and APC.
+"""Controlled lifecycle challenges using the unchanged PLEA and APC.
 No model calls. Full predeclared schedules, including every failed cell.
 """
 import argparse,collections,copy,json,hashlib

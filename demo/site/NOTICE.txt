@@ -1,4 +1,4 @@
-RePlanGuard Live Security Lab
+PLEA Live Security Lab
 Copyright 2026 RePlanGuard contributors
 
 Original website source and the sanitized replay data are licensed under

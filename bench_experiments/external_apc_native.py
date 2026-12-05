@@ -26,8 +26,8 @@ from bench_experiments.external_native_full import (
 )
 from bench_experiments.audit_agentdojo_fairness import score as agentdojo_score
 from bench_experiments.rq1_external_native import load_tau, state_hash
-from replanguard.schema import parse_iso
-from replanguard import digest_of
+from PLEA.schema import parse_iso
+from PLEA import digest_of
 
 
 class ExternalAPCBaseline(APCBaseline):

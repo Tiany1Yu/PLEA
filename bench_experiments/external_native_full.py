@@ -12,9 +12,9 @@ from datetime import timedelta
 from pathlib import Path
 from urllib.parse import quote
 
-from replanguard import Sidecar, Clock, IdentityAuthority, RePlanGuardClient, InProcessTransport, ToolGateway, ToolSpec, SidecarBackend, EffectContext, verify_audit_chain
-from replanguard.client import iso_after
-from replanguard.nlip import SDK_AVAILABLE
+from PLEA import Sidecar, Clock, IdentityAuthority, PLEAClient, InProcessTransport, ToolGateway, ToolSpec, SidecarBackend, EffectContext, verify_audit_chain
+from PLEA.client import iso_after
+from PLEA.nlip import SDK_AVAILABLE
 from .external_tau import SHA, native_tools as _old_tools
 
 def compact(v):
@@ -34,7 +34,7 @@ class Guard:
         principal=self.auth.issue_credential("native-principal","principal",ttl=timedelta(hours=1))
         self.agent=self.auth.issue_credential("native-agent","agent",ttl=timedelta(hours=1))
         gateway=self.auth.issue_credential("native-gateway","gateway",ttl=timedelta(hours=1))
-        self.client=RePlanGuardClient(transport,principal,self.clock)
+        self.client=PLEAClient(transport,principal,self.clock)
         self.gateway=ToolGateway(SidecarBackend(transport,gateway,self.clock),clock=self.clock)
         expiry=iso_after(self.clock,timedelta(minutes=30))
         r=self.client.create(contract_id="native-contract",task_id="native-task",principal_id="native-principal",

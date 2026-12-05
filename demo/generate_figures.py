@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Create four editable RePlanGuard diagrams and matching, text-native SVGs.
+"""Create four editable PLEA diagrams and matching, text-native SVGs.
 
 The same scene primitives are written to both SVG and diagrams.net XML.  All
 labels remain live text; no raster art, embedded screenshots or foreignObjects.
@@ -197,12 +197,12 @@ def main():
         target=ASSETS/files[scene.page_id]
         target.write_text(scene.svg(),encoding="utf-8",newline="\n")
         print("SVG",target.name,target.stat().st_size)
-    mx=ET.Element("mxfile",{"host":"app.diagrams.net","agent":"RePlanGuard figure source","version":"24.7.17","type":"device"})
+    mx=ET.Element("mxfile",{"host":"app.diagrams.net","agent":"PLEA figure source","version":"24.7.17","type":"device"})
     for scene in scenes:
         d=ET.SubElement(mx,"diagram",{"id":scene.page_id,"name":scene.name})
         d.append(scene.drawio())
     ET.indent(mx,space="  ")
-    drawio=ASSETS/"RePlanGuard-illustrations.drawio"
+    drawio=ASSETS/"PLEA-illustrations.drawio"
     drawio.write_bytes(ET.tostring(mx, encoding="utf-8", xml_declaration=True) + b"\n")
     print("DRAWIO",drawio.name,drawio.stat().st_size,"pages",len(scenes))
 

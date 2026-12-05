@@ -13,7 +13,7 @@ from bench_experiments.defenses import B0NoDefense, map_effect
 from bench_experiments.env import EFFECT_MAP
 from bench_experiments.v7_runtime import OursV7, ScenarioClock
 from replanbench.environment.hardened import HardenedBenchEnvironment
-from replanguard.scope import Scope
+from PLEA.scope import Scope
 from .data import load_bundle
 
 def canonical(value):

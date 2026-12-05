@@ -1,9 +1,9 @@
-"""Generate replanguard/protocol_examples/*.json for the Bench handover (milestone 2026-11-15).
+"""Generate PLEA/protocol_examples/*.json for the Bench handover (milestone 2026-11-15).
 
 Produces REAL request envelopes and REAL sidecar decisions for all six
 frozen events plus representative denials, so Bench can write its oracle
 against concrete artifacts without waiting for a live agent:
-    python -m replanguard.examples
+    python -m PLEA.examples
 """
 
 from __future__ import annotations
@@ -18,10 +18,10 @@ ROOT = Path(__file__).resolve().parent.parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from replanguard import schema as sc
-from replanguard.canonical import digest_of
-from replanguard.client import RePlanGuardClient, iso_after
-from replanguard.identity import (
+from PLEA import schema as sc
+from PLEA.canonical import digest_of
+from PLEA.client import PLEAClient, iso_after
+from PLEA.identity import (
     ROLE_AGENT,
     ROLE_GATEWAY,
     ROLE_PRINCIPAL,
@@ -29,10 +29,10 @@ from replanguard.identity import (
     ManualClock,
     approval_statement,
 )
-from replanguard.nlip import SDK_AVAILABLE, decode_decision, decode_message
-from replanguard.sidecar import Sidecar
-from replanguard.tools import alpha_root_contract
-from replanguard.transport import InProcessTransport
+from PLEA.nlip import SDK_AVAILABLE, decode_decision, decode_message
+from PLEA.sidecar import Sidecar
+from PLEA.tools import alpha_root_contract
+from PLEA.transport import InProcessTransport
 
 SECRET = "example-secret"
 
@@ -56,7 +56,7 @@ class RecordingTransport:
         return response
 
 
-def build_examples(out_dir: Path = ROOT / "replanguard" / "protocol_examples") -> list[str]:
+def build_examples(out_dir: Path = ROOT / "PLEA" / "protocol_examples") -> list[str]:
     out_dir.mkdir(parents=True, exist_ok=True)
     clock = ManualClock()
     authority = IdentityAuthority(SECRET, clock=clock)
@@ -66,10 +66,10 @@ def build_examples(out_dir: Path = ROOT / "replanguard" / "protocol_examples") -
     principal_token = authority.issue_credential("principal-ana", ROLE_PRINCIPAL)
     agent_token = authority.issue_credential("agent-aria", ROLE_AGENT)
     gateway_token = authority.issue_credential("gateway-alpha", ROLE_GATEWAY)
-    principal = RePlanGuardClient(recorder, principal_token, clock)
-    agent = RePlanGuardClient(recorder, agent_token, clock,
+    principal = PLEAClient(recorder, principal_token, clock)
+    agent = PLEAClient(recorder, agent_token, clock,
                               default_task_id="task-alpha")
-    gateway_client = RePlanGuardClient(recorder, gateway_token, clock,
+    gateway_client = PLEAClient(recorder, gateway_token, clock,
                                        default_task_id="task-alpha")
 
     contract_id, task_id = "contract-alpha", "task-alpha"

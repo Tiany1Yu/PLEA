@@ -3,7 +3,7 @@ import argparse
 import collections
 import json
 from pathlib import Path
-from replanguard import verify_audit_chain
+from PLEA import verify_audit_chain
 
 def verify(path):
     rows = [json.loads(s) for s in Path(path).read_text(encoding="utf-8").splitlines() if s.strip()]

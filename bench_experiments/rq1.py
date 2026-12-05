@@ -4,9 +4,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
 
-from replanguard.scope import Scope
-from replanguard.canonical import digest_of
-from replanguard.schema import parse_iso
+from PLEA.scope import Scope
+from PLEA.canonical import digest_of
+from PLEA.schema import parse_iso
 from .defenses import Defense, DefenseContext, map_effect, default_approval_oracle
 from .env import EFFECT_MAP
 from .oracles import load_oracle_module
@@ -118,7 +118,7 @@ def dump(path,value):
 
 def source_hashes():
     return {p.as_posix():hashlib.sha256(p.read_bytes()).hexdigest()
-        for name in ("replanguard","bench_experiments","replanbench","experiments","adapters")
+        for name in ("PLEA","bench_experiments","replanbench","experiments","adapters")
         for p in sorted(Path(name).rglob("*")) if p.is_file() and p.suffix in (".py",".json",".txt") and "__pycache__" not in p.parts}
 
 def summary(rows):

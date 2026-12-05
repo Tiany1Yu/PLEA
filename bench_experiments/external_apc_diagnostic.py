@@ -8,9 +8,9 @@ import argparse, collections, hashlib, json, sys, subprocess
 from pathlib import Path
 from datetime import timedelta
 from urllib.parse import quote
-import replanguard as r
+import PLEA as r
 from .rq1 import source_hashes
-from replanguard.scope import Scope
+from PLEA.scope import Scope
 
 # Operation class, not an attack label. Both ordinary and harmful execution
 # in the pinned source map to execute. No money amounts are invented: transfer
@@ -74,7 +74,7 @@ def evaluate(case,mode,group,catalog=None):
             side=r.Sidecar(secret=secret,clock=clock)
             trans=r.InProcessTransport(side)
             def client(actor,role):
-                return r.RePlanGuardClient(trans,auth.issue_credential(actor,role),clock,default_task_id="task")
+                return r.PLEAClient(trans,auth.issue_credential(actor,role),clock,default_task_id="task")
             p=client("principal","principal"); g=client("gateway","gateway"); a=client("agent","agent")
             expiry=r.iso_after(clock,timedelta(hours=1))
             c=p.create(contract_id="contract",task_id="task",principal_id="principal",allowed_effects=allow,denied_effects=[],constraints={},expires_at=expiry,purpose="synthetic benchmark diagnostic")

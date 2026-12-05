@@ -94,7 +94,7 @@
     byId("scale-mid").textContent = String(vm.events[Math.floor((vm.count - 1) / 2)].seq);
     byId("scale-last").textContent = String(vm.events[vm.count - 1].seq);
     byId("download").href = vm.downloadUrl;
-    document.title = vm.name + " · Replay · RePlanGuard";
+    document.title = vm.name + " · Replay · PLEA";
     fields("final-states", vm.finalStates.map(s => [s.name, [s.label, s.status].filter(Boolean).join(" · ")]));
     byId("summary").textContent = vm.summary;
     const buttons = vm.stages.map(stage => {

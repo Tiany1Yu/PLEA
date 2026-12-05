@@ -6,7 +6,7 @@ def home_scene(Scene):
     orange = "#FF7900"
     cream = "#FFF6E0"
     font = "Arial"
-    scene = Scene("home", "PCAC mechanisms and shared authorization state", 1000, 556)
+    scene = Scene("home", "PLEA mechanisms and shared authorization state", 1000, 556)
     scene.rect(0, 0, 1000, 556, fill="#FFFFFF")
 
     # Three nested scopes show the grant retained after rebinding.

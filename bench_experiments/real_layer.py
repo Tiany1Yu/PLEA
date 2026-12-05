@@ -13,10 +13,10 @@ import uuid
 from datetime import timedelta, timezone
 from pathlib import Path
 
-import replanguard as real
-from replanguard.nlip import SDK_AVAILABLE
-from replanguard.canonical import digest_of
-from replanguard.scope import Scope
+import PLEA as real
+from PLEA.nlip import SDK_AVAILABLE
+from PLEA.canonical import digest_of
+from PLEA.scope import Scope
 from .defenses import Defense, AuthzOutcome, map_effect, default_approval_oracle
 from .env import EFFECT_MAP
 
@@ -34,7 +34,7 @@ class LayerWorker:
     def __init__(self, clock, secret, ablation=None):
         if not SDK_AVAILABLE:
             raise RuntimeError("Install nlip_sdk before integrated evaluation")
-        self.tmp = tempfile.TemporaryDirectory(prefix="replanguard-run-")
+        self.tmp = tempfile.TemporaryDirectory(prefix="plea-run-")
         self.clock = clock
         self.proc = subprocess.Popen(
             [sys.executable, "-B", "-m", "bench_experiments.layer_service"],
@@ -160,7 +160,7 @@ class OursRealRePlanGuard(Defense):
     def _token(self, subject, role):
         return self.authority.issue_credential(subject,role,ttl=timedelta(hours=4))
     def _client(self, tok):
-        return real.RePlanGuardClient(self.transport,tok,self.clock,
+        return real.PLEAClient(self.transport,tok,self.clock,
             trace_id=self._ctx.instance["case_id"],default_task_id=self.tid)
     @staticmethod
     def _require(d, what):

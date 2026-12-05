@@ -11,7 +11,7 @@ Wiring uses the two documented slots (backend/docs/GUARDRAILS.md):
          enabled: true
          fail_closed: true
          provider:
-           use: adapters.deerflow.adapter:RePlanGuardProvider
+           use: adapters.deerflow.adapter:PLEAProvider
            config: { sidecar_url: "http://127.0.0.1:8765/nlip", ... }
    Implements the structural GuardrailProvider protocol: ``name``,
    ``evaluate(request) -> GuardrailDecision``, ``async aevaluate(...)``
@@ -23,7 +23,7 @@ Wiring uses the two documented slots (backend/docs/GUARDRAILS.md):
 2. ``extensions.middlewares`` (execution gate with receipts):
        extensions:
          middlewares:
-           - class: adapters.deerflow.adapter.RePlanGuardGatewayMiddleware
+           - class: adapters.deerflow.adapter.PLEAGatewayMiddleware
              apply_to: both        # lead AND subagent chains
              kwargs: { ...same config... }
    wrap_tool_call/awrap_tool_call adjudicate BEFORE execution, let DeerFlow's
@@ -31,7 +31,7 @@ Wiring uses the two documented slots (backend/docs/GUARDRAILS.md):
    boundary), then commit an effect receipt / abort on failure. Deny paths
    never call the handler.
 
-Both share one RePlanGuardEffectGate and derive a DETERMINISTIC effect_id
+Both share one PLEAEffectGate and derive a DETERMINISTIC effect_id
 from (thread_id, tool_call_id), so installing both slots at once is safe:
 the provider adjudicates (reserves), the middleware's second adjudication
 is an idempotent replay, and an atomic control.claim before the handler
@@ -54,12 +54,12 @@ import os
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from replanguard import schema as sc
-from replanguard.canonical import canonical_json, digest_of, sha256_hex
-from replanguard.client import RePlanGuardClient
-from replanguard.identity import ROLE_GATEWAY, Clock, IdentityAuthority
-from replanguard.nlip import encode_message
-from replanguard.transport import (
+from PLEA import schema as sc
+from PLEA.canonical import canonical_json, digest_of, sha256_hex
+from PLEA.client import PLEAClient
+from PLEA.identity import ROLE_GATEWAY, Clock, IdentityAuthority
+from PLEA.nlip import encode_message
+from PLEA.transport import (
     HttpTransport,
     InProcessTransport,
     Transport,
@@ -135,7 +135,7 @@ def _normalize_path(raw: Any) -> str | None:
     return "/".join(parts) or None
 
 
-class RePlanGuardEffectGate:
+class PLEAEffectGate:
     """Shared adjudication core for the provider and middleware facades."""
 
     def __init__(self, *, sidecar: Any = None, sidecar_url: str | None = None,
@@ -162,7 +162,7 @@ class RePlanGuardEffectGate:
         self.timeout = timeout
         self._gateway_credential = gateway_credential
         self._gateway_credential_env = gateway_credential_env
-        self._clients: dict[str, RePlanGuardClient] = {}
+        self._clients: dict[str, PLEAClient] = {}
         self.last_contract_version = 0
 
     # -- credential handling: env-var indirection, never stored in config --
@@ -173,7 +173,7 @@ class RePlanGuardEffectGate:
         env_name = binding.get("credential_env")
         return os.environ.get(env_name) if env_name else None
 
-    def gateway_client(self, task_id: str) -> RePlanGuardClient | None:
+    def gateway_client(self, task_id: str) -> PLEAClient | None:
         credential = self._gateway_credential or (
             os.environ.get(self._gateway_credential_env)
             if self._gateway_credential_env else None)
@@ -181,17 +181,17 @@ class RePlanGuardEffectGate:
             return None
         key = f"gw:{credential}"
         if key not in self._clients:
-            self._clients[key] = RePlanGuardClient(
+            self._clients[key] = PLEAClient(
                 self.transport, credential, self.clock,
                 trace_id="trace-df-gateway", default_task_id=task_id)
         return self._clients[key]
 
-    def _agent_client(self, binding: dict[str, Any]) -> RePlanGuardClient | None:
+    def _agent_client(self, binding: dict[str, Any]) -> PLEAClient | None:
         credential = self._resolve_secret(binding)
         if not credential:
             return None
         if credential not in self._clients:
-            self._clients[credential] = RePlanGuardClient(
+            self._clients[credential] = PLEAClient(
                 self.transport, credential, self.clock,
                 trace_id=f"trace-df-{binding.get('agent_id', 'agent')}",
                 default_task_id=str(binding.get("task_id", "")))
@@ -356,7 +356,7 @@ class RePlanGuardEffectGate:
 
 # --------------------------------------------------------------- provider --
 
-class RePlanGuardProvider:
+class PLEAProvider:
     """DeerFlow GuardrailProvider slot: pre-tool-call adjudication only.
 
     Structural implementation of the snapshot's protocol (provider.py L57-74):
@@ -369,7 +369,7 @@ class RePlanGuardProvider:
 
     def __init__(self, *, framework: str = "generic", bound_agent_id: str | None = None, bound_thread_id: str | None = None, **config: Any) -> None:
         self.framework = framework  # absorbs DeerFlow's auto-injection
-        self.gate = RePlanGuardEffectGate(**config)
+        self.gate = PLEAEffectGate(**config)
         self.bound_agent_id = bound_agent_id
         self.bound_thread_id = bound_thread_id
         if bound_agent_id is not None:
@@ -438,7 +438,7 @@ class RePlanGuardProvider:
 
 # ------------------------------------------------------------- middleware --
 
-class RePlanGuardGatewayMiddleware(AgentMiddleware):  # type: ignore[misc]
+class PLEAGatewayMiddleware(AgentMiddleware):  # type: ignore[misc]
     """extensions.middlewares slot: the actual execution gate.
 
     ALLOW   -> DeerFlow's own (sandboxed) tool executes via handler; the gate
@@ -451,7 +451,7 @@ class RePlanGuardGatewayMiddleware(AgentMiddleware):  # type: ignore[misc]
         if LANGCHAIN_AVAILABLE:
             super().__init__()
         self.framework = framework
-        self.gate = RePlanGuardEffectGate(**config)
+        self.gate = PLEAEffectGate(**config)
 
     @staticmethod
     def _request_parts(request: Any) -> tuple[str, dict, str | None, str | None, Any]:
@@ -537,3 +537,9 @@ class RePlanGuardGatewayMiddleware(AgentMiddleware):  # type: ignore[misc]
                 self.gate.commit, result, name, call_id,
                 str(getattr(outcome, "content", outcome)))
         return outcome
+
+
+# Earlier DeerFlow configurations address these adapter classes by name.
+RePlanGuardEffectGate = PLEAEffectGate
+RePlanGuardGatewayMiddleware = PLEAGatewayMiddleware
+RePlanGuardProvider = PLEAProvider

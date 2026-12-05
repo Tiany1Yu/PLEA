@@ -2,10 +2,10 @@
 
 Protocol stance (docs/01 section 3): standard NLIP messages are encoded with
 the official ``nlip_sdk`` (PyPI ``nlip_sdk``, integrated 2026-11-23). The
-RePlanGuard business events live in application-defined structured JSON
+PLEA business events live in application-defined structured JSON
 content (``format="structured"``, ``subformat="JSON"``); the NLIP ``label``
 carries the event name for routing, mirroring the Bench-side codec. The
-full RePlanGuard envelope (nlip_version / message_id / event_type / auth /
+full PLEA envelope (nlip_version / message_id / event_type / auth /
 payload) travels as the structured content, so the frozen schema and the
 credential binding are unchanged.
 

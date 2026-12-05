@@ -2,8 +2,8 @@
 import json
 import sys
 from datetime import datetime
-from replanguard import Sidecar, ManualClock, HttpSidecarServer, DefenseFlags
-from replanguard.nlip import SDK_AVAILABLE
+from PLEA import Sidecar, ManualClock, HttpSidecarServer, DefenseFlags
+from PLEA.nlip import SDK_AVAILABLE
 
 def main():
     config = json.loads(sys.stdin.readline())

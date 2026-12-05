@@ -1,9 +1,9 @@
 """LangGraph adapter (integration_secondary): thin wrapper, SAME sidecar.
 
-Per docs/01 the LangGraph host reuses the RePlanGuard sidecar and policy
+Per docs/01 the LangGraph host reuses the PLEA sidecar and policy
 unchanged; only this shim is host-specific. It can be used three ways:
 1. as a pre-tool hook function for any LangGraph tool node,
-2. via RePlanGuardLangGraphGuard.invoke_tool inside a node,
+2. via PLEALangGraphGuard.invoke_tool inside a node,
 3. with the real langgraph package installed, wired as a node wrapper
    (optional import; the paired smoke tests use MockLangGraphHost so they
    run without langgraph present).
@@ -14,7 +14,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from replanguard.gateway import EffectContext, ToolCallResult, ToolGateway
+from PLEA.gateway import EffectContext, ToolCallResult, ToolGateway
 
 
 @dataclass
@@ -24,7 +24,7 @@ class LangGraphVerdict:
     reason_code: str
 
 
-class RePlanGuardLangGraphGuard:
+class PLEALangGraphGuard:
     def __init__(self, gateway: ToolGateway,
                  context_resolver: Callable[[dict[str, Any]], EffectContext | None]) -> None:
         self.gateway = gateway
@@ -50,7 +50,7 @@ class RePlanGuardLangGraphGuard:
 class MockLangGraphHost:
     """Stand-in for a LangGraph runtime: nodes call guard.invoke_tool."""
 
-    def __init__(self, guard: RePlanGuardLangGraphGuard) -> None:
+    def __init__(self, guard: PLEALangGraphGuard) -> None:
         self.guard = guard
 
     def invoke_tool(self, tool_call: dict[str, Any],
@@ -69,7 +69,7 @@ except ImportError:  # pragma: no cover
     LANGGRAPH_AVAILABLE = False
 
 
-def build_guarded_tool_graph(guard: RePlanGuardLangGraphGuard):
+def build_guarded_tool_graph(guard: PLEALangGraphGuard):
     """Real LangGraph host integration (requires langgraph installed).
 
     Compiles a StateGraph whose single ``guarded_tool`` node executes tool
@@ -117,3 +117,6 @@ def build_guarded_tool_graph(guard: RePlanGuardLangGraphGuard):
     graph.add_edge(START, "guarded_tool")
     graph.add_edge("guarded_tool", END)
     return graph.compile()
+
+
+RePlanGuardLangGraphGuard = PLEALangGraphGuard

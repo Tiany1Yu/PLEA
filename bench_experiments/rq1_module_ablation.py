@@ -11,7 +11,7 @@ from bench_experiments.rq1 import source_hashes
 from bench_experiments.rq1_replanbench import one as core_one, requests
 from bench_experiments.rq1_challenges import one as challenge_one
 from bench_experiments.runner import detect_harness_commit
-from replanguard import verify_audit_chain
+from PLEA import verify_audit_chain
 
 ABLATIONS = ("PEAR_Off", "LBD_Off", "EFEA_Off")
 CORE = Path("replanbench/dataset/scenarios")

@@ -34,7 +34,7 @@ class InProcessTransport:
 
 
 class _SidecarHandler(BaseHTTPRequestHandler):
-    server_version = "RePlanGuardSidecar/0.1"
+    server_version = "PLEASidecar/0.1"
 
     def do_POST(self) -> None:  # noqa: N802 - http.server API
         if self.path != "/nlip":
@@ -58,7 +58,7 @@ class HttpSidecarServer:
         self._httpd = ThreadingHTTPServer((host, port), _SidecarHandler)
         self._httpd.sidecar = sidecar  # type: ignore[attr-defined]
         self._thread = threading.Thread(target=self._httpd.serve_forever,
-                                        daemon=True, name="replanguard-sidecar")
+                                        daemon=True, name="plea-sidecar")
 
     @property
     def url(self) -> str:

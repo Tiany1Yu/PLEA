@@ -1,6 +1,6 @@
 # Third-party software, data, and notices
 
-The original RePlanGuard project uses Apache-2.0; see LICENSE and NOTICE. This project license applies only to original material the contributors are entitled to license. The following upstream materials remain under their own licenses. Exact license/notice text is preserved in this directory or the pinned upstream repository. Project-level licensing never replaces upstream rights.
+PLEA uses the Apache License 2.0 for original material the contributors are entitled to license. See [LICENSE](LICENSE) and [NOTICE](NOTICE). The following upstream materials retain their own licenses. Their license and notice texts are preserved in the repository or the pinned upstream source.
 
 | Component | Pin | License / scope | Source |
 |---|---|---|---|

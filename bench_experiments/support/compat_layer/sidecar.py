@@ -1,4 +1,4 @@
-"""RePlanGuard Sidecar 裁决引擎（事件语义自 D1 冻结，D2 起面向 Store 后端）。
+"""PLEA Sidecar 裁决引擎（事件语义自 D1 冻结，D2 起面向 Store 后端）。
 
 可信边界：只信注册在案的 Principal 密钥（approval_proof=HMAC）、
 Sidecar 自身状态与 Tool Gateway；消息体自报的 principal/agent 身份

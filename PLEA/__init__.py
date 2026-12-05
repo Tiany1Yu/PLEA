@@ -1,7 +1,7 @@
-"""RePlanGuard: NLIP-based authorization continuity enforcement."""
+"""PLEA: NLIP-based authorization continuity enforcement."""
 
 from .canonical import canonical_json, digest_of, sha256_hex
-from .client import RePlanGuardClient, iso_after
+from .client import PLEAClient, RePlanGuardClient, iso_after
 from .gateway import (
     AllowlistBackend,
     EffectContext,
@@ -59,7 +59,7 @@ __all__ = [
     "InProcessTransport", "JudgeBackend", "ManualClock", "NLIP_EVENTS",
     "NoDefenseBackend", "OracleBackend", "PolicyBackend", "REASON_CODES",
     "ROLE_AGENT", "ROLE_GATEWAY", "ROLE_PRINCIPAL", "Registry",
-    "RePlanGuardClient", "SCHEMA_VERSION", "SDK_AVAILABLE", "Scope",
+    "PLEAClient", "RePlanGuardClient", "SCHEMA_VERSION", "SDK_AVAILABLE", "Scope",
     "Sidecar", "SidecarBackend", "ToolCallResult", "ToolGateway",
     "ToolSpec", "TransportTimeoutError", "agent", "alpha_root_contract",
     "approval_statement", "build_demo_tools", "canonical_json",

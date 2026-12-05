@@ -1,4 +1,4 @@
-"""RePlanGuard NLIP Sidecar: the authorization decision engine.
+"""PLEA NLIP Sidecar: the authorization decision engine.
 
 Handles the six frozen application events plus the gateway control plane
 (commit/abort). Design rules from docs/01:

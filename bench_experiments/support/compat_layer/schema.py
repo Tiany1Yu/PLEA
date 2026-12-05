@@ -1,4 +1,4 @@
-"""RePlanGuard 接口契约（schema v1.0，按交接文档冻结）。
+"""PLEA 接口契约（schema v1.0，按交接文档冻结）。
 
 六个 NLIP 业务事件（应用层 structured JSON payload，非 ECMA-430 内建字段）：
 

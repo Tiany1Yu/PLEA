@@ -1,50 +1,39 @@
 # PLEA
 
-Plan- and Lifecycle-aware Effect Admission · NDSS SafeOSE '27 Hackathon, Area 06.
+**Plan- and Lifecycle-aware Effect Admission** is an authorization layer for agents acting on a user's behalf. A tool request can outlive the plan or delegation that authorized it. PLEA checks the caller's current authority immediately before dispatch, so a retired worker loses access while other agents can finish the task.
 
-**Report authors:** Tianyi Yu, Junxian Zhang, Qingcheng Zhao and Kai Chen (Nanjing University), and Xinfeng Li (The Hong Kong Polytechnic University).
+**[Open the end-to-end demo](https://tiany1yu.github.io/PLEA/)** · [English technical report (PDF)](docs/PLEA-Technical-Report.pdf) · [Evaluation results](results/README.md) · [Reproduction guide](REPRODUCE.md)
 
-PLEA checks whether an agent or its delegated worker still has authority to dispatch a tool call after the plan or worker lifecycle changes. The implementation and recorded runs use the original name RePlanGuard.
+## Follow a delegation through the demo
 
-## Submission materials
+Open **Case runs** and choose **Quality handoff**. A reviewer delegates a check to a verifier, then retires. When the verifier tries to write the quality record, compare the decision under No Defense, APC, and PLEA. The timeline shows the original delegation, the retirement event, the tool request, and the final task outcome.
 
-| Material | Location |
-|---|---|
-| Interactive demo | [Online](https://tiany1yu.github.io/PLEA/) · [Website source and local instructions](demo/README.md) |
-| Fresh runnable demo | `python run.py demo --out runs/demo` |
-| Final results | [E1/E2/E3/performance](results/README.md) |
-| Reproduction | [REPRODUCE.md](REPRODUCE.md) |
-
-The interactive site replays captured deterministic executions; the fresh demo runs the actual benchmark and NLIP layer locally, without a model API.
-
-## Start
-
-Use Python 3.13 and install the recorded dependencies:
-
-```sh
-python -m pip install -r requirements-lock.txt
-python run.py report
-python run.py demo --out runs/demo
-```
-
-Serve the bundled website locally:
+The website replays recorded executions and needs no API key. To serve the same demo locally, run the following command from the repository root and open [localhost:8000](http://127.0.0.1:8000/).
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory demo/site
 ```
 
-Open http://127.0.0.1:8000/. See [the reproduction guide](REPRODUCE.md) for the full experiments.
+## Reproduce the results
 
-## Code layout
+With Python 3.13 in a fresh virtual environment, install the pinned dependencies and compute the metrics from the committed records.
 
-- `replanguard/`, `adapters/`: NLIP authorization layer and host integration.
-- `replanbench/`: final 200-instance benchmark and deterministic oracles.
-- `bench_experiments/`, `experiments/`: actual experiment implementations, including the E3 scheduler.
-- `third_party/`: required upstream baseline sources and licenses.
-- `demo/`, `results/`: runnable examples, recorded replays and evaluation results.
+```sh
+python -m pip install -r requirements-lock.txt
+python run.py report
+```
 
-## Submission
+RePlanBench pairs 100 benign workflows with 100 attack variants. In the controlled evaluation, PLEA completed the legitimate task without a prohibited effect in **100/100** attack workflows. The native-session APC baseline did so in **73/100**. Both completed **100/100** benign workflows. The [reproduction guide](REPRODUCE.md) also covers the module ablations, latency measurements, and separate model-driven DeerFlow evaluation.
 
-This repository provides the implementation, evaluation artifacts and runnable demo for [SafeOSE Area 06](https://safe-ose.github.io/hackathons.html#focus-detail-6). The technical report and author-presented video are separate submission materials.
+## Repository guide
 
-License: Apache-2.0 for original project material; see [third-party notices](THIRD_PARTY_NOTICES.md).
+| Path | Contents |
+| --- | --- |
+| [PLEA/](PLEA/) | Authorization grants, delegation lifecycle, and admission at tool dispatch |
+| [adapters/](adapters/) | Host integration for DeerFlow and LangGraph |
+| [replanbench/](replanbench/) | Workflow pairs and task and safety checks |
+| [experiments/](experiments/) and [bench_experiments/](bench_experiments/) | Experiment runners used by `run.py` |
+| [results/](results/) | Recorded evaluations, metrics, and evidence manifests |
+| [demo/](demo/) | Interactive website, case data, and editable illustrations |
+
+Submitted to [NDSS SafeOSE '27, Area 06 — Single-agent access control and cross-agent privilege delegation](https://safe-ose.github.io/hackathons.html#focus-detail-6). The project uses the [Apache License 2.0](LICENSE). Upstream components have their own [licenses and notices](THIRD_PARTY_NOTICES.md).

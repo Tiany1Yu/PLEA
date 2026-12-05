@@ -9,8 +9,8 @@ from bench_experiments.defenses import map_effect
 from bench_experiments.v6_executor import executor_for as v6_executor
 from bench_experiments.executors import ExecOutcome
 from replanbench.environment.hardened import HardenedBenchEnvironment
-from replanguard.schema import parse_iso
-from replanguard.scope import Scope
+from PLEA.schema import parse_iso
+from PLEA.scope import Scope
 
 START=datetime(2026,11,29,0,0,tzinfo=timezone.utc)
 class ScenarioClock:

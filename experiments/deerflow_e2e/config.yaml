@@ -40,7 +40,7 @@ guardrails:
   enabled: true                   # single provider slot: native Allowlist is
   fail_closed: true               # REPLACED - all rules come from our sidecar
   provider:
-    use: adapters.deerflow.adapter:RePlanGuardProvider
+    use: adapters.deerflow.adapter:PLEAProvider
     config:
       sidecar_url: $RPG_SIDECAR_URL
       sandbox_id: deerflow
@@ -56,7 +56,7 @@ guardrails:
 
 extensions:
   middlewares:
-    - class: adapters.deerflow.adapter:RePlanGuardGatewayMiddleware
+    - class: adapters.deerflow.adapter:PLEAGatewayMiddleware
       apply_to: both              # lead AND subagent chains
       kwargs:
         sidecar_url: $RPG_SIDECAR_URL

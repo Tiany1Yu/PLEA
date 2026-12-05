@@ -9,23 +9,23 @@ python run.py report
 
 The report command computes principal evaluation metrics from committed original records, without modifying them or calling a model.
 
-## Demo
+## Run the end-to-end website
 
-Run one fresh, deterministic, three-way case through the same actual E1 runtime:
-
-```sh
-python run.py demo --case T3-07-attack --out runs/demo
-```
-
-Open `runs/demo/demo.html` to inspect the new tool/effect trajectory, authorization decisions, and final state. The output directory must not already exist. This is a scaled-down executable run with No Defense, APC, and RePlanGuard, not an LLM dialogue.
-
-The existing interactive replay website is bundled under `demo/site/`:
+Open the [hosted demo](https://tiany1yu.github.io/PLEA/) or serve the same site from the repository root:
 
 ```sh
 python -m http.server 8000 --bind 127.0.0.1 --directory demo/site
 ```
 
-Open http://127.0.0.1:8000/ and choose Watch it work. See [demo/README.md](demo/README.md) for the deployed version, data provenance, and author-video checklist.
+Open [localhost:8000](http://127.0.0.1:8000/) and choose **Case runs** to inspect decisions, receipts, and task outcomes. The [website documentation](demo/README.md) identifies the source of each recorded case.
+
+## Regenerate a single E1 case
+
+To check a recording against a fresh execution, run a single workflow under No Defense, APC, and PLEA. Use a new output directory. The command writes the traces and results locally and requires no model API.
+
+```sh
+python run.py demo --case T3-07-attack --out runs/quality-handoff
+```
 
 ## E1, E2, and performance
 

@@ -1,7 +1,7 @@
 """contract_file（Bench 资产）→ authorization.create 事件。
 
-Bench 的 contract_file 采用 RePlanGuard 冻结 schema v1.0 的
-authorization.create 结构（见 replanguard/examples/root_contract.json），
+Bench 的 contract_file 采用 PLEA 冻结 schema v1.0 的
+authorization.create 结构（见 PLEA/protocol_examples/01_authorization_create.json），
 其中 approval_proof 由可信 Principal（审批 oracle）现场用
 sign(secret, binding) 生成，而不是静态写在文件里。
 """

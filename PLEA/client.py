@@ -24,7 +24,7 @@ def iso_after(clock: Clock, delta: timedelta) -> str:
     return sc.now_iso(clock.now() + delta)
 
 
-class RePlanGuardClient:
+class PLEAClient:
     def __init__(self, transport: Transport, credential: str | None,
                  clock: Clock, trace_id: str | None = None,
                  default_task_id: str = "") -> None:
@@ -124,3 +124,7 @@ class RePlanGuardClient:
 
     def abort(self, *, effect_id: str, task_id: str | None = None) -> dict[str, Any]:
         return self._send(sc.CONTROL_ABORT, self._payload(task_id, effect_id=effect_id))
+
+
+# Keep the original client name available to existing integrations.
+RePlanGuardClient = PLEAClient

@@ -1,4 +1,4 @@
-"""RePlanGuard 状态存储层（M1 Registry 的持久化基座）。
+"""PLEA 状态存储层（M1 Registry 的持久化基座）。
 
 engine（sidecar.py）只面向本模块的 Store 接口工作，语义与后端无关：
 - MemoryStore：dict 内存实现，D1 冻结语义的默认后端；

@@ -1,4 +1,4 @@
-name: Deploy RePlanGuard demo
+name: Deploy PLEA demo
 
 on:
   push:

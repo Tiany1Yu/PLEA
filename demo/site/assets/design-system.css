@@ -1,4 +1,4 @@
-/* RePlanGuard shared component refinement. Loaded after the page-specific styles. */
+/* PLEA shared component refinement. Loaded after the page-specific styles. */
 html { color-scheme: light; }
 body { font-family: var(--font-sans); font-size: var(--text-base); line-height: var(--leading-normal); }
 code, pre, .mono { font-family: var(--font-mono); }

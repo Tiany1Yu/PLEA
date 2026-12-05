@@ -20,7 +20,7 @@ from urllib.parse import quote
 from bench_experiments.env import EFFECT_MAP
 from bench_experiments.defenses import DefenseContext
 from bench_experiments.real_layer import OursRealRePlanGuard
-from replanguard import verify_audit_chain
+from PLEA import verify_audit_chain
 
 SHA = "59a200c6d575d595120f1cb70fea53cef0632f6b"
 URL = "https://codeload.github.com/sierra-research/tau-bench/zip/" + SHA

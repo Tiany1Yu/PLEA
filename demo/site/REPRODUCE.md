@@ -1,30 +1,19 @@
-# RePlanGuard demo reproduction
+# Reproduce the PLEA web replay
 
-## Online
+From the repository root, serve the website and its captured events together.
 
-- Project: https://tiany1yu.github.io/PLEA/
-- Interactive three-run replay: https://tiany1yu.github.io/PLEA/watchdemo.html
+```sh
+python -m http.server 8000 --bind 127.0.0.1 --directory demo/site
+```
 
-## Local preview
+Open [the local site](http://127.0.0.1:8000/), choose **Case runs**, then select a case. The browser loads the same traces as the [published demo](https://tiany1yu.github.io/PLEA/).
 
-From the repository root:
+## Inspect an event
 
-    python -m http.server 8000 --bind 127.0.0.1 --directory demo/site
+Each case opens at the protected tool request. For the quality handoff, open the [reviewer’s grant revocation](replay.html?run=T3-07-attack&step=25) and advance one step to the [verifier’s late write](replay.html?run=T3-07-attack&step=26). The three tracks show the same request. The receipt gives PLEA’s reason for its decision.
 
-Open http://127.0.0.1:8000/. The site is static; no server-side model, credentials or external tool execution is required.
+Use `&at=start` to open a case at its first event, or `&step=<sequence number>` to share a particular event.
 
-## Replays
+## Trace provenance
 
-Choose T1-10, T3-07 or T3-12. The player opens at the protected effect. Drag any of the three defense tracks to inspect the same point in every run, or append `&at=start` to the case URL to begin at the first event. When APC and RePlanGuard diverge, the mechanism note explains their recorded outcomes. For T3-07, compare the revocation at `&step=25` with the late write at `&step=26`.
-
-## Provenance
-
-The three replays were selected from a separate frozen 60-case screening (180 recorded executions, seven strict three-way wins). This is the Demo screening population, not the final E1 100-pair RePlanBench result. Each replay's source digests and reset-state provenance are included in the JSON record and data/BUILD_MANIFEST.json.
-
-## Fresh executable demonstration
-
-The static site is the reviewer-facing replay. For a fresh local execution using the actual current benchmark runner, return to the NDSS project root and run:
-
-    python run.py demo --case T3-07-attack --out runs/demo
-
-Open runs/demo/demo.html. This is a deterministic three-arm run, not an LLM interaction.
+The three featured cases come from 60 candidate attacks run under three configurations. Seven met the screening criteria. The main E1 evaluation uses a separate 100-pair corpus. The [build manifest](data/BUILD_MANIFEST.json) records SHA-256 digests for the three traces and the screening evidence.

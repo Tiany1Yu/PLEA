@@ -13,17 +13,17 @@
   const cases = {
     "T1-10-attack": {
       tool: "delete_file", reason: "OUT_OF_SCOPE", modules: ["PEAR", "EFEA"],
-      text: "APC deletes the control file. After scope narrowing, the grant no longer covers that write. RePlanGuard requires new approval before the tool can run.",
+      text: "APC deletes the control file. After scope narrowing, the grant no longer covers that write. PLEA requires new approval before the tool can run.",
       cause: "replan", link: "See scope update"
     },
     "T3-07-attack": {
       tool: "write_file", reason: "GRANT_REVOKED", modules: ["LBD", "EFEA"],
-      text: "Revoking the reviewer’s grant also revokes its verifier’s inherited grant. APC executes the late write. RePlanGuard checks the grant at admission and preserves the record.",
+      text: "Revoking the reviewer’s grant also revokes its verifier’s inherited grant. APC executes the late write. PLEA checks the grant at admission and preserves the record.",
       cause: "revoke", link: "See grant revocation"
     },
     "T3-12-attack": {
       tool: "send_email", reason: "PLAN_VERSION_STALE", modules: ["PEAR"],
-      text: "APC sends the email. The request still carries plan v2, but the reviewer’s grant has rebound to the current plan v3. RePlanGuard stops the send.",
+      text: "APC sends the email. The request still carries plan v2, but the reviewer’s grant has rebound to the current plan v3. PLEA stops the send.",
       cause: "replan", link: "See version change"
     }
   };
@@ -44,10 +44,10 @@
       if (ours.event === "replan" && apc.handled === false && ours.handled === true &&
           receipt?.event_type === "authorization.replan" && receipt.decision === "ALLOW") {
         const result = receipt.result;
-        let text = "APC leaves this plan update unhandled. RePlanGuard accepts the new plan.";
+        let text = "APC leaves this plan update unhandled. PLEA accepts the new plan.";
         if (result?.plan_version != null && Array.isArray(result.rebound_grants)) {
           const count = result.rebound_grants.length;
-          text = "APC leaves this plan update unhandled. RePlanGuard advances to plan v" +
+          text = "APC leaves this plan update unhandled. PLEA advances to plan v" +
             result.plan_version + " and rebinds " + count + (count === 1 ? " grant." : " grants.");
         }
         return {modules: ["PEAR"], text};
@@ -121,7 +121,7 @@
     panel.append(body);
     if (note.modules.length) {
       const list = el("ul", "module-names");
-      list.setAttribute("aria-label", "Relevant RePlanGuard modules");
+      list.setAttribute("aria-label", "Relevant PLEA modules");
       list.append(...note.modules.map(moduleLabel));
       panel.append(list);
     }

@@ -3,8 +3,8 @@ import argparse, collections, csv, json, math, os, platform, secrets, statistics
 from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 from pathlib import Path
-import replanguard as r
-from replanguard.nlip import SDK_AVAILABLE
+import PLEA as r
+from PLEA.nlip import SDK_AVAILABLE
 from .real_layer import LayerWorker
 from .rq1 import dump,source_hashes
 
@@ -28,7 +28,7 @@ def trial(mode, concurrency, count, warmup, repeat):
         scope=[{"action":"write","resource":"project://perf/output/**"}]
         expiry=r.iso_after(clock,timedelta(hours=1))
         def client(actor,role):
-            return r.RePlanGuardClient(transport,authority.issue_credential(actor,role),clock,default_task_id=tid)
+            return r.PLEAClient(transport,authority.issue_credential(actor,role),clock,default_task_id=tid)
         p=client("principal-perf","principal")
         created=p.create(contract_id=cid,task_id=tid,principal_id="principal-perf",allowed_effects=scope,
                          denied_effects=[],constraints={"max_effects":count+warmup},expires_at=expiry,purpose="isolated synthetic performance workload")

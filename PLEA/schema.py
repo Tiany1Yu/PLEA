@@ -1,4 +1,4 @@
-"""Frozen API/schema for RePlanGuard NLIP application payloads.
+"""Frozen API/schema for PLEA NLIP application payloads.
 
 This module is the contract frozen for the Bench handover (milestone
 2026-11-15). Field names, event names, decision values, reason codes and
@@ -356,7 +356,7 @@ def _require(cond: bool, message: str, reason_code: str = CONTRACT_INVALID) -> N
 
 
 def validate_envelope(envelope: Any) -> dict[str, Any]:
-    """Validate the NLIP envelope shape (see replanguard.nlip)."""
+    """Validate the NLIP envelope shape (see PLEA.nlip)."""
     _require(isinstance(envelope, dict), "envelope must be an object")
     for key in ("nlip_version", "message_id", "event_type", "payload"):
         _require(key in envelope, f"envelope missing {key}")

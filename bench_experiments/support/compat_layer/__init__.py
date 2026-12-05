@@ -1,4 +1,4 @@
-"""RePlanGuard：自主重规划下的授权连续性执行层（NLIP Sidecar）。
+"""PLEA：自主重规划下的授权连续性执行层（NLIP Sidecar）。
 
 C2 交付物。协议承载为 ECMA-430 NLIP 标准消息内的结构化 JSON 业务 payload
 （本项目自定义应用层事件，非 NLIP 内建授权字段）。接口契约见 schema.py，

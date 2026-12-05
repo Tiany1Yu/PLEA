@@ -1,4 +1,4 @@
-"""Run the final RePlanGuard experiments or recompute the published tables."""
+"""Run the final PLEA experiments or recompute the published tables."""
 from __future__ import annotations
 import argparse
 import collections
@@ -222,7 +222,7 @@ def main():
             p.add_argument("--deerflow", type=Path, required=True)
             p.add_argument("--host-python", type=Path, required=True)
             p.add_argument("--paid", action="store_true")
-    demo = sub.add_parser("demo", help="Run one fresh three-way offline scenario.")
+    demo = sub.add_parser("demo", help="Regenerate traces for one offline scenario.")
     demo.add_argument("--case", default="T3-07-attack")
     demo.add_argument("--out", type=Path, required=True)
     sub.add_parser("report", help="Recompute paper tables from committed raw records; no API.")

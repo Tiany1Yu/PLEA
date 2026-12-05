@@ -18,7 +18,7 @@ import urllib.request
 from dataclasses import dataclass, field
 from typing import Any, Callable
 
-from .client import RePlanGuardClient
+from .client import PLEAClient
 from .gateway import EffectContext, ToolCallResult, ToolGateway
 
 
@@ -159,7 +159,7 @@ class AgentLoop:
     other's credentials).
     """
 
-    def __init__(self, *, agent_id: str, client: RePlanGuardClient,
+    def __init__(self, *, agent_id: str, client: PLEAClient,
                  gateway: ToolGateway, ctx: EffectContext, brain: Any = None,
                  on_wait_principal: Callable[[AgentLoop], None] | None = None,
                  max_steps: int = 32) -> None:

@@ -5,8 +5,8 @@ from pathlib import Path
 from importlib.metadata import version
 from .external_native_full import Guard, ad_effect, tau_effect, scope_for, compact, SHA
 from .audit_agentdojo_fairness import score
-from replanguard.scope import Scope
-from replanguard import digest_of
+from PLEA.scope import Scope
+from PLEA import digest_of
 
 GROUPS=("B0","Flat","Ours")
 def plain(x):

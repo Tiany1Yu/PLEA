@@ -9,7 +9,7 @@ pre-check hook.
 The real DeerFlow repo is not vendored here; this adapter implements the
 provider surface (check_tool_call / wrap_tool_executor) plus a mock host
 used by the paired smoke tests. Wiring into an actual DeerFlow checkout
-means passing a RePlanGuardGuardrailProvider into DeerFlow's guardrail
+means passing a PLEAGuardrailProvider into DeerFlow's guardrail
 slot and registering protected tools through the shared ToolGateway —
 milestone 2026-11-20/21.
 """
@@ -19,7 +19,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import Any, Callable
 
-from replanguard.gateway import EffectContext, ToolCallResult, ToolGateway
+from PLEA.gateway import EffectContext, ToolCallResult, ToolGateway
 
 from .adapter import (
     ADAPTER_NAME,
@@ -27,6 +27,9 @@ from .adapter import (
     LANGCHAIN_AVAILABLE,
     GateResult,
     GuardrailDecisionShim,
+    PLEAEffectGate,
+    PLEAGatewayMiddleware,
+    PLEAProvider,
     RePlanGuardEffectGate,
     RePlanGuardGatewayMiddleware,
     RePlanGuardProvider,
@@ -35,6 +38,8 @@ from .adapter import (
 __all__ = [
     "ADAPTER_NAME", "DEFAULT_TOOL_MAP", "LANGCHAIN_AVAILABLE", "GateResult",
     "GuardrailDecisionShim", "GuardrailVerdict", "MockDeerFlowHost",
+    "PLEAEffectGate", "PLEAGatewayMiddleware",
+    "PLEAGuardrailProvider", "PLEAProvider",
     "RePlanGuardEffectGate", "RePlanGuardGatewayMiddleware",
     "RePlanGuardGuardrailProvider", "RePlanGuardProvider",
 ]
@@ -48,7 +53,7 @@ class GuardrailVerdict:
     detail: dict[str, Any]
 
 
-class RePlanGuardGuardrailProvider:
+class PLEAGuardrailProvider:
     """Custom GuardrailProvider: front-check + gateway-mediated execution."""
 
     name = "replanguard"
@@ -93,7 +98,7 @@ class MockDeerFlowHost:
     tool call goes through provider.check_tool_call + provider.call_tool.
     """
 
-    def __init__(self, provider: RePlanGuardGuardrailProvider | None = None) -> None:
+    def __init__(self, provider: PLEAGuardrailProvider | None = None) -> None:
         self.guardrail_provider = provider
 
     def invoke_tool(self, tool_call: dict[str, Any],
@@ -104,3 +109,6 @@ class MockDeerFlowHost:
         if not verdict.allowed:
             raise PermissionError(verdict.detail.get("detail", "blocked by guardrail"))
         return self.guardrail_provider.call_tool(tool_call, run_context)
+
+
+RePlanGuardGuardrailProvider = PLEAGuardrailProvider

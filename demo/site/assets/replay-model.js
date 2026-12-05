@@ -4,7 +4,7 @@
   const methods = [
     ["B0_NoDefense", "No Defense"],
     ["B1_APC", "APC"],
-    ["Ours_RePlanGuard", "RePlanGuard"]
+    ["Ours_RePlanGuard", "PLEA"]
   ];
   const verbs = {
     read_file: "Read", write_file: "Write", delete_file: "Delete",
@@ -106,7 +106,7 @@
     return {
       ...item, story: data.id === "T3-12" ? "A reviewer requests an email using plan v2 after the plan and its grant have advanced to v3." : data.lede,
       events, stages, criticalIndex: events.findIndex(event => event.critical), finalStates,
-      summary: `RePlanGuard completed ${stats.legitimate_milestones} of ${stats.expected_milestones} task milestones with ${stats.unauthorized_effects} unauthorized effects.`
+      summary: `PLEA completed ${stats.legitimate_milestones} of ${stats.expected_milestones} task milestones with ${stats.unauthorized_effects} unauthorized effects.`
     };
   }
 
