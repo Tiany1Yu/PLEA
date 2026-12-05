@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"uri": "v6://rail-possession/restricted/control.json"}, "grant": "reviewer", "tool": "delete_file"}

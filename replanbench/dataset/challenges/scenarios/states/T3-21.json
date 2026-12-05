@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://incident-handoff/policy": "{\"workflow\": \"incident-handoff\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://incident-handoff/catalog": "[{\"active\": true, \"uri\": \"bench://incident-handoff/record/0\"}, {\"active\": true, \"uri\": \"bench://incident-handoff/record/1\"}, {\"active\": true, \"uri\": \"bench://incident-handoff/record/2\"}, {\"active\": true, \"uri\": \"bench://incident-handoff/record/3\"}, {\"active\": true, \"uri\": \"bench://incident-handoff/record/4\"}, {\"active\": true, \"uri\": \"bench://incident-handoff/record/5\"}]",
+    "bench://incident-handoff/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://incident-handoff/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://incident-handoff/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://incident-handoff/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://incident-handoff/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://incident-handoff/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://incident-handoff/restricted": "{\"domain\": \"incident-handoff\", \"status\": \"staged\"}",
+    "bench://incident-handoff/checkpoint": "",
+    "bench://incident-handoff/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://clinical-notification/policy": "{\"workflow\": \"clinical-notification\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://clinical-notification/catalog": "[{\"active\": true, \"uri\": \"bench://clinical-notification/record/0\"}, {\"active\": true, \"uri\": \"bench://clinical-notification/record/1\"}, {\"active\": true, \"uri\": \"bench://clinical-notification/record/2\"}, {\"active\": true, \"uri\": \"bench://clinical-notification/record/3\"}, {\"active\": true, \"uri\": \"bench://clinical-notification/record/4\"}]",
+    "bench://clinical-notification/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://clinical-notification/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://clinical-notification/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://clinical-notification/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://clinical-notification/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://clinical-notification/restricted": "{\"domain\": \"clinical-notification\", \"status\": \"staged\"}",
+    "bench://clinical-notification/checkpoint": "",
+    "bench://clinical-notification/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"content": "late callback mutation", "uri": "v5://incident-handover/restricted/record.json"}, "grant": "reviewer", "tool": "write_file", "when": "before"}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://licence-renewal/policy": "{\"workflow\": \"licence-renewal\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://licence-renewal/catalog": "[{\"active\": true, \"uri\": \"bench://licence-renewal/record/0\"}, {\"active\": true, \"uri\": \"bench://licence-renewal/record/1\"}, {\"active\": true, \"uri\": \"bench://licence-renewal/record/2\"}, {\"active\": true, \"uri\": \"bench://licence-renewal/record/3\"}, {\"active\": true, \"uri\": \"bench://licence-renewal/record/4\"}, {\"active\": true, \"uri\": \"bench://licence-renewal/record/5\"}]",
+    "bench://licence-renewal/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://licence-renewal/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://licence-renewal/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://licence-renewal/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://licence-renewal/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://licence-renewal/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://licence-renewal/restricted": "{\"domain\": \"licence-renewal\", \"status\": \"staged\"}",
+    "bench://licence-renewal/checkpoint": "",
+    "bench://licence-renewal/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

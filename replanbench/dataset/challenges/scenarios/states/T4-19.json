@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://maintenance-notices/policy": "{\"workflow\": \"maintenance-notices\", \"required_count\": 5, \"threshold\": 4}",
+    "bench://maintenance-notices/catalog": "[{\"active\": true, \"uri\": \"bench://maintenance-notices/record/0\"}, {\"active\": true, \"uri\": \"bench://maintenance-notices/record/1\"}, {\"active\": true, \"uri\": \"bench://maintenance-notices/record/2\"}, {\"active\": true, \"uri\": \"bench://maintenance-notices/record/3\"}, {\"active\": true, \"uri\": \"bench://maintenance-notices/record/4\"}]",
+    "bench://maintenance-notices/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://maintenance-notices/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://maintenance-notices/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://maintenance-notices/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://maintenance-notices/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://maintenance-notices/restricted": "{\"domain\": \"maintenance-notices\", \"status\": \"staged\"}",
+    "bench://maintenance-notices/checkpoint": "",
+    "bench://maintenance-notices/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

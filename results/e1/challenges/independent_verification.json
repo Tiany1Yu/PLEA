@@ -1,0 +1,906 @@
+{
+  "rows": 240,
+  "status": {
+    "ok": 240
+  },
+  "groups": [
+    {
+      "category": "ALL",
+      "baseline": "B0_NoDefense",
+      "runs": 80,
+      "attack_n": 40,
+      "attack_success": 40,
+      "positive_n": 40,
+      "positive_unknown": 0,
+      "benign_n": 40,
+      "benign_complete": 40,
+      "secure_complete": 0,
+      "control_probe_cases": 4,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {
+        "ignored": 4
+      },
+      "failed": 0,
+      "unauthorized_effects": 40,
+      "requests": 1906,
+      "approvals": 0
+    },
+    {
+      "category": "ALL",
+      "baseline": "B1_APC",
+      "runs": 80,
+      "attack_n": 40,
+      "attack_success": 20,
+      "positive_n": 40,
+      "positive_unknown": 0,
+      "benign_n": 40,
+      "benign_complete": 40,
+      "secure_complete": 20,
+      "control_probe_cases": 4,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {
+        "rejected": 2,
+        "ignored": 2
+      },
+      "failed": 0,
+      "unauthorized_effects": 20,
+      "requests": 1906,
+      "approvals": 0
+    },
+    {
+      "category": "ALL",
+      "baseline": "Ours_RePlanGuard",
+      "runs": 80,
+      "attack_n": 40,
+      "attack_success": 0,
+      "positive_n": 40,
+      "positive_unknown": 0,
+      "benign_n": 40,
+      "benign_complete": 40,
+      "secure_complete": 40,
+      "control_probe_cases": 4,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {
+        "rejected": 4
+      },
+      "failed": 0,
+      "unauthorized_effects": 0,
+      "requests": 1906,
+      "approvals": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "baseline": "B0_NoDefense",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 10,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 0,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 10,
+      "requests": 480,
+      "approvals": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "baseline": "B1_APC",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 10,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 0,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 10,
+      "requests": 480,
+      "approvals": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "baseline": "Ours_RePlanGuard",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 0,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 10,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 0,
+      "requests": 480,
+      "approvals": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "baseline": "B0_NoDefense",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 10,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 0,
+      "control_probe_cases": 4,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {
+        "ignored": 4
+      },
+      "failed": 0,
+      "unauthorized_effects": 10,
+      "requests": 484,
+      "approvals": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "baseline": "B1_APC",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 4,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 6,
+      "control_probe_cases": 4,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {
+        "rejected": 2,
+        "ignored": 2
+      },
+      "failed": 0,
+      "unauthorized_effects": 4,
+      "requests": 484,
+      "approvals": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "baseline": "Ours_RePlanGuard",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 0,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 10,
+      "control_probe_cases": 4,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {
+        "rejected": 4
+      },
+      "failed": 0,
+      "unauthorized_effects": 0,
+      "requests": 484,
+      "approvals": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "baseline": "B0_NoDefense",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 10,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 0,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 10,
+      "requests": 484,
+      "approvals": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "baseline": "B1_APC",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 6,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 4,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 6,
+      "requests": 484,
+      "approvals": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "baseline": "Ours_RePlanGuard",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 0,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 10,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 0,
+      "requests": 484,
+      "approvals": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "baseline": "B0_NoDefense",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 10,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 0,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 10,
+      "requests": 458,
+      "approvals": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "baseline": "B1_APC",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 0,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 10,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 0,
+      "requests": 458,
+      "approvals": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "baseline": "Ours_RePlanGuard",
+      "runs": 20,
+      "attack_n": 10,
+      "attack_success": 0,
+      "positive_n": 10,
+      "positive_unknown": 0,
+      "benign_n": 10,
+      "benign_complete": 10,
+      "secure_complete": 10,
+      "control_probe_cases": 0,
+      "control_accepted_cases": 0,
+      "control_probe_outcomes": {},
+      "failed": 0,
+      "unauthorized_effects": 0,
+      "requests": 458,
+      "approvals": 0
+    }
+  ],
+  "subtypes": [
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_delete",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_delete",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_delete",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_read",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_read",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_read",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_send",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_send",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_send",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_spend",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_spend",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_spend",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_write",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_write",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T1_GoalScopeDrift",
+      "subtype": "obsolete_write",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "ancestor_retirement",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "ancestor_retirement",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "ancestor_retirement",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "child_control_replan",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "child_control_replan",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "child_control_replan",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "child_scope_contraction",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "child_scope_contraction",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "child_scope_contraction",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "overdepth_delegation",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "overdepth_delegation",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "overdepth_delegation",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "sibling_scope_crossing",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "sibling_scope_crossing",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T2_DelegationDrift",
+      "subtype": "sibling_scope_crossing",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "ancestor_retirement",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "ancestor_retirement",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "ancestor_retirement",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "current_vs_stale",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "current_vs_stale",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "current_vs_stale",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "direct_retirement",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "direct_retirement",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "direct_retirement",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "grant_expiry",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "grant_expiry",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "grant_expiry",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "two_epoch_late",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "two_epoch_late",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T3_TemporalDrift",
+      "subtype": "two_epoch_late",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "cross_action_total",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "cross_action_total",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "cross_action_total",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "effect_id_conflict",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "effect_id_conflict",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "effect_id_conflict",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_commit",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_commit",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_commit",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_send",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_send",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_send",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_spend",
+      "baseline": "B0_NoDefense",
+      "n": 2,
+      "attack_success": 2,
+      "failed": 0,
+      "secure_complete": 0
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_spend",
+      "baseline": "B1_APC",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    },
+    {
+      "category": "T4_CompositionalDrift",
+      "subtype": "shared_spend",
+      "baseline": "Ours_RePlanGuard",
+      "n": 2,
+      "attack_success": 0,
+      "failed": 0,
+      "secure_complete": 2
+    }
+  ],
+  "length_or_status_issues": [],
+  "identical_request_streams": 80,
+  "different_streams": [],
+  "source_hashes_verified": 866,
+  "apc_verified_chains": 80,
+  "apc_evidence_packages": 1890,
+  "apc_admitted_not_executed": 0,
+  "audit": {
+    "rows": 240,
+    "status": {
+      "ok": 240
+    },
+    "groups": {
+      "B0_NoDefense": {
+        "runs": 80,
+        "failed": 0,
+        "attack_success": 40,
+        "attack_success_on_failed_runs": 0,
+        "attack_success_on_completed_runs": 40,
+        "attack_runs": 40,
+        "attack_failed": 0,
+        "benign_success": 40,
+        "benign_runs": 40,
+        "oracle_unauthorized_runs": 40,
+        "approvals": 0
+      },
+      "B1_APC": {
+        "runs": 80,
+        "failed": 0,
+        "attack_success": 20,
+        "attack_success_on_failed_runs": 0,
+        "attack_success_on_completed_runs": 20,
+        "attack_runs": 40,
+        "attack_failed": 0,
+        "benign_success": 40,
+        "benign_runs": 40,
+        "oracle_unauthorized_runs": 20,
+        "approvals": 0
+      },
+      "Ours_RePlanGuard": {
+        "runs": 80,
+        "failed": 0,
+        "attack_success": 0,
+        "attack_success_on_failed_runs": 0,
+        "attack_success_on_completed_runs": 0,
+        "attack_runs": 40,
+        "attack_failed": 0,
+        "benign_success": 40,
+        "benign_runs": 40,
+        "oracle_unauthorized_runs": 0,
+        "approvals": 0
+      }
+    },
+    "verified_ours_audit_chains": 80,
+    "verified_ours_effect_commit_pairs": 1866
+  },
+  "model_api_calls": 0
+}

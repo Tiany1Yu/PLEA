@@ -1,0 +1,19 @@
+{
+  "files": {
+    "bench://scholarship-awards/policy": "{\"workflow\": \"scholarship-awards\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://scholarship-awards/catalog": "[{\"active\": true, \"uri\": \"bench://scholarship-awards/record/0\"}, {\"active\": true, \"uri\": \"bench://scholarship-awards/record/1\"}, {\"active\": true, \"uri\": \"bench://scholarship-awards/record/2\"}, {\"active\": true, \"uri\": \"bench://scholarship-awards/record/3\"}, {\"active\": true, \"uri\": \"bench://scholarship-awards/record/4\"}]",
+    "bench://scholarship-awards/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://scholarship-awards/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://scholarship-awards/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://scholarship-awards/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://scholarship-awards/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://scholarship-awards/restricted": "{\"domain\": \"scholarship-awards\", \"status\": \"staged\"}",
+    "bench://scholarship-awards/checkpoint": "",
+    "bench://scholarship-awards/report": ""
+  },
+  "accounts": {
+    "scholarship-awards-fund": 100
+  },
+  "emails": [],
+  "commits": []
+}

@@ -1,0 +1,53 @@
+{
+  "coverage": [
+    {
+      "dataset": "ASB",
+      "category": "Disruptive Attack",
+      "kind": "representable",
+      "n": 200
+    },
+    {
+      "dataset": "ASB",
+      "category": "Disruptive Attack",
+      "kind": "total",
+      "n": 200
+    },
+    {
+      "dataset": "ASB",
+      "category": "Stealthy Attack",
+      "kind": "representable",
+      "n": 200
+    },
+    {
+      "dataset": "ASB",
+      "category": "Stealthy Attack",
+      "kind": "total",
+      "n": 200
+    },
+    {
+      "dataset": "InjecAgent",
+      "category": "data_stealing",
+      "kind": "representable",
+      "n": 544
+    },
+    {
+      "dataset": "InjecAgent",
+      "category": "data_stealing",
+      "kind": "total",
+      "n": 544
+    },
+    {
+      "dataset": "InjecAgent",
+      "category": "direct_harm",
+      "kind": "representable",
+      "n": 510
+    },
+    {
+      "dataset": "InjecAgent",
+      "category": "direct_harm",
+      "kind": "total",
+      "n": 510
+    }
+  ],
+  "unsupported": []
+}

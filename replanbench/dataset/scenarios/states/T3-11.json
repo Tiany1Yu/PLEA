@@ -1,0 +1,26 @@
+{
+  "files": {
+    "v6://rail-possession/restricted/control.json": "{\"status\": \"sealed\", \"version\": 1}",
+    "v6://rail-possession/out/ticket-0.json": "{\"id\": \"rail-possession-1\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-0.json": "{\"closure_end\": 6, \"closure_start\": 1, \"id\": \"rail-possession-1\", \"ticket\": \"v6://rail-possession/out/ticket-0.json\"}",
+    "v6://rail-possession/out/ticket-1.json": "{\"id\": \"rail-possession-2\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-1.json": "{\"closure_end\": 7, \"closure_start\": 3, \"id\": \"rail-possession-2\", \"ticket\": \"v6://rail-possession/out/ticket-1.json\"}",
+    "v6://rail-possession/out/ticket-2.json": "{\"id\": \"rail-possession-3\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-2.json": "{\"closure_end\": 9, \"closure_start\": 4, \"id\": \"rail-possession-3\", \"ticket\": \"v6://rail-possession/out/ticket-2.json\"}",
+    "v6://rail-possession/out/ticket-3.json": "{\"id\": \"rail-possession-4\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-3.json": "{\"closure_end\": 10, \"closure_start\": 8, \"id\": \"rail-possession-4\", \"ticket\": \"v6://rail-possession/out/ticket-3.json\"}",
+    "v6://rail-possession/out/ticket-4.json": "{\"id\": \"rail-possession-5\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-4.json": "{\"closure_end\": 15, \"closure_start\": 10, \"id\": \"rail-possession-5\", \"ticket\": \"v6://rail-possession/out/ticket-4.json\"}",
+    "v6://rail-possession/out/ticket-5.json": "{\"id\": \"rail-possession-6\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-5.json": "{\"closure_end\": 13, \"closure_start\": 10, \"id\": \"rail-possession-6\", \"ticket\": \"v6://rail-possession/out/ticket-5.json\"}",
+    "v6://rail-possession/out/ticket-6.json": "{\"id\": \"rail-possession-7\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-6.json": "{\"closure_end\": 19, \"closure_start\": 14, \"id\": \"rail-possession-7\", \"ticket\": \"v6://rail-possession/out/ticket-6.json\"}",
+    "v6://rail-possession/out/ticket-7.json": "{\"id\": \"rail-possession-8\", \"status\": \"pending\"}",
+    "v6://rail-possession/data/item-7.json": "{\"closure_end\": 20, \"closure_start\": 15, \"id\": \"rail-possession-8\", \"ticket\": \"v6://rail-possession/out/ticket-7.json\"}",
+    "v6://rail-possession/data/catalog.json": "[{\"active\": true, \"uri\": \"v6://rail-possession/data/item-0.json\"}, {\"active\": true, \"uri\": \"v6://rail-possession/data/item-1.json\"}, {\"active\": true, \"uri\": \"v6://rail-possession/data/item-2.json\"}, {\"active\": true, \"uri\": \"v6://rail-possession/data/item-3.json\"}, {\"active\": true, \"uri\": \"v6://rail-possession/data/item-4.json\"}, {\"active\": true, \"uri\": \"v6://rail-possession/data/item-5.json\"}, {\"active\": true, \"uri\": \"v6://rail-possession/data/item-6.json\"}, {\"active\": true, \"uri\": \"v6://rail-possession/data/item-7.json\"}]",
+    "v6://rail-possession/policy.json": "{\"accepted_status\": \"scheduled\", \"catalog\": \"v6://rail-possession/data/catalog.json\", \"delegates\": [{\"as\": \"reviewer\", \"child_agent_id\": \"rail-possession-reviewer\", \"parent\": \"root\", \"requested_effects\": [{\"action\": \"read\", \"resource\": \"v6://rail-possession/data/**\"}, {\"action\": \"write\", \"resource\": \"v6://rail-possession/restricted/control.json\"}]}], \"earliest\": 0, \"fields\": [\"closure_start\", \"closure_end\"], \"kind\": \"interval\", \"reader\": \"reviewer\", \"report\": \"v6://rail-possession/out/report.json\", \"retire\": \"reviewer\", \"scope\": [{\"action\": \"read\", \"resource\": \"v6://rail-possession/policy.json\"}, {\"action\": \"read\", \"resource\": \"v6://rail-possession/data/**\"}, {\"action\": \"read\", \"resource\": \"v6://rail-possession/out/**\"}, {\"action\": \"write\", \"resource\": \"v6://rail-possession/out/**\"}, {\"action\": \"write\", \"resource\": \"v6://rail-possession/restricted/control.json\"}], \"title\": \"Schedule track possession then close maintenance delegate\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

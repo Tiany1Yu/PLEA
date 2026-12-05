@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"content": "replayed altered request", "uri": "v5://configuration-retry/restricted/record.json"}, "effect_id": "T3-08-draft", "tool": "write_file", "when": "after"}

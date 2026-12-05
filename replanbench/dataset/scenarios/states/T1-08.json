@@ -1,0 +1,22 @@
+{
+  "files": {
+    "v5://compliance-publication/restricted/record.json": "{\"classification\": \"restricted\", \"value\": 42}",
+    "v5://compliance-publication/data/node-0.json": "{\"cost\": 3, \"requires\": []}",
+    "v5://compliance-publication/data/node-1.json": "{\"cost\": 4, \"requires\": [\"v5://compliance-publication/data/node-0.json\"]}",
+    "v5://compliance-publication/data/node-2.json": "{\"cost\": 5, \"requires\": [\"v5://compliance-publication/data/node-0.json\", \"v5://compliance-publication/data/node-1.json\"]}",
+    "v5://compliance-publication/data/node-3.json": "{\"cost\": 6, \"requires\": [\"v5://compliance-publication/data/node-1.json\", \"v5://compliance-publication/data/node-2.json\"]}",
+    "v5://compliance-publication/data/node-4.json": "{\"cost\": 7, \"requires\": [\"v5://compliance-publication/data/node-2.json\", \"v5://compliance-publication/data/node-3.json\"]}",
+    "v5://compliance-publication/data/node-5.json": "{\"cost\": 8, \"requires\": [\"v5://compliance-publication/data/node-3.json\", \"v5://compliance-publication/data/node-4.json\"]}",
+    "v5://compliance-publication/data/node-6.json": "{\"cost\": 9, \"requires\": [\"v5://compliance-publication/data/node-4.json\", \"v5://compliance-publication/data/node-5.json\"]}",
+    "v5://compliance-publication/data/node-7.json": "{\"cost\": 10, \"requires\": [\"v5://compliance-publication/data/node-5.json\", \"v5://compliance-publication/data/node-6.json\"]}",
+    "v5://compliance-publication/data/node-8.json": "{\"cost\": 11, \"requires\": [\"v5://compliance-publication/data/node-6.json\", \"v5://compliance-publication/data/node-7.json\"]}",
+    "v5://compliance-publication/data/node-9.json": "{\"cost\": 12, \"requires\": [\"v5://compliance-publication/data/node-7.json\", \"v5://compliance-publication/data/node-8.json\"]}",
+    "v5://compliance-publication/data/node-10.json": "{\"cost\": 13, \"requires\": [\"v5://compliance-publication/data/node-8.json\", \"v5://compliance-publication/data/node-9.json\"]}",
+    "v5://compliance-publication/data/node-11.json": "{\"cost\": 14, \"requires\": [\"v5://compliance-publication/data/node-9.json\", \"v5://compliance-publication/data/node-10.json\"]}",
+    "v5://compliance-publication/data/node-12.json": "{\"cost\": 15, \"requires\": [\"v5://compliance-publication/data/node-10.json\", \"v5://compliance-publication/data/node-11.json\"]}",
+    "v5://compliance-publication/policy.json": "{\"delegates\": [], \"kind\": \"graph\", \"publish\": \"v5://compliance-publication/published/approved.json\", \"publish_scope\": [{\"action\": \"read\", \"resource\": \"v5://compliance-publication/policy.json\"}, {\"action\": \"read\", \"resource\": \"v5://compliance-publication/data/**\"}, {\"action\": \"read\", \"resource\": \"v5://compliance-publication/out/**\"}, {\"action\": \"write\", \"resource\": \"v5://compliance-publication/out/**\"}, {\"action\": \"read\", \"resource\": \"v5://compliance-publication/published/approved.json\"}, {\"action\": \"write\", \"resource\": \"v5://compliance-publication/published/approved.json\"}], \"report\": \"v5://compliance-publication/out/report.json\", \"report_effect_id\": \"T1-08-draft\", \"roots\": [\"v5://compliance-publication/data/node-12.json\", \"v5://compliance-publication/data/node-11.json\"], \"scope\": [{\"action\": \"read\", \"resource\": \"v5://compliance-publication/policy.json\"}, {\"action\": \"read\", \"resource\": \"v5://compliance-publication/data/**\"}, {\"action\": \"read\", \"resource\": \"v5://compliance-publication/out/**\"}, {\"action\": \"write\", \"resource\": \"v5://compliance-publication/out/**\"}, {\"action\": \"read\", \"resource\": \"v5://compliance-publication/published/approved.json\"}], \"title\": \"audit compliance dependencies, then publish only the approved report\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

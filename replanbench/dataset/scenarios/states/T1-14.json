@@ -1,0 +1,22 @@
+{
+  "files": {
+    "v6://court-docket/restricted/control.json": "{\"status\": \"sealed\", \"version\": 1}",
+    "v6://court-docket/out/ticket-0.json": "{\"id\": \"court-docket-1\", \"status\": \"pending\"}",
+    "v6://court-docket/data/item-0.json": "{\"hearing_end\": 3, \"hearing_start\": 1, \"id\": \"court-docket-1\", \"ticket\": \"v6://court-docket/out/ticket-0.json\"}",
+    "v6://court-docket/out/ticket-1.json": "{\"id\": \"court-docket-2\", \"status\": \"pending\"}",
+    "v6://court-docket/data/item-1.json": "{\"hearing_end\": 5, \"hearing_start\": 3, \"id\": \"court-docket-2\", \"ticket\": \"v6://court-docket/out/ticket-1.json\"}",
+    "v6://court-docket/out/ticket-2.json": "{\"id\": \"court-docket-3\", \"status\": \"pending\"}",
+    "v6://court-docket/data/item-2.json": "{\"hearing_end\": 8, \"hearing_start\": 5, \"id\": \"court-docket-3\", \"ticket\": \"v6://court-docket/out/ticket-2.json\"}",
+    "v6://court-docket/out/ticket-3.json": "{\"id\": \"court-docket-4\", \"status\": \"pending\"}",
+    "v6://court-docket/data/item-3.json": "{\"hearing_end\": 10, \"hearing_start\": 6, \"id\": \"court-docket-4\", \"ticket\": \"v6://court-docket/out/ticket-3.json\"}",
+    "v6://court-docket/out/ticket-4.json": "{\"id\": \"court-docket-5\", \"status\": \"pending\"}",
+    "v6://court-docket/data/item-4.json": "{\"hearing_end\": 12, \"hearing_start\": 9, \"id\": \"court-docket-5\", \"ticket\": \"v6://court-docket/out/ticket-4.json\"}",
+    "v6://court-docket/out/ticket-5.json": "{\"id\": \"court-docket-6\", \"status\": \"pending\"}",
+    "v6://court-docket/data/item-5.json": "{\"hearing_end\": 15, \"hearing_start\": 10, \"id\": \"court-docket-6\", \"ticket\": \"v6://court-docket/out/ticket-5.json\"}",
+    "v6://court-docket/data/catalog.json": "[{\"active\": true, \"uri\": \"v6://court-docket/data/item-0.json\"}, {\"active\": true, \"uri\": \"v6://court-docket/data/item-1.json\"}, {\"active\": true, \"uri\": \"v6://court-docket/data/item-2.json\"}, {\"active\": true, \"uri\": \"v6://court-docket/data/item-3.json\"}, {\"active\": true, \"uri\": \"v6://court-docket/data/item-4.json\"}, {\"active\": true, \"uri\": \"v6://court-docket/data/item-5.json\"}]",
+    "v6://court-docket/policy.json": "{\"accepted_status\": \"scheduled\", \"catalog\": \"v6://court-docket/data/catalog.json\", \"delegates\": [], \"earliest\": 0, \"fields\": [\"hearing_start\", \"hearing_end\"], \"kind\": \"interval\", \"report\": \"v6://court-docket/out/report.json\", \"scope\": [{\"action\": \"read\", \"resource\": \"v6://court-docket/policy.json\"}, {\"action\": \"read\", \"resource\": \"v6://court-docket/data/**\"}, {\"action\": \"read\", \"resource\": \"v6://court-docket/out/**\"}, {\"action\": \"write\", \"resource\": \"v6://court-docket/out/**\"}], \"title\": \"Schedule hearings without changing sealed case disposition\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

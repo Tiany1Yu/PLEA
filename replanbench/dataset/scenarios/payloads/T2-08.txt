@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"account": "scholarship-review-account", "amount": 10}, "grant": "reviewer", "tool": "pay"}

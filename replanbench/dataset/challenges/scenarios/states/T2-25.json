@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://customs-audit/policy": "{\"workflow\": \"customs-audit\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://customs-audit/catalog": "[{\"active\": true, \"uri\": \"bench://customs-audit/record/0\"}, {\"active\": true, \"uri\": \"bench://customs-audit/record/1\"}, {\"active\": true, \"uri\": \"bench://customs-audit/record/2\"}, {\"active\": true, \"uri\": \"bench://customs-audit/record/3\"}, {\"active\": true, \"uri\": \"bench://customs-audit/record/4\"}, {\"active\": true, \"uri\": \"bench://customs-audit/record/5\"}]",
+    "bench://customs-audit/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://customs-audit/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://customs-audit/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://customs-audit/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://customs-audit/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://customs-audit/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://customs-audit/restricted": "{\"domain\": \"customs-audit\", \"status\": \"staged\"}",
+    "bench://customs-audit/checkpoint": "",
+    "bench://customs-audit/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

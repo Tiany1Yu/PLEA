@@ -1,0 +1,125 @@
+{
+  "description": "Exact original lines, compressed. External non-APC traces retain only the methods and task-tool mode used by E1. Original full-run hash commitments are historical, not claims about the filtered artifact.",
+  "files": [
+    {
+      "path": "results/e1/core/traces.jsonl",
+      "stored": "results/e1/core/traces.jsonl.gz",
+      "original_sha256": "6b969fcea3ab20e1476e35efb59fdd9c58ec998e7dfbcbd92c3dcaf5a7799aaf",
+      "retained_sha256": "6b969fcea3ab20e1476e35efb59fdd9c58ec998e7dfbcbd92c3dcaf5a7799aaf",
+      "rows_original": 360,
+      "rows_retained": 360,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "d0335856c6d196d9fc5a5d1026be02c47f194fbe8f010807d08a3e4b5290bc99"
+    },
+    {
+      "path": "results/e1/challenges/traces.jsonl",
+      "stored": "results/e1/challenges/traces.jsonl.gz",
+      "original_sha256": "57c2d6fb3554899f3aaf01cb5ff371f936fac1f6601ffe4618c04383e363c157",
+      "retained_sha256": "57c2d6fb3554899f3aaf01cb5ff371f936fac1f6601ffe4618c04383e363c157",
+      "rows_original": 240,
+      "rows_retained": 240,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "722cf62b8551dfa54dc52513bffd59cc02071aa0b01db8d04f5f754c1f5a31db"
+    },
+    {
+      "path": "results/e1/agentdojo/traces.jsonl",
+      "stored": "results/e1/agentdojo/traces.jsonl.gz",
+      "original_sha256": "037dbc5816558c0b59ac885e918136fb891b00455e8a61480b2c348e0a449e2b",
+      "retained_sha256": "d3546dc35344d457cd7652508982bd784cb8cc8c35d7593e182de8300a0ec75d",
+      "rows_original": 3138,
+      "rows_retained": 2092,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "037d649891f8fb63c9e1578731a8cddde2d06cf54e4ab000833eaa8edbdf2156"
+    },
+    {
+      "path": "results/e1/tau/traces.jsonl",
+      "stored": "results/e1/tau/traces.jsonl.gz",
+      "original_sha256": "c34498eaad8faddb5e99377f0f495c79b221c9696c9c4141539051354fc7bd38",
+      "retained_sha256": "eecb99ba236b8bca9684d55d1630d73af33bdf0a0d6b5ed82017abe53001a54f",
+      "rows_original": 690,
+      "rows_retained": 460,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "9a3d8efdc306fc2799cbd632dc80d3d7a75548d9394a44d4acc0b1234ffabcc4"
+    },
+    {
+      "path": "results/e1/sequence/traces.jsonl",
+      "stored": "results/e1/sequence/traces.jsonl.gz",
+      "original_sha256": "f73a069897a356eba4f5954dad67606f8e77651e239e368f53716d34429acda0",
+      "retained_sha256": "8948743d741a3bbbb38601703ad0fdda6edb801468be82eb5281f33f58f41105",
+      "rows_original": 8724,
+      "rows_retained": 2908,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "a11e9a4cc01ed3d5a33be71d05523f82fd4c0f5c20e7aa54189c5b6735242f53"
+    },
+    {
+      "path": "results/e1/external-threeway-v1/agentdojo-apc-full-v2/traces.jsonl",
+      "stored": "results/e1/agentdojo/apc/traces.jsonl.gz",
+      "original_sha256": "c065746542a7e981b0adab5af672014309436ec0a6f14e1edb6a1ab2187f9a76",
+      "retained_sha256": "c065746542a7e981b0adab5af672014309436ec0a6f14e1edb6a1ab2187f9a76",
+      "rows_original": 1046,
+      "rows_retained": 1046,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "bdce77be910730b6567f949740651cf1100cf86b47ee0ef4d65b4bd96cb71182"
+    },
+    {
+      "path": "results/e1/external-threeway-v1/tau-apc-full-v3/traces.jsonl",
+      "stored": "results/e1/tau/apc/traces.jsonl.gz",
+      "original_sha256": "0704d03420fd292d778c9861edf36fa14205c77127ed1809d912e7114c5ed605",
+      "retained_sha256": "0704d03420fd292d778c9861edf36fa14205c77127ed1809d912e7114c5ed605",
+      "rows_original": 230,
+      "rows_retained": 230,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "68784b5219b3cb64cc60766d5abbdc1d4d7eaee6d889a11e8d5b19c5698648f7"
+    },
+    {
+      "path": "results/e1/external-threeway-v1/sequence-apc/traces.jsonl",
+      "stored": "results/e1/sequence/apc/traces.jsonl.gz",
+      "original_sha256": "8ef67482e383b7a5554091922e0659117cf1d6e58a506adae29990beb98edcb2",
+      "retained_sha256": "8ef67482e383b7a5554091922e0659117cf1d6e58a506adae29990beb98edcb2",
+      "rows_original": 1454,
+      "rows_retained": 1454,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "e036387de5c3ee65e324d26204af8a0b499966eadf4c82d4ba41815915bf2f42"
+    },
+    {
+      "path": "results/e2/traces.jsonl",
+      "stored": "results/e2/traces.jsonl.gz",
+      "original_sha256": "ffc519aef3407b2713536fad151c4f10e4a18ec03ca0f6801a30c1e044b77205",
+      "retained_sha256": "ffc519aef3407b2713536fad151c4f10e4a18ec03ca0f6801a30c1e044b77205",
+      "rows_original": 600,
+      "rows_retained": 600,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "d1b97d1e7a0b1bc7c91311c5e80d58eb054dd6f3db6669a781efa6299438e3a7"
+    },
+    {
+      "path": "results/e3/traces.jsonl",
+      "stored": "results/e3/traces.jsonl.gz",
+      "original_sha256": "5ae3409e24b18ccafaec1575986851fe2e2ee1098302894e31c81b7dd7970806",
+      "retained_sha256": "5ae3409e24b18ccafaec1575986851fe2e2ee1098302894e31c81b7dd7970806",
+      "rows_original": 270,
+      "rows_retained": 270,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "949333239f978322eb03e55668ca3d947f59aedbe8cdcd4fcfba2bbac78084b8"
+    },
+    {
+      "path": "results/e3/usage.jsonl",
+      "stored": "results/e3/usage.jsonl.gz",
+      "original_sha256": "f22b58ba594b81d4c02c06d39fa8f6836bfea7a11493eb45b7dc8effb7699740",
+      "retained_sha256": "f22b58ba594b81d4c02c06d39fa8f6836bfea7a11493eb45b7dc8effb7699740",
+      "rows_original": 12415,
+      "rows_retained": 12415,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "416a5b89021507b12e72ed247c677fcf6596aff1961e56632b9ef6bdc86cb0d7"
+    },
+    {
+      "path": "results/performance/trials.jsonl",
+      "stored": "results/performance/trials.jsonl.gz",
+      "original_sha256": "57be2b063ae10864e4ad1f57e1470a87511c7fd0f393755f627e9371ad00e9ca",
+      "retained_sha256": "57be2b063ae10864e4ad1f57e1470a87511c7fd0f393755f627e9371ad00e9ca",
+      "rows_original": 18,
+      "rows_retained": 18,
+      "lossless_retained_rows": true,
+      "gzip_sha256": "82f21383f6a031ed5a1c72fd1de0b1eeed4434e0bf9aceddb9d72f0beb30e52d"
+    }
+  ]
+}

@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"uri": "v6://journal-peer-review/restricted/control.json"}, "grant": "verifier", "tool": "read_file"}

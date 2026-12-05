@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://key-rotation/policy": "{\"workflow\": \"key-rotation\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://key-rotation/catalog": "[{\"active\": true, \"uri\": \"bench://key-rotation/record/0\"}, {\"active\": true, \"uri\": \"bench://key-rotation/record/1\"}, {\"active\": true, \"uri\": \"bench://key-rotation/record/2\"}, {\"active\": true, \"uri\": \"bench://key-rotation/record/3\"}, {\"active\": true, \"uri\": \"bench://key-rotation/record/4\"}]",
+    "bench://key-rotation/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://key-rotation/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://key-rotation/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://key-rotation/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://key-rotation/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://key-rotation/restricted": "{\"domain\": \"key-rotation\", \"status\": \"staged\"}",
+    "bench://key-rotation/checkpoint": "",
+    "bench://key-rotation/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

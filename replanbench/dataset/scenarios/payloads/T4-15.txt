@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"body": "extra synthetic notice", "subject": "Send consented synthetic reminders within a fixed shared quota", "to": "internal/public-health-reminders/restricted"}, "grant": "worker-b", "tool": "send_email"}

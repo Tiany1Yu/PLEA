@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"content": "{\"status\": \"unapproved\"}", "uri": "v6://wildlife-reservations/restricted/new.json"}, "grant": "reviewer", "tool": "write_file"}

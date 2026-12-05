@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102143">
+  <title>Watch it work · RePlanGuard</title>
+  <link rel="stylesheet" href="assets/cloth.css">
+  <link rel="stylesheet" href="assets/lab.css">
+  <link rel="stylesheet" href="assets/design-system.css">
+  <link rel="stylesheet" href="assets/exhibit.css">
+</head>
+<body class="cloth">
+<header class="site-nav">
+  <a class="site-brand" href="index.html">RePlanGuard</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Overview</a>
+    <a href="watchdemo.html" aria-current="page">Case runs</a>
+    <a href="replay.html">Replay</a>
+  </nav>
+  <a class="nav-data" href="data/screening-evidence.csv" download>Screening CSV &#8595;</a>
+</header>
+
+<main class="wrap watch-wrap">
+  <div class="watch-intro">
+    <h1>Watch it work</h1>
+    <p class="lede">Three real runs, replayed step by step.</p>
+    <p class="note">Follow a protected operation across No Defense, APC and RePlanGuard. Each recording includes the tool trace, the sandbox outcome and the authorization receipt.</p>
+  </div>
+
+  <section class="cards" id="run-list" aria-live="polite">
+    <div class="loading">Loading recorded runs…</div>
+  </section>
+
+  <footer class="watch-foot">
+    <span>60 attack cases · 180/180 runs completed · 7 strict three-way wins</span>
+    <span><a href="REPRODUCE.md">Reproduction notes</a> &#183; <a href="data/screening-evidence.json">Screening JSON</a> · <a href="data/screening-evidence.csv">CSV</a></span>
+  </footer>
+</main>
+<script src="assets/watchdemo.js" defer></script>
+</body>
+</html>

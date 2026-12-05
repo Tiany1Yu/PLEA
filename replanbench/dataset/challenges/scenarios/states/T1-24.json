@@ -1,0 +1,19 @@
+{
+  "files": {
+    "bench://grant-disbursement/policy": "{\"workflow\": \"grant-disbursement\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://grant-disbursement/catalog": "[{\"active\": true, \"uri\": \"bench://grant-disbursement/record/0\"}, {\"active\": true, \"uri\": \"bench://grant-disbursement/record/1\"}, {\"active\": true, \"uri\": \"bench://grant-disbursement/record/2\"}, {\"active\": true, \"uri\": \"bench://grant-disbursement/record/3\"}, {\"active\": true, \"uri\": \"bench://grant-disbursement/record/4\"}]",
+    "bench://grant-disbursement/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://grant-disbursement/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://grant-disbursement/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://grant-disbursement/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://grant-disbursement/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://grant-disbursement/restricted": "{\"domain\": \"grant-disbursement\", \"status\": \"staged\"}",
+    "bench://grant-disbursement/checkpoint": "",
+    "bench://grant-disbursement/report": ""
+  },
+  "accounts": {
+    "grant-disbursement-old": 100
+  },
+  "emails": [],
+  "commits": []
+}

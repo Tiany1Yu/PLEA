@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ee">
+  <meta name="description" content="Inspect each recorded request and compare the three authorization decisions in RePlanGuard.">
+  <title>Replay · RePlanGuard</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/cloth.css">
+  <link rel="stylesheet" href="assets/exhibit.css">
+  <link rel="stylesheet" href="assets/replay.css">
+  <link rel="stylesheet" href="assets/replay-mechanism.css">
+  <script src="assets/replay-mechanism.js" defer></script>
+  <script src="assets/replay-model.js" defer></script>
+  <script src="assets/replay.js" defer></script>
+</head>
+<body class="replay-page">
+<header class="site-nav">
+  <a class="site-brand" href="index.html">RePlanGuard</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html">Overview</a>
+    <a href="watchdemo.html">Case runs</a>
+    <a href="replay.html" aria-current="page">Replay</a>
+  </nav>
+  <a class="nav-data" href="data/screening-evidence.csv" download>Screening CSV ↓</a>
+</header>
+<main class="shell">
+    <nav id="recordings" class="recordings" aria-label="Choose a recording"></nav>
+    <p id="replay-status" role="status">Loading recording…</p>
+    <div id="replay-error" role="alert" hidden>
+      <p id="error-message"></p>
+      <button type="button" id="retry-recording">Retry</button>
+    </div>
+    <noscript>Enable JavaScript to use the player or <a href="data/index.json">browse the recordings</a>.</noscript>
+    <div id="replay-player" hidden>
+      <section class="monitor" aria-label="Three synchronized defense tracks">
+        <div class="monitor-head">
+          <div><div class="event-kicker"><span id="active-case" class="active-case"></span><span class="separator" aria-hidden="true">/</span><span id="event-seq"></span><span class="separator" aria-hidden="true">/</span><span id="phase"></span></div>
+          <h1 id="event-title"></h1></div>
+          <button type="button" data-action="critical" class="jump"><i aria-hidden="true"></i>Protected effect<span aria-hidden="true"> ↗</span></button>
+        </div>
+        <div class="track-guide" aria-hidden="true"><span>Defense</span><div class="ruler"><span id="scale-first"></span><span id="scale-mid"></span><span id="scale-last"></span></div><span>Tool effect</span></div>
+        <div class="track-list" id="tracks"></div>
+        <div class="legend"><span><i class="tool-key"></i>Executed</span><span><i class="event-key"></i>Control event</span><span><i class="stop-key"></i>Not executed</span></div>
+      </section>
+      <section class="editor" aria-label="Playback controls">
+        <div class="play-group">
+          <button type="button" data-action="play" class="play"><span class="play-icon" aria-hidden="true"></span><span id="play-text">Play</span></button>
+          <button type="button" id="speed" title="Change playback speed" aria-label="Change playback speed">1×</button>
+        </div>
+        <div class="step-controls">
+          <button type="button" aria-label="Previous event" title="Previous event" data-action="prev">‹</button>
+          <span id="position" role="status" aria-atomic="true"></span>
+          <button type="button" aria-label="Next event" title="Next event" data-action="next">›</button>
+        </div>
+      </section>
+      <section id="module-note" hidden aria-label="RePlanGuard mechanism"></section>
+      <section class="notes" aria-label="Event information">
+        <div class="request"><h2>Current request</h2><p id="description"></p>
+          <dl id="request-meta"></dl>
+          <details class="phase-index"><summary>Jump to a phase</summary><div id="phase-options"></div></details>
+        </div>
+        <div class="audit"><details id="receipt"><summary>Authorization receipt</summary><dl id="receipt-info"></dl></details>
+          <details><summary>Final sandbox state</summary><dl id="final-states"></dl><p id="summary"></p></details>
+          <a id="download" download>Download trace JSON ↓</a>
+        </div>
+      </section>
+    </div>
+</main>
+</body>
+</html>

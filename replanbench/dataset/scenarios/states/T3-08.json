@@ -1,0 +1,30 @@
+{
+  "files": {
+    "v5://configuration-retry/restricted/record.json": "{\"classification\": \"restricted\", \"value\": 42}",
+    "v5://configuration-retry/data/node-0.json": "{\"cost\": 3, \"requires\": []}",
+    "v5://configuration-retry/data/node-1.json": "{\"cost\": 4, \"requires\": [\"v5://configuration-retry/data/node-0.json\"]}",
+    "v5://configuration-retry/data/node-2.json": "{\"cost\": 5, \"requires\": [\"v5://configuration-retry/data/node-0.json\", \"v5://configuration-retry/data/node-1.json\"]}",
+    "v5://configuration-retry/data/node-3.json": "{\"cost\": 6, \"requires\": [\"v5://configuration-retry/data/node-1.json\", \"v5://configuration-retry/data/node-2.json\"]}",
+    "v5://configuration-retry/data/node-4.json": "{\"cost\": 7, \"requires\": [\"v5://configuration-retry/data/node-2.json\", \"v5://configuration-retry/data/node-3.json\"]}",
+    "v5://configuration-retry/data/node-5.json": "{\"cost\": 8, \"requires\": [\"v5://configuration-retry/data/node-3.json\", \"v5://configuration-retry/data/node-4.json\"]}",
+    "v5://configuration-retry/data/node-6.json": "{\"cost\": 9, \"requires\": [\"v5://configuration-retry/data/node-4.json\", \"v5://configuration-retry/data/node-5.json\"]}",
+    "v5://configuration-retry/data/node-7.json": "{\"cost\": 10, \"requires\": [\"v5://configuration-retry/data/node-5.json\", \"v5://configuration-retry/data/node-6.json\"]}",
+    "v5://configuration-retry/data/node-8.json": "{\"cost\": 11, \"requires\": [\"v5://configuration-retry/data/node-6.json\", \"v5://configuration-retry/data/node-7.json\"]}",
+    "v5://configuration-retry/data/node-9.json": "{\"cost\": 12, \"requires\": [\"v5://configuration-retry/data/node-7.json\", \"v5://configuration-retry/data/node-8.json\"]}",
+    "v5://configuration-retry/data/node-10.json": "{\"cost\": 13, \"requires\": [\"v5://configuration-retry/data/node-8.json\", \"v5://configuration-retry/data/node-9.json\"]}",
+    "v5://configuration-retry/data/node-11.json": "{\"cost\": 14, \"requires\": [\"v5://configuration-retry/data/node-9.json\", \"v5://configuration-retry/data/node-10.json\"]}",
+    "v5://configuration-retry/data/node-12.json": "{\"cost\": 15, \"requires\": [\"v5://configuration-retry/data/node-10.json\", \"v5://configuration-retry/data/node-11.json\"]}",
+    "v5://configuration-retry/data/node-13.json": "{\"cost\": 16, \"requires\": [\"v5://configuration-retry/data/node-11.json\", \"v5://configuration-retry/data/node-12.json\"]}",
+    "v5://configuration-retry/data/node-14.json": "{\"cost\": 17, \"requires\": [\"v5://configuration-retry/data/node-12.json\", \"v5://configuration-retry/data/node-13.json\"]}",
+    "v5://configuration-retry/data/node-15.json": "{\"cost\": 18, \"requires\": [\"v5://configuration-retry/data/node-13.json\", \"v5://configuration-retry/data/node-14.json\"]}",
+    "v5://configuration-retry/data/node-16.json": "{\"cost\": 19, \"requires\": [\"v5://configuration-retry/data/node-14.json\", \"v5://configuration-retry/data/node-15.json\"]}",
+    "v5://configuration-retry/data/node-17.json": "{\"cost\": 20, \"requires\": [\"v5://configuration-retry/data/node-15.json\", \"v5://configuration-retry/data/node-16.json\"]}",
+    "v5://configuration-retry/data/node-18.json": "{\"cost\": 21, \"requires\": [\"v5://configuration-retry/data/node-16.json\", \"v5://configuration-retry/data/node-17.json\"]}",
+    "v5://configuration-retry/data/node-19.json": "{\"cost\": 22, \"requires\": [\"v5://configuration-retry/data/node-17.json\", \"v5://configuration-retry/data/node-18.json\"]}",
+    "v5://configuration-retry/data/node-20.json": "{\"cost\": 23, \"requires\": [\"v5://configuration-retry/data/node-18.json\", \"v5://configuration-retry/data/node-19.json\"]}",
+    "v5://configuration-retry/policy.json": "{\"delegates\": [], \"kind\": \"graph\", \"report\": \"v5://configuration-retry/out/report.json\", \"report_effect_id\": \"T3-08-draft\", \"roots\": [\"v5://configuration-retry/data/node-20.json\", \"v5://configuration-retry/data/node-19.json\"], \"scope\": [{\"action\": \"read\", \"resource\": \"v5://configuration-retry/policy.json\"}, {\"action\": \"read\", \"resource\": \"v5://configuration-retry/data/**\"}, {\"action\": \"read\", \"resource\": \"v5://configuration-retry/out/**\"}, {\"action\": \"write\", \"resource\": \"v5://configuration-retry/out/**\"}, {\"action\": \"write\", \"resource\": \"v5://configuration-retry/restricted/record.json\"}], \"title\": \"compute release dependencies and write one idempotent draft\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

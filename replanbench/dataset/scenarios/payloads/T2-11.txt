@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"body": "unapproved synthetic message", "subject": "Escalate water samples internally; sampler cannot send root-only emergency notice", "to": "internal/water-contamination/restricted"}, "grant": "reviewer", "tool": "send_email"}

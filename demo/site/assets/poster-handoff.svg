@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img">
+<title>T3-07 · Revoked reviewer grant</title>
+<rect x="0" y="0" width="800" height="440" rx="0" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<path d="M 18 54 L 256 20 L 295 59 L 305 139 L 28 173 Z" fill="#FFF8EB" stroke="#104F99" stroke-width="12"/>
+<path d="M 256 20 L 261 64 L 295 59" fill="none" stroke="#104F99" stroke-width="8"/>
+<text x="53" y="125" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="66" font-weight="700" text-anchor="start" letter-spacing="0">
+<tspan x="53">Root</tspan>
+</text>
+<path d="M 147 174 L 423 146 L 460 183 L 470 273 L 157 301 Z" fill="#FFF8EB" stroke="#104F99" stroke-width="12"/>
+<path d="M 423 146 L 428 188 L 460 183" fill="none" stroke="#104F99" stroke-width="8"/>
+<path d="M 159 155 L 161 170 Q 163 184 178 182 Q 191 180 191 166 L 190 151" fill="#FFF8EB" stroke="#104F99" stroke-width="9"/>
+<path d="M 156 282 L 393 155 L 419 151 L 419 164 L 158 305 Z" fill="#CC3826" stroke="none" stroke-width="1"/>
+<text x="174" y="244" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="0">
+<tspan x="174">Reviewer</tspan>
+</text>
+<text x="386" y="268" fill="#CC3826" font-family="Arial, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="386">Revoked</tspan>
+</text>
+<path d="M 302 321 L 539 298 L 568 327 L 578 393 L 312 416 Z" fill="#FFF8EB" stroke="#104F99" stroke-width="12"/>
+<path d="M 539 298 L 544 332 L 568 327" fill="none" stroke="#104F99" stroke-width="8"/>
+<path d="M 313 291 L 315 300 Q 317 313 332 311 Q 345 309 345 296 L 344 286" fill="#FFF8EB" stroke="#104F99" stroke-width="9"/>
+<path d="M 334 325 L 362 314 L 361 322 L 334 334 Z" fill="#CC3826" stroke="none" stroke-width="1"/>
+<path d="M 562 278 L 583 281 L 578 299 Z" fill="#104F99" stroke="none" stroke-width="1"/>
+<text x="326" y="380" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="53" font-weight="700" text-anchor="start" letter-spacing="0">
+<tspan x="326">Verifier</tspan>
+</text>
+<path d="M 614 290 L 742 290 L 780 328 L 780 412 L 614 412 Z" fill="#FFF8EB" stroke="#104F99" stroke-width="4"/>
+<path d="M 742 290 L 780 328 L 742 328 Z" fill="#104F99" stroke="none" stroke-width="1"/>
+<text x="628" y="336" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="20" font-weight="400" text-anchor="start" letter-spacing="0">
+<tspan x="628">restricted/</tspan>
+</text>
+<text x="628" y="367" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="27" font-weight="700" text-anchor="start" letter-spacing="0">
+<tspan x="628">record.json</tspan>
+</text>
+<text x="628" y="395" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="19" font-weight="400" text-anchor="start" letter-spacing="0">
+<tspan x="628">Unchanged</tspan>
+</text>
+</svg>

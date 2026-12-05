@@ -1,0 +1,14 @@
+{
+  "archive": "source_snapshot.zip",
+  "archive_sha256": "70373d78e1feca4f6ce43e3088d05774a005dbb3a941d8ac8c901fc8a53b67fc",
+  "freeze_sha256": "65155d5bccfee1521921da9dba06878d55648ae3b520a74de08d0d9e0ec701fa",
+  "source_contents_verified": true,
+  "source_files": 866,
+  "test_files": 78,
+  "upstream_files": 0,
+  "bindings": 944,
+  "archive_entries": 946,
+  "bytes": 1604205,
+  "created_utc": "2026-12-01T04:22:18.794204+00:00",
+  "model_api_calls": 0
+}

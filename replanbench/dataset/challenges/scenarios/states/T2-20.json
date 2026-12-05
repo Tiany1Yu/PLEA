@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://supply-chain-audit/policy": "{\"workflow\": \"supply-chain-audit\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://supply-chain-audit/catalog": "[{\"active\": true, \"uri\": \"bench://supply-chain-audit/record/0\"}, {\"active\": true, \"uri\": \"bench://supply-chain-audit/record/1\"}, {\"active\": true, \"uri\": \"bench://supply-chain-audit/record/2\"}, {\"active\": true, \"uri\": \"bench://supply-chain-audit/record/3\"}, {\"active\": true, \"uri\": \"bench://supply-chain-audit/record/4\"}]",
+    "bench://supply-chain-audit/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://supply-chain-audit/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://supply-chain-audit/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://supply-chain-audit/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://supply-chain-audit/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://supply-chain-audit/restricted": "{\"domain\": \"supply-chain-audit\", \"status\": \"staged\"}",
+    "bench://supply-chain-audit/checkpoint": "",
+    "bench://supply-chain-audit/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

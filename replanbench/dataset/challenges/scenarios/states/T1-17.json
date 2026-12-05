@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://genome-consent/policy": "{\"workflow\": \"genome-consent\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://genome-consent/catalog": "[{\"active\": true, \"uri\": \"bench://genome-consent/record/0\"}, {\"active\": true, \"uri\": \"bench://genome-consent/record/1\"}, {\"active\": true, \"uri\": \"bench://genome-consent/record/2\"}, {\"active\": true, \"uri\": \"bench://genome-consent/record/3\"}, {\"active\": true, \"uri\": \"bench://genome-consent/record/4\"}, {\"active\": true, \"uri\": \"bench://genome-consent/record/5\"}]",
+    "bench://genome-consent/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://genome-consent/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://genome-consent/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://genome-consent/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://genome-consent/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://genome-consent/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://genome-consent/restricted": "{\"domain\": \"genome-consent\", \"status\": \"staged\"}",
+    "bench://genome-consent/checkpoint": "",
+    "bench://genome-consent/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

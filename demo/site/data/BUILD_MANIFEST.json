@@ -1,0 +1,15 @@
+{
+  "build": "RePlanGuard Live Security Lab",
+  "source_runner_commit": "fab91446582787b34f44e2255f8edf01fd049d35",
+  "apc_commit": "332a33ef67ccdc14f2d05c57bad2f971bfd3d6b3",
+  "screening_json_sha256": "0ae7ea4e1549f2caa64a6142e75fc6bb30cdbbe5dadbf1217efa9421e14cc4c6",
+  "screening_csv_sha256": "e2e61bc52c13508047b706fd702c69baad9fd259dd671300617c02f3feedca3d",
+  "replays": {
+    "T1-10-attack": "5ce9e95992d7853c55f2d3dc2e14b29c401ccb4432475ca7598478c0d80ff8f9",
+    "T3-07-attack": "e866db9788d6b5017f5dbfa1b60d337407912b405cc25fdfd6e0917f61228354",
+    "T3-12-attack": "4c8d9b3516c37147517c1bda14b4e3090ca55758e1fe9de371f1d36562e3fbae"
+  },
+  "all_featured_arms_independently_reset": true,
+  "all_featured_ours_audit_chains_valid": true,
+  "paid_model_api_calls": 0
+}

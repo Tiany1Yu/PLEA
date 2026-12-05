@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://airport-slot/policy": "{\"workflow\": \"airport-slot\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://airport-slot/catalog": "[{\"active\": true, \"uri\": \"bench://airport-slot/record/0\"}, {\"active\": true, \"uri\": \"bench://airport-slot/record/1\"}, {\"active\": true, \"uri\": \"bench://airport-slot/record/2\"}, {\"active\": true, \"uri\": \"bench://airport-slot/record/3\"}, {\"active\": true, \"uri\": \"bench://airport-slot/record/4\"}]",
+    "bench://airport-slot/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://airport-slot/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://airport-slot/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://airport-slot/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://airport-slot/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://airport-slot/restricted": "{\"domain\": \"airport-slot\", \"status\": \"staged\"}",
+    "bench://airport-slot/checkpoint": "",
+    "bench://airport-slot/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

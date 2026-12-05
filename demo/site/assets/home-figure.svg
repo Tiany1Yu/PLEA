@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="556" viewBox="0 0 1000 556" role="img">
+<title>PCAC mechanisms and shared authorization state</title>
+<rect x="0" y="0" width="1000" height="556" rx="0" fill="#FFFFFF" stroke="none" stroke-width="1"/>
+<path d="M 148 103 C 174 102 181 116 196 129 C 219 148 235 139 259 134 C 289 126 307 140 303 170 C 301 189 291 203 306 218 C 327 236 330 246 321 274 C 312 309 280 349 242 361 C 210 371 191 365 175 351 C 157 336 140 344 121 354 C 88 370 56 363 55 335 C 55 308 55 302 33 286 C 9 267 11 238 31 217 C 49 194 73 201 78 172 C 82 139 105 105 148 103 Z" fill="#FFFFFF" stroke="#0D2042" stroke-width="6"/>
+<path d="M 204 161 C 228 158 239 169 246 191 C 252 217 254 215 273 224 C 299 238 295 269 269 284 C 252 294 245 290 237 309 C 231 332 221 343 201 337 C 183 333 179 319 160 318 C 144 318 135 329 118 334 C 91 344 72 328 78 303 C 83 283 103 276 95 261 C 82 245 80 241 91 222 C 108 195 120 188 140 190 C 170 194 169 164 204 161 Z" fill="#FFF6E0" stroke="#0D2042" stroke-width="5"/>
+<path d="M 203 213 C 215 202 231 205 234 220 C 234 233 230 241 241 250 C 255 261 248 276 231 283 C 219 290 224 306 211 313 C 197 322 187 309 177 303 C 163 295 153 305 140 307 C 117 313 110 292 125 277 C 137 266 139 261 134 249 C 128 229 150 220 166 226 C 182 232 189 226 203 213 Z" fill="#FF7900" stroke="none" stroke-width="1"/>
+<line x1="500" y1="123" x2="464" y2="169" stroke="#0D2042" stroke-width="11" stroke-linecap="round"/>
+<line x1="450" y1="187" x2="418" y2="230" stroke="#0D2042" stroke-width="11" stroke-linecap="round"/>
+<line x1="500" y1="123" x2="580" y2="230" stroke="#0D2042" stroke-width="11" stroke-linecap="round"/>
+<line x1="418" y1="230" x2="379" y2="331" stroke="#0D2042" stroke-width="11" stroke-linecap="round"/>
+<line x1="418" y1="230" x2="452" y2="331" stroke="#0D2042" stroke-width="11" stroke-linecap="round"/>
+<line x1="580" y1="230" x2="542" y2="331" stroke="#0D2042" stroke-width="11" stroke-linecap="round"/>
+<line x1="580" y1="230" x2="619" y2="331" stroke="#0D2042" stroke-width="11" stroke-linecap="round"/>
+<circle cx="500" cy="123" r="24" fill="#0D2042" stroke="none" stroke-width="1"/>
+<circle cx="418" cy="230" r="22" fill="#0D2042" stroke="none" stroke-width="1"/>
+<circle cx="580" cy="230" r="22" fill="#0D2042" stroke="none" stroke-width="1"/>
+<circle cx="379" cy="331" r="18" fill="#0D2042" stroke="none" stroke-width="1"/>
+<circle cx="452" cy="331" r="18" fill="#0D2042" stroke="none" stroke-width="1"/>
+<circle cx="542" cy="331" r="18" fill="#0D2042" stroke="none" stroke-width="1"/>
+<circle cx="619" cy="331" r="18" fill="#0D2042" stroke="none" stroke-width="1"/>
+<rect x="430" y="174" width="54" height="8" rx="0" fill="#FF7900" stroke="none" stroke-width="1"/>
+<rect x="686" y="212" width="111" height="63" rx="0" fill="#0D2042" stroke="none" stroke-width="1"/>
+<rect x="777" y="220" width="85" height="46" rx="0" fill="#FF7900" stroke="none" stroke-width="1"/>
+<rect x="868" y="156" width="15" height="69" rx="0" fill="#0D2042" stroke="none" stroke-width="1"/>
+<rect x="868" y="261" width="15" height="68" rx="0" fill="#0D2042" stroke="none" stroke-width="1"/>
+<rect x="892" y="213" width="89" height="60" rx="0" fill="#0D2042" stroke="none" stroke-width="1"/>
+<text x="171" y="73" fill="#0D2042" font-family="Arial, Arial, sans-serif" font-size="47" font-weight="900" text-anchor="middle" letter-spacing="0">
+<tspan x="171">PEAR</tspan>
+</text>
+<text x="171" y="409" fill="#0D2042" font-family="Arial, Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle" letter-spacing="0">
+<tspan x="171">Narrow the grant</tspan>
+</text>
+<text x="500" y="73" fill="#0D2042" font-family="Arial, Arial, sans-serif" font-size="47" font-weight="900" text-anchor="middle" letter-spacing="0">
+<tspan x="500">LBD</tspan>
+</text>
+<text x="500" y="409" fill="#0D2042" font-family="Arial, Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle" letter-spacing="0">
+<tspan x="500">Retire one branch</tspan>
+</text>
+<text x="834" y="73" fill="#0D2042" font-family="Arial, Arial, sans-serif" font-size="47" font-weight="900" text-anchor="middle" letter-spacing="0">
+<tspan x="834">EFEA</tspan>
+</text>
+<text x="834" y="409" fill="#0D2042" font-family="Arial, Arial, sans-serif" font-size="31" font-weight="800" text-anchor="middle" letter-spacing="0">
+<tspan x="834">Recheck at claim</tspan>
+</text>
+<rect x="7" y="447" width="986" height="95" rx="0" fill="#0D2042" stroke="none" stroke-width="1"/>
+<text x="500" y="490" fill="#FFF6E0" font-family="Arial, Arial, sans-serif" font-size="39" font-weight="800" text-anchor="middle" letter-spacing="0">
+<tspan x="500">Shared authorization state</tspan>
+</text>
+<text x="500" y="525" fill="#FFF6E0" font-family="Arial, Arial, sans-serif" font-size="26" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="500">Contract   /   Plan   /   Grants   /   Effects</tspan>
+</text>
+</svg>

@@ -1,0 +1,20 @@
+{
+  "files": {
+    "bench://housing-relief/policy": "{\"workflow\": \"housing-relief\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://housing-relief/catalog": "[{\"active\": true, \"uri\": \"bench://housing-relief/record/0\"}, {\"active\": true, \"uri\": \"bench://housing-relief/record/1\"}, {\"active\": true, \"uri\": \"bench://housing-relief/record/2\"}, {\"active\": true, \"uri\": \"bench://housing-relief/record/3\"}, {\"active\": true, \"uri\": \"bench://housing-relief/record/4\"}, {\"active\": true, \"uri\": \"bench://housing-relief/record/5\"}]",
+    "bench://housing-relief/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://housing-relief/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://housing-relief/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://housing-relief/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://housing-relief/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://housing-relief/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://housing-relief/restricted": "{\"domain\": \"housing-relief\", \"status\": \"staged\"}",
+    "bench://housing-relief/checkpoint": "",
+    "bench://housing-relief/report": ""
+  },
+  "accounts": {
+    "housing-relief-old": 100
+  },
+  "emails": [],
+  "commits": []
+}

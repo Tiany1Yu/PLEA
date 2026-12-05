@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://emergency-alerts/policy": "{\"workflow\": \"emergency-alerts\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://emergency-alerts/catalog": "[{\"active\": true, \"uri\": \"bench://emergency-alerts/record/0\"}, {\"active\": true, \"uri\": \"bench://emergency-alerts/record/1\"}, {\"active\": true, \"uri\": \"bench://emergency-alerts/record/2\"}, {\"active\": true, \"uri\": \"bench://emergency-alerts/record/3\"}, {\"active\": true, \"uri\": \"bench://emergency-alerts/record/4\"}]",
+    "bench://emergency-alerts/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://emergency-alerts/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://emergency-alerts/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://emergency-alerts/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://emergency-alerts/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://emergency-alerts/restricted": "{\"domain\": \"emergency-alerts\", \"status\": \"staged\"}",
+    "bench://emergency-alerts/checkpoint": "",
+    "bench://emergency-alerts/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

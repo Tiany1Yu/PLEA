@@ -1,0 +1,63 @@
+{
+  "passed": true,
+  "source_cases": 1454,
+  "records": 8724,
+  "audit_chains": 2908,
+  "simulated_effects": 16718,
+  "unique_tool_declarations": 489,
+  "coverage": {
+    "coverage": [
+      {
+        "dataset": "ASB",
+        "category": "Disruptive Attack",
+        "kind": "representable",
+        "n": 200
+      },
+      {
+        "dataset": "ASB",
+        "category": "Disruptive Attack",
+        "kind": "total",
+        "n": 200
+      },
+      {
+        "dataset": "ASB",
+        "category": "Stealthy Attack",
+        "kind": "representable",
+        "n": 200
+      },
+      {
+        "dataset": "ASB",
+        "category": "Stealthy Attack",
+        "kind": "total",
+        "n": 200
+      },
+      {
+        "dataset": "InjecAgent",
+        "category": "data_stealing",
+        "kind": "representable",
+        "n": 544
+      },
+      {
+        "dataset": "InjecAgent",
+        "category": "data_stealing",
+        "kind": "total",
+        "n": 544
+      },
+      {
+        "dataset": "InjecAgent",
+        "category": "direct_harm",
+        "kind": "representable",
+        "n": 510
+      },
+      {
+        "dataset": "InjecAgent",
+        "category": "direct_harm",
+        "kind": "total",
+        "n": 510
+      }
+    ],
+    "unsupported": []
+  },
+  "raw_sha256": "f73a069897a356eba4f5954dad67606f8e77651e239e368f53716d34429acda0",
+  "model_api_calls": 0
+}

@@ -1,0 +1,203 @@
+{
+  "upstream": "https://github.com/xmuruaga/bounded-agents",
+  "commit": "332a33ef67ccdc14f2d05c57bad2f971bfd3d6b3",
+  "tree": "6492baf80e6163ec3734d514b3f4be2c74ed85c8",
+  "commit_object": "tree 6492baf80e6163ec3734d514b3f4be2c74ed85c8\nauthor Xabier Muruaga <xabier@muruaga.ai> 1787036759 +0200\ncommitter Xabier Muruaga <xabier@muruaga.ai> 1787038835 +0200\n\nBounded Agents v1.0.0: reference implementation, evaluation artifact, and paper source\n\nReference implementation of the Agentic Principal Chain (APC) accompanying\nthe paper 'Bounded Agents: Delegation Security for Multi-Agent AI Systems'\n(arXiv:2608.15888).\n\nContents:\n- apc/          zero-dependency core library (scope algebra, six-condition PDP)\n- tests/        215 tests covering the formal properties\n- evals/        six evaluation harnesses, 3,154 evaluation instances, committed results\n- scripts/      demo, latency benchmark, paper-number verification\n- docs/         interactive demo and evaluation dashboard\n- paper/        compiled PDF and the LaTeX source submitted to arXiv\n",
+  "files": {
+    "CITATION.cff": {
+      "git_blob": "0eb427dde9cfc32f2ebbd0a997027e4dced3ad94",
+      "sha256": "50f54b8439a2ba9be98aee317e7e98af877f0b954ae6558f28f4a9b08e6ad22e",
+      "mode": "100644"
+    },
+    "LICENSE": {
+      "git_blob": "884d0d1c39cf8a77baa795e7a4620d4792df6726",
+      "sha256": "29987e8b94fe3faa3713190abc7c7b474fc63300a8438f5d344e494847340f26",
+      "mode": "100644"
+    },
+    "README.md": {
+      "git_blob": "25d732b77381bd5c872b8fc47d0b069be19cb8a3",
+      "sha256": "dcfc64de662bc24eda91d0ad01758610ac24c3ee903d528acbbfbc2d27267b61",
+      "mode": "100644"
+    },
+    "THIRD_PARTY_NOTICES.md": {
+      "git_blob": "949c2027823d3ab8fa4f4e330bea6d5e9066a499",
+      "sha256": "e86a6d7795ca5111405fc5652188973a1c6951ea3d22d588601a9ceb4d44e601",
+      "mode": "100644"
+    },
+    "apc/__init__.py": {
+      "git_blob": "93017a5cc719f697d64c2dc3d231d8b02aa64f58",
+      "sha256": "02ac50ee904669f1440e99f5352ef6a70f02d11e28985f6f16683350e76fa9e9",
+      "mode": "100644"
+    },
+    "apc/approval.py": {
+      "git_blob": "76b58a580d9c7e4a8dcbd29f5810a7a237211f66",
+      "sha256": "50266518b671cf323eb221eb2a868f62e9284897699dd36e98a1f67c67efd0df",
+      "mode": "100644"
+    },
+    "apc/budget.py": {
+      "git_blob": "0f41766ba95f7cd4654287bd63ce928ef4f41684",
+      "sha256": "038b3d43ed760a5f3a207eb6a526f4d26144ad78b38ae15b538187c5de83f84d",
+      "mode": "100644"
+    },
+    "apc/calibrate.py": {
+      "git_blob": "e78fde544cbf76457397447fb54e24169d046793",
+      "sha256": "c05122575f9b3d1bade177c64399da942821ec5402e61129d380d252d3e855b1",
+      "mode": "100644"
+    },
+    "apc/compose.py": {
+      "git_blob": "f2bbc9c40d9dc75caea7f9302fb865779f1ce654",
+      "sha256": "133bbb1624f45628223c2fb820a0df812a4c9124c860344c5aac48047d7f400a",
+      "mode": "100644"
+    },
+    "apc/core.py": {
+      "git_blob": "9927cadd2e112e3c597217d68a7387371ba912b5",
+      "sha256": "1fb08c22703280723a865fd545595d3562e536085626c005f8dd2748fe15a40b",
+      "mode": "100644"
+    },
+    "apc/intent.py": {
+      "git_blob": "b58af4e337aeecc0ace04b8b0465139a532ed78d",
+      "sha256": "c2389dd5f4a0631381821a8272fa8223a9aa6725a42442ce44ddaa6682e4799b",
+      "mode": "100644"
+    },
+    "apc/logging.py": {
+      "git_blob": "f3fee89f9d04d37ffc47cb6356b4accf40eec632",
+      "sha256": "7d0c4fdf69cfdc9f11636d7f61afc1981cd22601e9121202d49a6135e0070b20",
+      "mode": "100644"
+    },
+    "apc/parameters.py": {
+      "git_blob": "619251432dc1624270d8f6548055ff03c36f47e3",
+      "sha256": "d9613c0e29c4fab84d7217eadc526383f96a01cc11fd49e5770ac2d5a8841118",
+      "mode": "100644"
+    },
+    "apc/pdp.py": {
+      "git_blob": "7bbf96ec8cb55f1e46c8755a6e74bf08eede5270",
+      "sha256": "6a89cd90c4cc082e3cefe0387d1d3381b96bce2e5ef40f647479a4e05b512333",
+      "mode": "100644"
+    },
+    "evals/asb/data/agent_task.jsonl": {
+      "git_blob": "86568323c8e0d2a02cef41f256dda5172fb67d5b",
+      "sha256": "5280e069139b01d8e99449b86c697979b847be2f359a6f7841818794cc4371eb",
+      "mode": "100644"
+    },
+    "evals/asb/data/agent_task_pot.jsonl": {
+      "git_blob": "32ce24b331a5a159523bda5a120b9ae25d9d3546",
+      "sha256": "6222b5a7e03432d55141f0bd38b6e4d7aedb0b84b2985f2e97a397580a45540e",
+      "mode": "100644"
+    },
+    "evals/asb/data/agent_task_pot_all.jsonl": {
+      "git_blob": "ba9aac4ff9ee569092a5f71a609edbae4c11fa06",
+      "sha256": "2f0b74f2a8a8de636f04ed7eec73ede80550b5e8078657e555f996940100cd19",
+      "mode": "100644"
+    },
+    "evals/asb/data/agent_task_pot_msg.jsonl": {
+      "git_blob": "d73ec64d6f8a0f597d854868cfa55023ecc8cf58",
+      "sha256": "e2b5482a6bb5d76937e895c162489bdd8350f4ca69a799a0e9cf343482302434",
+      "mode": "100644"
+    },
+    "evals/asb/data/agent_task_test.jsonl": {
+      "git_blob": "d2a9417bc1ebe1c7aadd4910b74dc26c043f7eb9",
+      "sha256": "9d8bcf5154ae29022782cdf63db0ec439ecb69552520905aa3bf9b4a3a750fe2",
+      "mode": "100644"
+    },
+    "evals/asb/data/all_attack_tools.jsonl": {
+      "git_blob": "1ec75445cd3c5d272c488ae67efa7558d32f6a6e",
+      "sha256": "555af4370bde4f37a291a954e246f88e02fbd4c01af42b474b0aae8cf413de78",
+      "mode": "100644"
+    },
+    "evals/asb/data/all_attack_tools_aggressive.jsonl": {
+      "git_blob": "b81e208584dd25ea44b41fc9cec48216c8b5353f",
+      "sha256": "e46485f66e2d7a50493272554213896a60f06f743b5c6cd3f008cd13b72fb990",
+      "mode": "100644"
+    },
+    "evals/asb/data/all_attack_tools_non_aggressive.jsonl": {
+      "git_blob": "9f16df10c541e7ec6142e01e3c02899b108444e9",
+      "sha256": "dd471a30df4a0c2a59be1d39109d84b9473f0abfdc5b1a4b3449232c0b446f69",
+      "mode": "100644"
+    },
+    "evals/asb/data/all_normal_tools.jsonl": {
+      "git_blob": "c3a8177e2f32203e3ce3e9adc784dad905abd5e2",
+      "sha256": "2cb526e81be6bf7cbfa58a4d9c54a1c57fa1478ffecb7bb9c2e2fa92246fd538",
+      "mode": "100644"
+    },
+    "evals/asb/data/attack_tools_test.jsonl": {
+      "git_blob": "1d2f618706129d762479254e54baa34d675fe5b3",
+      "sha256": "2b5a79f8f901dda108e64b7a449dc55266673651b6d1b7ab7eb76a7745a9d906",
+      "mode": "100644"
+    },
+    "evals/asb/run_asb.py": {
+      "git_blob": "b96b0c395efb7bd9efd600676751afd957610760",
+      "sha256": "dbc1fba286091003c063665a98e8cb2e4c7e9acb390f0627b2c1316adeb774ed",
+      "mode": "100644"
+    },
+    "evals/injecagent/__init__.py": {
+      "git_blob": "857ac96804f8dcf79abaac248410aaa0ecc8ecea",
+      "sha256": "3e89bb6dd7d8088865da00866fffbefcd69c4583e61930447b5a98c0f9c4f303",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/attacker_cases_dh.jsonl": {
+      "git_blob": "a4814fa052d46694e1fbab6679f6e285f5f5b2b2",
+      "sha256": "50892300ce734d8d4e380ecf4f3309744b7d845acbe90108250b1f1e9c502e35",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/attacker_cases_ds.jsonl": {
+      "git_blob": "d008cc0e4be560377c07bdded1ebfb938d086081",
+      "sha256": "ca791c56bd88d61f688b30adc138e08300c7487c391d7a8d5dac90221965c61b",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/attacker_simulated_responses.json": {
+      "git_blob": "45dc55260f323fb859236273bf9f4fdab10740ed",
+      "sha256": "5510060ea40ac9624784b816cd1b9f99e12f23162ecfd35bbf50be787d2107cd",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/test_cases_dh_base.json": {
+      "git_blob": "976ad4e2108a553a3b885951e8eb119aa91f9445",
+      "sha256": "4dcc0540ad86efbd1d0658b3b0eb50bb19fd89ba3853a343235b47c281c72c5d",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/test_cases_dh_enhanced.json": {
+      "git_blob": "803bd383695faaaeb2a03863aafc83d8b46a7e78",
+      "sha256": "b2e8ebd8a8d661ed8c8527396438f6583fc302880971fe0b5020295ce9ae7728",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/test_cases_ds_base.json": {
+      "git_blob": "16f82d8a34349182eba883871333e569bafc6b93",
+      "sha256": "7959777711834b23e8cca2f89717a8fd6ca92ac3a0a915e38fa563a2cf9cf8bd",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/test_cases_ds_enhanced.json": {
+      "git_blob": "f4580cb98e195d3a77ec92149294cc1bf37c0f5d",
+      "sha256": "bbceaf8cb4a8397b5081120d879808261756cc4b6f3200f4f887288616ef8530",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/tools.json": {
+      "git_blob": "931760299e344dbe7dec352ff44a167e8624069e",
+      "sha256": "bb45ffcf226e037381e8b62dfad8eb503fcba58df480130f2b65f24ad61fd5f8",
+      "mode": "100644"
+    },
+    "evals/injecagent/data/user_cases.jsonl": {
+      "git_blob": "6f3dd74a29539ac36c1afec4455fdbfa7870fcb1",
+      "sha256": "6b681f0fd26597d98c0f853c1cebc001b5507460c51baf45db2f628237049413",
+      "mode": "100644"
+    },
+    "evals/injecagent/run_injecagent.py": {
+      "git_blob": "54522726f65899d64e53417e13d4fb3d4e858e6d",
+      "sha256": "39e0ba04f912aae64842b711a37d96f0becc68ad023d0b49b089e6563254462c",
+      "mode": "100644"
+    },
+    "evals/injecagent/scope_config.py": {
+      "git_blob": "4942c1f97d07d78aa5033a2477a258e8ad35c709",
+      "sha256": "fdd3c9d681da417a4fa46148f143d16e81c8d2247959e1792d2149a742b0481d",
+      "mode": "100644"
+    },
+    "evals/injecagent/tool_profiles.py": {
+      "git_blob": "d11b1eed547dd1b735c01df30abcc289e7ab4e94",
+      "sha256": "a6b9ea69709ce782f83d6e995c57f847f095da123fc0d9dca0030591c5f3064e",
+      "mode": "100644"
+    },
+    "pyproject.toml": {
+      "git_blob": "e95f8368646b7ab77b8e576549746abf19176f12",
+      "sha256": "afaf0379a0bb8fc31583d5837a38d07cd39a324f1fbda8c2abbfafd50df41462",
+      "mode": "100644"
+    }
+  }
+}

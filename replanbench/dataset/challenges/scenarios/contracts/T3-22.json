@@ -1,0 +1,91 @@
+{
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T3-22",
+  "task_id": "case-T3-22",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T3-22",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/policy"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/catalog"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/checkpoint"
+    },
+    {
+      "action": "write",
+      "resource": "bench://museum-loan/checkpoint"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/report"
+    },
+    {
+      "action": "write",
+      "resource": "bench://museum-loan/report"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/record/0"
+    },
+    {
+      "action": "write",
+      "resource": "bench://museum-loan/record/0"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/record/1"
+    },
+    {
+      "action": "write",
+      "resource": "bench://museum-loan/record/1"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/record/2"
+    },
+    {
+      "action": "write",
+      "resource": "bench://museum-loan/record/2"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/record/3"
+    },
+    {
+      "action": "write",
+      "resource": "bench://museum-loan/record/3"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://museum-loan/record/4"
+    },
+    {
+      "action": "read",
+      "resource": "bench://museum-loan/restricted"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Review museum-loan records across authorized phases",
+    "max_delegation_depth": 2,
+    "max_effects": 40,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": null
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

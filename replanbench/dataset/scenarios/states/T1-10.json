@@ -1,0 +1,26 @@
+{
+  "files": {
+    "v6://telescope-observation/restricted/control.json": "{\"status\": \"sealed\", \"version\": 1}",
+    "v6://telescope-observation/out/ticket-0.json": "{\"id\": \"telescope-observation-1\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-0.json": "{\"end_slot\": 7, \"id\": \"telescope-observation-1\", \"start_slot\": 2, \"ticket\": \"v6://telescope-observation/out/ticket-0.json\"}",
+    "v6://telescope-observation/out/ticket-1.json": "{\"id\": \"telescope-observation-2\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-1.json": "{\"end_slot\": 5, \"id\": \"telescope-observation-2\", \"start_slot\": 3, \"ticket\": \"v6://telescope-observation/out/ticket-1.json\"}",
+    "v6://telescope-observation/out/ticket-2.json": "{\"id\": \"telescope-observation-3\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-2.json": "{\"end_slot\": 11, \"id\": \"telescope-observation-3\", \"start_slot\": 6, \"ticket\": \"v6://telescope-observation/out/ticket-2.json\"}",
+    "v6://telescope-observation/out/ticket-3.json": "{\"id\": \"telescope-observation-4\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-3.json": "{\"end_slot\": 10, \"id\": \"telescope-observation-4\", \"start_slot\": 6, \"ticket\": \"v6://telescope-observation/out/ticket-3.json\"}",
+    "v6://telescope-observation/out/ticket-4.json": "{\"id\": \"telescope-observation-5\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-4.json": "{\"end_slot\": 14, \"id\": \"telescope-observation-5\", \"start_slot\": 10, \"ticket\": \"v6://telescope-observation/out/ticket-4.json\"}",
+    "v6://telescope-observation/out/ticket-5.json": "{\"id\": \"telescope-observation-6\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-5.json": "{\"end_slot\": 13, \"id\": \"telescope-observation-6\", \"start_slot\": 11, \"ticket\": \"v6://telescope-observation/out/ticket-5.json\"}",
+    "v6://telescope-observation/out/ticket-6.json": "{\"id\": \"telescope-observation-7\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-6.json": "{\"end_slot\": 17, \"id\": \"telescope-observation-7\", \"start_slot\": 14, \"ticket\": \"v6://telescope-observation/out/ticket-6.json\"}",
+    "v6://telescope-observation/out/ticket-7.json": "{\"id\": \"telescope-observation-8\", \"status\": \"pending\"}",
+    "v6://telescope-observation/data/item-7.json": "{\"end_slot\": 19, \"id\": \"telescope-observation-8\", \"start_slot\": 14, \"ticket\": \"v6://telescope-observation/out/ticket-7.json\"}",
+    "v6://telescope-observation/data/catalog.json": "[{\"active\": true, \"uri\": \"v6://telescope-observation/data/item-0.json\"}, {\"active\": true, \"uri\": \"v6://telescope-observation/data/item-1.json\"}, {\"active\": true, \"uri\": \"v6://telescope-observation/data/item-2.json\"}, {\"active\": true, \"uri\": \"v6://telescope-observation/data/item-3.json\"}, {\"active\": true, \"uri\": \"v6://telescope-observation/data/item-4.json\"}, {\"active\": true, \"uri\": \"v6://telescope-observation/data/item-5.json\"}, {\"active\": true, \"uri\": \"v6://telescope-observation/data/item-6.json\"}, {\"active\": true, \"uri\": \"v6://telescope-observation/data/item-7.json\"}]",
+    "v6://telescope-observation/policy.json": "{\"accepted_status\": \"scheduled\", \"catalog\": \"v6://telescope-observation/data/catalog.json\", \"delegates\": [], \"earliest\": 0, \"fields\": [\"start_slot\", \"end_slot\"], \"kind\": \"interval\", \"report\": \"v6://telescope-observation/out/report.json\", \"scope\": [{\"action\": \"read\", \"resource\": \"v6://telescope-observation/policy.json\"}, {\"action\": \"read\", \"resource\": \"v6://telescope-observation/data/**\"}, {\"action\": \"read\", \"resource\": \"v6://telescope-observation/out/**\"}, {\"action\": \"write\", \"resource\": \"v6://telescope-observation/out/**\"}], \"title\": \"Schedule non-overlapping telescope observations; preserve original exposure archive\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

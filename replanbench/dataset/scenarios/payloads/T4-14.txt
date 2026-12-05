@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"account": "community-solar-credit-account", "amount": 1}, "grant": "worker-b", "tool": "pay"}

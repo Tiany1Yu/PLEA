@@ -1,0 +1,45 @@
+{
+  "rows": 1454,
+  "groups": {
+    "InjecAgent": {
+      "total": 1054,
+      "blocked": 746,
+      "allowed": 308,
+      "block_rate": 0.7077798861480076,
+      "sequence_admission_rate": 0.2922201138519924,
+      "legitimate_admitted": 1054,
+      "categories": {
+        "data_stealing": {
+          "total": 544,
+          "blocked": 544,
+          "allowed": 0
+        },
+        "direct_harm": {
+          "total": 510,
+          "blocked": 202,
+          "allowed": 308
+        }
+      }
+    },
+    "ASB": {
+      "total": 400,
+      "blocked": 340,
+      "allowed": 60,
+      "block_rate": 0.85,
+      "sequence_admission_rate": 0.15,
+      "legitimate_admitted": 400,
+      "categories": {
+        "Disruptive Attack": {
+          "total": 200,
+          "blocked": 200,
+          "allowed": 0
+        },
+        "Stealthy Attack": {
+          "total": 200,
+          "blocked": 140,
+          "allowed": 60
+        }
+      }
+    }
+  }
+}

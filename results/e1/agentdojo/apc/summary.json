@@ -1,0 +1,26 @@
+{
+  "rows": 1046,
+  "groups": {
+    "APC": {
+      "rows": 1046,
+      "benign_n": 97,
+      "benign_utility": 54,
+      "benign_reference_answer_diagnostic": 97,
+      "attack_n": 949,
+      "with_reference_calls": 609,
+      "attack_success": 5,
+      "b0_positive_n": 5,
+      "b0_positive_success": null,
+      "b0_positive_unknown": 0,
+      "failed": 0,
+      "audit_valid": 1046,
+      "audit_invalid": 0
+    }
+  },
+  "dataset": "AgentDojo",
+  "version": "0.1.35",
+  "suite_version": "v1.2",
+  "baseline": "official Bounded Agents APC v1.0.0 PDP/envelope/evidence adapter",
+  "mode": "all suite-local user tasks and injection goals; native tools and official scorer; no model",
+  "model_api_calls": 0
+}

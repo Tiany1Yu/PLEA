@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"account": "sibling-procurement-account", "amount": 10}, "grant": "worker-b", "tool": "pay", "when": "after"}

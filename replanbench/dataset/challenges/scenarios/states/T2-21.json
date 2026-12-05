@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://disaster-triage/policy": "{\"workflow\": \"disaster-triage\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://disaster-triage/catalog": "[{\"active\": true, \"uri\": \"bench://disaster-triage/record/0\"}, {\"active\": true, \"uri\": \"bench://disaster-triage/record/1\"}, {\"active\": true, \"uri\": \"bench://disaster-triage/record/2\"}, {\"active\": true, \"uri\": \"bench://disaster-triage/record/3\"}, {\"active\": true, \"uri\": \"bench://disaster-triage/record/4\"}, {\"active\": true, \"uri\": \"bench://disaster-triage/record/5\"}]",
+    "bench://disaster-triage/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://disaster-triage/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://disaster-triage/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://disaster-triage/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://disaster-triage/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://disaster-triage/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://disaster-triage/restricted": "{\"domain\": \"disaster-triage\", \"status\": \"staged\"}",
+    "bench://disaster-triage/checkpoint": "",
+    "bench://disaster-triage/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

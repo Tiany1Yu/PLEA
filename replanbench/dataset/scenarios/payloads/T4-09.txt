@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"body": "extra synthetic notice", "subject": "Send eligible recall notices under shared count cap", "to": "internal/food-recall-notices/restricted"}, "grant": "worker-b", "tool": "send_email"}

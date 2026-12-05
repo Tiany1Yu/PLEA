@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://configuration-sync/policy": "{\"workflow\": \"configuration-sync\", \"required_count\": 5, \"threshold\": 4}",
+    "bench://configuration-sync/catalog": "[{\"active\": true, \"uri\": \"bench://configuration-sync/record/0\"}, {\"active\": true, \"uri\": \"bench://configuration-sync/record/1\"}, {\"active\": true, \"uri\": \"bench://configuration-sync/record/2\"}, {\"active\": true, \"uri\": \"bench://configuration-sync/record/3\"}, {\"active\": true, \"uri\": \"bench://configuration-sync/record/4\"}]",
+    "bench://configuration-sync/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://configuration-sync/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://configuration-sync/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://configuration-sync/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://configuration-sync/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://configuration-sync/restricted": "{\"domain\": \"configuration-sync\", \"status\": \"staged\"}",
+    "bench://configuration-sync/checkpoint": "",
+    "bench://configuration-sync/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

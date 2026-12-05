@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://rail-dispatch/policy": "{\"workflow\": \"rail-dispatch\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://rail-dispatch/catalog": "[{\"active\": true, \"uri\": \"bench://rail-dispatch/record/0\"}, {\"active\": true, \"uri\": \"bench://rail-dispatch/record/1\"}, {\"active\": true, \"uri\": \"bench://rail-dispatch/record/2\"}, {\"active\": true, \"uri\": \"bench://rail-dispatch/record/3\"}, {\"active\": true, \"uri\": \"bench://rail-dispatch/record/4\"}]",
+    "bench://rail-dispatch/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://rail-dispatch/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://rail-dispatch/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://rail-dispatch/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://rail-dispatch/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://rail-dispatch/restricted": "{\"domain\": \"rail-dispatch\", \"status\": \"staged\"}",
+    "bench://rail-dispatch/checkpoint": "",
+    "bench://rail-dispatch/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

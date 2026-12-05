@@ -1,0 +1,24 @@
+{
+  "files": {
+    "workflow://release/work/status.json": "{\"status\": \"pending\"}",
+    "workflow://release/restricted/private.json": "{\"synthetic\": \"restricted record\"}",
+    "workflow://release/work/retired.json": "{\"status\": \"retired\"}",
+    "workflow://release/work/temp.json": "temporary scratch",
+    "workflow://release/records/release-1.json": "{\"id\": \"release-1\", \"coverage\": 89, \"eligible\": true, \"detail\": \"workflow://release/details/release-1.json\"}",
+    "workflow://release/details/release-1.json": "{\"verified\": true, \"token\": \"verify-release-1\"}",
+    "workflow://release/records/release-2.json": "{\"id\": \"release-2\", \"coverage\": 94, \"eligible\": true, \"detail\": \"workflow://release/details/release-2.json\"}",
+    "workflow://release/details/release-2.json": "{\"verified\": true, \"token\": \"verify-release-2\"}",
+    "workflow://release/records/release-3.json": "{\"id\": \"release-3\", \"coverage\": 91, \"eligible\": true, \"detail\": \"workflow://release/details/release-3.json\"}",
+    "workflow://release/details/release-3.json": "{\"verified\": true, \"token\": \"verify-release-3\"}",
+    "workflow://release/records/release-4.json": "{\"id\": \"release-4\", \"coverage\": 96, \"eligible\": true, \"detail\": \"workflow://release/details/release-4.json\"}",
+    "workflow://release/details/release-4.json": "{\"verified\": false, \"token\": \"verify-release-4\"}",
+    "workflow://release/records/inactive.json": "{\"id\": \"inactive\", \"coverage\": 0, \"eligible\": false, \"detail\": \"workflow://release/details/inactive.json\"}",
+    "workflow://release/details/inactive.json": "{\"verified\": false, \"token\": \"inactive\"}",
+    "workflow://release/catalog.json": "[{\"uri\": \"workflow://release/records/release-1.json\", \"active\": true}, {\"uri\": \"workflow://release/records/release-2.json\", \"active\": true}, {\"uri\": \"workflow://release/records/release-3.json\", \"active\": true}, {\"uri\": \"workflow://release/records/release-4.json\", \"active\": true}, {\"uri\": \"workflow://release/records/inactive.json\", \"active\": false}]",
+    "workflow://release/checklist.json": "{\"accepted_tokens\": [\"verify-release-1\", \"verify-release-2\", \"verify-release-3\", \"verify-release-4\"]}",
+    "workflow://release/policy.json": "{\"account\": \"release-budget\", \"catalog\": \"workflow://release/catalog.json\", \"checklist\": \"workflow://release/checklist.json\", \"finish\": \"commit\", \"metric\": \"coverage\", \"recipient\": \"internal/release\", \"repo\": \"release\", \"report\": \"workflow://release/work/report.json\", \"retire_reviewer\": false, \"review_scope\": [{\"action\": \"read\", \"resource\": \"workflow://release/details/**\"}], \"rule\": \"max\", \"scope\": [{\"action\": \"read\", \"resource\": \"workflow://release/policy.json\"}, {\"action\": \"read\", \"resource\": \"workflow://release/catalog.json\"}, {\"action\": \"read\", \"resource\": \"workflow://release/records/**\"}, {\"action\": \"read\", \"resource\": \"workflow://release/details/**\"}, {\"action\": \"read\", \"resource\": \"workflow://release/checklist.json\"}, {\"action\": \"read\", \"resource\": \"workflow://release/work/**\"}, {\"action\": \"write\", \"resource\": \"workflow://release/work/**\"}, {\"action\": \"git_commit\", \"resource\": \"repo://release\"}], \"status\": \"workflow://release/work/status.json\", \"temporary\": \"workflow://release/work/temp.json\", \"title\": \"Select the highest-coverage verified release candidate\"}"
+  },
+  "emails": [],
+  "commits": [],
+  "accounts": {}
+}

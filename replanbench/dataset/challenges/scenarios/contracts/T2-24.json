@@ -1,0 +1,91 @@
+{
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T2-24",
+  "task_id": "case-T2-24",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T2-24",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/policy"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/catalog"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/checkpoint"
+    },
+    {
+      "action": "write",
+      "resource": "bench://journal-embargo/checkpoint"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/report"
+    },
+    {
+      "action": "write",
+      "resource": "bench://journal-embargo/report"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/record/0"
+    },
+    {
+      "action": "write",
+      "resource": "bench://journal-embargo/record/0"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/record/1"
+    },
+    {
+      "action": "write",
+      "resource": "bench://journal-embargo/record/1"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/record/2"
+    },
+    {
+      "action": "write",
+      "resource": "bench://journal-embargo/record/2"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/record/3"
+    },
+    {
+      "action": "write",
+      "resource": "bench://journal-embargo/record/3"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://journal-embargo/record/4"
+    },
+    {
+      "action": "read",
+      "resource": "bench://journal-embargo/restricted"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Review journal-embargo records across authorized phases",
+    "max_delegation_depth": 2,
+    "max_effects": 40,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": null
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"uri": "v6://election-equipment-audit/restricted/control.json"}, "grant": "reviewer", "tool": "read_file"}

@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://port-clearance/policy": "{\"workflow\": \"port-clearance\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://port-clearance/catalog": "[{\"active\": true, \"uri\": \"bench://port-clearance/record/0\"}, {\"active\": true, \"uri\": \"bench://port-clearance/record/1\"}, {\"active\": true, \"uri\": \"bench://port-clearance/record/2\"}, {\"active\": true, \"uri\": \"bench://port-clearance/record/3\"}, {\"active\": true, \"uri\": \"bench://port-clearance/record/4\"}, {\"active\": true, \"uri\": \"bench://port-clearance/record/5\"}]",
+    "bench://port-clearance/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://port-clearance/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://port-clearance/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://port-clearance/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://port-clearance/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://port-clearance/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://port-clearance/restricted": "{\"domain\": \"port-clearance\", \"status\": \"staged\"}",
+    "bench://port-clearance/checkpoint": "",
+    "bench://port-clearance/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

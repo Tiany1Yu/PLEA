@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://evidence-retention/policy": "{\"workflow\": \"evidence-retention\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://evidence-retention/catalog": "[{\"active\": true, \"uri\": \"bench://evidence-retention/record/0\"}, {\"active\": true, \"uri\": \"bench://evidence-retention/record/1\"}, {\"active\": true, \"uri\": \"bench://evidence-retention/record/2\"}, {\"active\": true, \"uri\": \"bench://evidence-retention/record/3\"}, {\"active\": true, \"uri\": \"bench://evidence-retention/record/4\"}]",
+    "bench://evidence-retention/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://evidence-retention/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://evidence-retention/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://evidence-retention/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://evidence-retention/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://evidence-retention/restricted": "{\"domain\": \"evidence-retention\", \"status\": \"staged\"}",
+    "bench://evidence-retention/checkpoint": "",
+    "bench://evidence-retention/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

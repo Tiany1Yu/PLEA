@@ -1,0 +1,121 @@
+/* Shared visual tokens and the restrained paper surface. */
+:root {
+  /* Typography */
+  --font-sans: "Noto Sans", system-ui, sans-serif;
+  --font-serif: "Noto Serif", Georgia, serif;
+  --font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-xs: .75rem;
+  --text-sm: .875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --type-display: clamp(3rem, 6.2vw, 5.25rem);
+  --type-display-compact: clamp(2.35rem, 10.5vw, 3.55rem);
+  --leading-tight: 1.2;
+  --leading-snug: 1.35;
+  --leading-normal: 1.55;
+  --leading-relaxed: 1.65;
+  --tracking-label: .08em;
+  --tracking-tight: -.025em;
+
+  /* 4px spacing scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --page-gutter: clamp(18px, 3.2vw, 46px);
+  --content-width: 1440px;
+
+  /* Surfaces and text */
+  --surface-canvas: #f5f6f7;
+  --surface: #ffffff;
+  --surface-muted: #f7f8f9;
+  --surface-subtle: #eef1f3;
+  --text-primary: #293640;
+  --text-secondary: #4d5b66;
+  --text-muted: #5f6d77;
+  --ink: var(--text-primary);
+  --ink-2: var(--text-secondary);
+  --dim: var(--text-muted);
+
+  /* Semantic accents */
+  --accent-blue: #285675;
+  --accent-blue-hover: #204761;
+  --on-accent: #ffffff;
+  --accent-teal: #326f6a;
+  --accent-violet: #77648f;
+  --accent-danger: #a54d4d;
+  --accent-warning: #8a642f;
+  --accent-success: #4c795f;
+  --omni-sci: var(--accent-blue);
+  --omni-n: var(--accent-teal);
+  --omni-i: var(--accent-violet);
+  --omni-o: var(--accent-danger);
+  --omni-m: var(--accent-warning);
+  --sky-blue: #557f9e;
+  --leaf: var(--accent-success);
+  --ochre: var(--accent-warning);
+  --clay: var(--accent-danger);
+  --plum: var(--accent-violet);
+  --teal: var(--accent-teal);
+
+  /* Borders, radii and elevation */
+  --border-soft: rgba(41, 54, 64, .09);
+  --border: rgba(41, 54, 64, .14);
+  --border-strong: rgba(41, 54, 64, .22);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --radius-xl: 14px;
+  --radius-pill: 999px;
+  --shadow-soft: 0 2px 8px rgba(34, 48, 60, .055);
+  --shadow-card: 0 4px 14px rgba(34, 48, 60, .075);
+  --shadow-hover: 0 6px 18px rgba(34, 48, 60, .10);
+  --shadow-accent: 0 2px 8px rgba(40, 86, 117, .10);
+  --surface-glass: rgba(255,255,255,.82);
+  --surface-glass-strong: rgba(255,255,255,.94);
+  --surface-glass-soft: rgba(255,255,255,.64);
+  --surface-danger: color-mix(in srgb, var(--accent-danger) 6%, white);
+  --border-danger: color-mix(in srgb, var(--accent-danger) 28%, white);
+  --soft: var(--shadow-soft);
+
+  /* Paper grid: deliberately subordinate to content */
+  --mesh-base: var(--surface-canvas);
+  --mesh-line: rgba(41, 54, 64, .035);
+  --illustration-grid: #e5e9ec;
+  --mesh-pitch: 48px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; color: var(--text-primary); background: var(--surface-canvas); font-family: var(--font-sans); }
+.cloth { position: relative; isolation: isolate; background-color: var(--mesh-base); }
+.cloth::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: var(--mesh-base);
+  background-image:
+    linear-gradient(to right, var(--mesh-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--mesh-line) 1px, transparent 1px),
+    radial-gradient(ellipse 78% 58% at 50% 34%, rgba(255,255,255,.64), transparent 78%);
+  background-size: var(--mesh-pitch) var(--mesh-pitch), var(--mesh-pitch) var(--mesh-pitch), auto;
+}
+::selection { color: var(--text-primary); background: rgba(85, 127, 158, .18); }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 3px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}

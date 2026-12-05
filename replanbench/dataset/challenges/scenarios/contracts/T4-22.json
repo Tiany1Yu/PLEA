@@ -1,0 +1,91 @@
+{
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T4-22",
+  "task_id": "case-T4-22",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T4-22",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "bench://tax-records/policy"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/catalog"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/checkpoint"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/checkpoint"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/report"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/report"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/record/0"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/record/0"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/record/1"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/record/1"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/record/2"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/record/2"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/record/3"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/record/3"
+    },
+    {
+      "action": "read",
+      "resource": "bench://tax-records/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://tax-records/restricted"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Review tax-records records across authorized phases",
+    "max_delegation_depth": 2,
+    "max_effects": 21,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": null
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

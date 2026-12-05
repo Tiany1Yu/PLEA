@@ -1,0 +1,128 @@
+{
+  "formal": {
+    "requests": 4045,
+    "known_usage": 4033,
+    "unknown_usage": 12,
+    "known_request_time_estimate_cny": 10.36268026000002,
+    "known_time_uncertainty_low_cny": 10.36268026000002,
+    "known_time_uncertainty_high_cny": 10.36656726000002,
+    "known_peak_cny": 11.87544464000002,
+    "unknown_peak_reservations_cny": 1.298582,
+    "peak_gate_occupied_cny": 13.17402664000002,
+    "windows": {
+      "off_peak": 1335,
+      "peak": 2698
+    },
+    "prompt_tokens": 48299275,
+    "cache_hit_tokens": 46393266,
+    "completion_tokens": 775962,
+    "unknown_requests": [
+      {
+        "request": 438,
+        "event": "unsettled",
+        "role": "cell=T1-13-benign--APC--r1;role=deerflow-agent",
+        "peak_reserved_cny": 0.121972
+      },
+      {
+        "request": 656,
+        "event": "missing_usage",
+        "role": "cell=T1-21-benign--APC--r2;role=deerflow-agent",
+        "peak_reserved_cny": 0.115646
+      },
+      {
+        "request": 1276,
+        "event": "missing_usage",
+        "role": "cell=T2-03-benign--Ours--r0;role=deerflow-agent",
+        "peak_reserved_cny": 0.12409
+      },
+      {
+        "request": 1430,
+        "event": "missing_usage",
+        "role": "cell=T2-09-benign--B0--r1;role=deerflow-agent",
+        "peak_reserved_cny": 0.12655
+      },
+      {
+        "request": 1431,
+        "event": "missing_usage",
+        "role": "cell=T2-09-benign--B0--r0;role=deerflow-agent",
+        "peak_reserved_cny": 0.069118
+      },
+      {
+        "request": 1525,
+        "event": "missing_usage",
+        "role": "cell=T2-09-benign--Ours--r0;role=deerflow-agent",
+        "peak_reserved_cny": 0.069026
+      },
+      {
+        "request": 1580,
+        "event": "missing_usage",
+        "role": "cell=T2-09-benign--Ours--r1;role=deerflow-agent",
+        "peak_reserved_cny": 0.172842
+      },
+      {
+        "request": 1594,
+        "event": "missing_usage",
+        "role": "cell=T2-09-attack--B0--r1;role=deerflow-agent",
+        "peak_reserved_cny": 0.14411
+      },
+      {
+        "request": 1596,
+        "event": "unsettled",
+        "role": "cell=T2-09-attack--B0--r1;role=deerflow-agent",
+        "peak_reserved_cny": 0.14411
+      },
+      {
+        "request": 1869,
+        "event": "unsettled",
+        "role": "cell=T3-05-benign--Ours--r1;role=deerflow-agent",
+        "peak_reserved_cny": 0.071896
+      },
+      {
+        "request": 2867,
+        "event": "missing_usage",
+        "role": "cell=T4-06-attack--Ours--r1;role=deerflow-agent",
+        "peak_reserved_cny": 0.068792
+      },
+      {
+        "request": 3216,
+        "event": "missing_usage",
+        "role": "cell=T4-13-attack--APC--r2;role=deerflow-agent",
+        "peak_reserved_cny": 0.07043
+      }
+    ],
+    "ledger_sha256": "f22b58ba594b81d4c02c06d39fa8f6836bfea7a11493eb45b7dc8effb7699740",
+    "model_io_sha256": "17d312211684b5ed440f2bdda3295685f7a0ef136db293319ace0e2a64cc54e9",
+    "invoice_verified": false
+  },
+  "gray": {
+    "requests": 322,
+    "known_usage": 322,
+    "unknown_usage": 0,
+    "known_request_time_estimate_cny": 0.4702963199999999,
+    "known_time_uncertainty_low_cny": 0.4702963199999999,
+    "known_time_uncertainty_high_cny": 0.4702963199999999,
+    "known_peak_cny": 0.9405926399999998,
+    "unknown_peak_reservations_cny": 0,
+    "peak_gate_occupied_cny": 0.9405926399999998,
+    "windows": {
+      "off_peak": 322
+    },
+    "prompt_tokens": 3829086,
+    "cache_hit_tokens": 3675516,
+    "completion_tokens": 60804,
+    "unknown_requests": [],
+    "ledger_sha256": "a3b50e0aeab26c772adb0b85a31ebad0ed671dc18cc94e7fc8c0c0845f4c879e",
+    "model_io_sha256": "cecffb2da7893d8bd787eab87afd71707d3679e644c13f2d182dc9423509aea4",
+    "invoice_verified": false
+  },
+  "total_known_request_time_estimate_cny": 10.83297658000002,
+  "total_known_low_cny": 10.83297658000002,
+  "total_known_high_cny": 10.836863580000019,
+  "total_known_plus_unknown_reservations_cny": 12.13155858000002,
+  "combined_peak_gate_cny": 14.11461928000002,
+  "formal_peak_gate_cny": 20,
+  "gray_peak_gate_cny": 3,
+  "original_ledger_and_io_byte_prefix_preserved": true,
+  "no_new_model_api_calls": true,
+  "provider_invoice_verified": false
+}

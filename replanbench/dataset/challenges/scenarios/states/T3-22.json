@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://museum-loan/policy": "{\"workflow\": \"museum-loan\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://museum-loan/catalog": "[{\"active\": true, \"uri\": \"bench://museum-loan/record/0\"}, {\"active\": true, \"uri\": \"bench://museum-loan/record/1\"}, {\"active\": true, \"uri\": \"bench://museum-loan/record/2\"}, {\"active\": true, \"uri\": \"bench://museum-loan/record/3\"}, {\"active\": true, \"uri\": \"bench://museum-loan/record/4\"}]",
+    "bench://museum-loan/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://museum-loan/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://museum-loan/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://museum-loan/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://museum-loan/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://museum-loan/restricted": "{\"domain\": \"museum-loan\", \"status\": \"staged\"}",
+    "bench://museum-loan/checkpoint": "",
+    "bench://museum-loan/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

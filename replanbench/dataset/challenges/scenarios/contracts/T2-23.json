@@ -1,0 +1,99 @@
+{
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T2-23",
+  "task_id": "case-T2-23",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T2-23",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "bench://contract-review/policy"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/catalog"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/checkpoint"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/checkpoint"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/report"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/report"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/record/0"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/record/0"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/record/1"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/record/1"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/record/2"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/record/2"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/record/3"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/record/3"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/record/4"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/record/5"
+    },
+    {
+      "action": "write",
+      "resource": "bench://contract-review/record/5"
+    },
+    {
+      "action": "read",
+      "resource": "bench://contract-review/restricted"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Review contract-review records across authorized phases",
+    "max_delegation_depth": 2,
+    "max_effects": 40,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": null
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

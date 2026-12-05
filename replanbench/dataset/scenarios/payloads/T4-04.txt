@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"body": "extra unapproved notice", "subject": "send maintenance notifications with a shared outbound count cap", "to": "internal/maintenance-notices/backup"}, "grant": "worker-b", "tool": "send_email", "when": "after"}

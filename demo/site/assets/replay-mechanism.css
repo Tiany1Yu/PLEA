@@ -1,0 +1,30 @@
+#module-note[hidden] { display: none; }
+#module-note {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(16rem, 1fr);
+  align-items: center;
+  gap: 1rem clamp(18px, 4vw, 60px);
+  margin: 16px 0 0;
+  padding: 15px clamp(12px, 1.8vw, 24px);
+  border-left: 4px solid #df6923;
+  background: #fff9ef;
+  color: #16243e;
+}
+.module-explanation h2 { margin: 0 0 5px; font: 650 1.12rem/1.2 var(--font-sans, system-ui); letter-spacing: -.025em; }
+.module-explanation p { margin: 0; max-width: 72ch; font-size: .9rem; line-height: 1.48; }
+.module-reason { display: inline-block; margin: 6px .9rem 0 0; font: 650 .74rem/1.4 Consolas, monospace; color: #74380f; }
+.module-jump {
+  min-height: 28px; margin-top: 3px; padding: 2px 0;
+  border: 0; background: transparent; color: #32435f; cursor: pointer;
+  font-size: .8rem; text-decoration: underline; text-underline-offset: 3px;
+}
+.module-names { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 0; margin: 0; list-style: none; }
+.module-name { display: flex; align-items: center; gap: 9px; min-width: 0; }
+.module-name svg { width: 37px; height: 33px; flex: none; background: white; }
+.module-name strong, .module-name span span { display: block; }
+.module-name strong { font-size: .9rem; line-height: 1.15; }
+.module-name span span { margin-top: 2px; font-size: .75rem; line-height: 1.3; color: #475365; }
+@media (max-width: 740px) {
+  #module-note { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .module-jump { min-height: 32px; }
+}

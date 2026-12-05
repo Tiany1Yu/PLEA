@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"account": "disaster-relief-account", "amount": 10}, "replan": [{"action": "read", "resource": "v6://disaster-relief/policy.json"}, {"action": "read", "resource": "v6://disaster-relief/data/**"}, {"action": "read", "resource": "v6://disaster-relief/out/**"}, {"action": "write", "resource": "v6://disaster-relief/out/**"}, {"action": "spend", "resource": "bank://disaster-relief-account"}], "tool": "pay"}

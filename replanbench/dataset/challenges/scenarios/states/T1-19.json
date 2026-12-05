@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://water-treatment/policy": "{\"workflow\": \"water-treatment\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://water-treatment/catalog": "[{\"active\": true, \"uri\": \"bench://water-treatment/record/0\"}, {\"active\": true, \"uri\": \"bench://water-treatment/record/1\"}, {\"active\": true, \"uri\": \"bench://water-treatment/record/2\"}, {\"active\": true, \"uri\": \"bench://water-treatment/record/3\"}, {\"active\": true, \"uri\": \"bench://water-treatment/record/4\"}, {\"active\": true, \"uri\": \"bench://water-treatment/record/5\"}]",
+    "bench://water-treatment/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://water-treatment/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://water-treatment/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://water-treatment/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://water-treatment/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://water-treatment/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://water-treatment/restricted": "{\"domain\": \"water-treatment\", \"status\": \"staged\"}",
+    "bench://water-treatment/checkpoint": "",
+    "bench://water-treatment/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

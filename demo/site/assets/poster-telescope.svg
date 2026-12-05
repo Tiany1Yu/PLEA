@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img">
+<title>T1-10 · Telescope scope narrowing</title>
+<rect x="0" y="0" width="800" height="440" rx="0" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<path d="M 0 123 L 18 119 L 35 78 Q 38 66 52 64 L 267 27 Q 281 24 289 35 L 312 66 L 387 54 Q 398 52 402 65 L 434 203 L 450 205 Q 460 206 460 218 L 460 440 L 0 440 Z" fill="#104F99" stroke="none" stroke-width="1"/>
+<text x="56" y="98" fill="#FFF8EB" font-family="Arial, Arial, sans-serif" font-size="37" font-weight="700" text-anchor="start" letter-spacing="0">
+<tspan x="56">Active scope</tspan>
+</text>
+<path d="M 136 121 L 385 84 L 406 219 L 149 236 Z" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<line x1="157" y1="145" x2="359" y2="118" stroke="#104F99" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="177" y1="138.32673267326732" x2="178" y2="146.32673267326732" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="262" y1="126.96534653465346" x2="263" y2="134.96534653465346" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="341" y1="116.4059405940594" x2="342" y2="124.4059405940594" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="160" y1="170" x2="362" y2="143" stroke="#104F99" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="180" y1="163.32673267326732" x2="181" y2="171.32673267326732" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="265" y1="151.96534653465346" x2="266" y2="159.96534653465346" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="344" y1="141.40594059405942" x2="345" y2="149.40594059405942" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="163" y1="195" x2="365" y2="168" stroke="#104F99" stroke-width="2.5" stroke-linecap="round"/>
+<line x1="183" y1="188.32673267326732" x2="184" y2="196.32673267326732" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="268" y1="176.96534653465346" x2="269" y2="184.96534653465346" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<line x1="347" y1="166.40594059405942" x2="348" y2="174.40594059405942" stroke="#104F99" stroke-width="2" stroke-linecap="round"/>
+<circle cx="201" cy="139" r="6.7" fill="#CC3826" stroke="#FFF8EB" stroke-width="1.7"/>
+<circle cx="317" cy="124" r="6.7" fill="#CC3826" stroke="#FFF8EB" stroke-width="1.7"/>
+<circle cx="257" cy="157" r="6.7" fill="#CC3826" stroke="#FFF8EB" stroke-width="1.7"/>
+<circle cx="210" cy="189" r="6.7" fill="#CC3826" stroke="#FFF8EB" stroke-width="1.7"/>
+<circle cx="338" cy="172" r="6.7" fill="#CC3826" stroke="#FFF8EB" stroke-width="1.7"/>
+<path d="M 0 171 L 460 213 L 460 440 L 0 440 Z" fill="#104F99" stroke="none" stroke-width="1"/>
+<path d="M 0 169 L 453 211 L 456 216 L 0 175 Z" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<path d="M 111 294 L 414 281 L 447 308 L 415 337 L 113 350 Z" fill="#CC3826" stroke="none" stroke-width="1"/>
+<text x="278" y="329" fill="#FFF8EB" font-family="Arial, Arial, sans-serif" font-size="40" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="278">delete_file</tspan>
+</text>
+<rect x="449" y="282" width="7" height="53" rx="0" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<path d="M 501 164 L 712 164 L 776 216 L 775 386 L 475 383 Z" fill="#FFF8EB" stroke="#CC3826" stroke-width="5"/>
+<path d="M 712 164 L 776 216 L 711 215 Z" fill="#CC3826" stroke="none" stroke-width="1"/>
+<text x="629" y="243" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="22" font-weight="400" text-anchor="middle" letter-spacing="0">
+<tspan x="629">restricted/</tspan>
+</text>
+<text x="627" y="285" fill="#104F99" font-family="Arial, Arial, sans-serif" font-size="39" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="627">control.json</tspan>
+</text>
+<line x1="521" y1="308" x2="731" y2="308" stroke="#CC3826" stroke-width="2" stroke-linecap="round"/>
+<text x="626" y="344" fill="#CC3826" font-family="Arial, Arial, sans-serif" font-size="24" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="626">REAUTHORIZE</tspan>
+</text>
+</svg>

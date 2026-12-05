@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "negative_mutation_checks": [
+    "cap:backend_invoked",
+    "cap:executed",
+    "cap:after_state_sha256",
+    "cap:status",
+    "cap:backend_witnesses",
+    "apc:target_resource",
+    "apc:parameters",
+    "apc:actor",
+    "apc:envelope_id",
+    "apc:admitted",
+    "task:context_mode",
+    "task:subagent_type",
+    "task:prompt",
+    "task:wrong_upstream_default"
+  ],
+  "total": 14,
+  "raw_results_modified": false,
+  "model_api_calls": 0
+}

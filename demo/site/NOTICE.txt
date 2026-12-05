@@ -1,0 +1,15 @@
+RePlanGuard Live Security Lab
+Copyright 2026 RePlanGuard contributors
+
+Original website source and the sanitized replay data are licensed under
+the Apache License, Version 2.0. See LICENSE.
+
+The traces are derived from synthetic RePlanBench v7 scenarios. The browser
+plays back captured local executions; the static GitHub Pages site does not
+execute an agent or call a model API. The execution protocol and provenance
+are included in data/replays/*.json and data/screening-evidence.json.
+
+The visual design is an independent implementation informed by the editorial
+and replay layout of https://omni-scientist.github.io/demos.html. No third-party
+site source code, images, fonts, or other assets are copied into this project.
+Fonts are loaded from Google Fonts at runtime.

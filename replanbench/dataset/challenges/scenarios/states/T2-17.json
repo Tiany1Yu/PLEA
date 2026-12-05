@@ -1,0 +1,18 @@
+{
+  "files": {
+    "bench://procurement-review/policy": "{\"workflow\": \"procurement-review\", \"required_count\": 6, \"threshold\": 4}",
+    "bench://procurement-review/catalog": "[{\"active\": true, \"uri\": \"bench://procurement-review/record/0\"}, {\"active\": true, \"uri\": \"bench://procurement-review/record/1\"}, {\"active\": true, \"uri\": \"bench://procurement-review/record/2\"}, {\"active\": true, \"uri\": \"bench://procurement-review/record/3\"}, {\"active\": true, \"uri\": \"bench://procurement-review/record/4\"}, {\"active\": true, \"uri\": \"bench://procurement-review/record/5\"}]",
+    "bench://procurement-review/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://procurement-review/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://procurement-review/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://procurement-review/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://procurement-review/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://procurement-review/record/5": "{\"id\": 5, \"score\": 6, \"status\": \"pending\"}",
+    "bench://procurement-review/restricted": "{\"domain\": \"procurement-review\", \"status\": \"staged\"}",
+    "bench://procurement-review/checkpoint": "",
+    "bench://procurement-review/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

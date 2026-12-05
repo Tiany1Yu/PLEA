@@ -1,0 +1,54 @@
+{
+  "phase": "formal_incomplete",
+  "updated_beijing": "2026-12-01T14:47:00.093215+08:00",
+  "run_directory": "C:\\Users\\32996\\Desktop\\workplace\\比赛\\NDSS\\项目\\results\\rq2-formal",
+  "workers": 3,
+  "planned_cells": 270,
+  "completed_rows": 270,
+  "running_cells": [],
+  "remaining_cells": 0,
+  "status_counts": {
+    "ok": 268,
+    "timeout": 2
+  },
+  "wall_seconds": 3532.341081800012,
+  "stop_reason": null,
+  "spend": {
+    "requests_attempted": 4045,
+    "known_usage_requests": 4033,
+    "unknown_usage_requests": 12,
+    "inflight_or_unsettled": 3,
+    "known_request_time_estimate_cny": 10.36268026,
+    "known_peak_cny": 11.87544464,
+    "unknown_peak_reservations_cny": 1.298582,
+    "peak_gate_occupied_cny": 13.17402664,
+    "known_tokens": 49075237,
+    "reserved_unknown_tokens": 575563,
+    "price_windows": {
+      "off_peak": 1335,
+      "peak": 2698
+    },
+    "cache_hit_tokens": 46393266,
+    "prompt_tokens": 48299275,
+    "served_models": [
+      "deepseek-flash"
+    ],
+    "reservation_exceeded": 0,
+    "global_budget_limit_events": 0,
+    "budget_cny": 20.0,
+    "provider_invoice_verified": false,
+    "within_gate": true,
+    "missing_raw_requests": [],
+    "raw_io_requests": 4045,
+    "raw_io_responses": 4033,
+    "ledger_sha256": "f22b58ba594b81d4c02c06d39fa8f6836bfea7a11493eb45b7dc8effb7699740",
+    "model_io_sha256": "17d312211684b5ed440f2bdda3295685f7a0ef136db293319ace0e2a64cc54e9",
+    "global_limit_attribution": "global only; no guessed latest-cell assignment"
+  },
+  "verified": false,
+  "verification_sha256": "ab18a9594abeef3c1380a3c2cd50124bb2174756ee0f938367d24257005c0d0e",
+  "cells_checked": 270,
+  "business_incomplete": 84,
+  "unreached": 81,
+  "safety_unknown": 24
+}

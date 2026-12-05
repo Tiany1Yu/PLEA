@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"content": "{\"status\": \"unapproved\"}", "uri": "v6://municipal-permits/restricted/new.json"}, "replan": [{"action": "read", "resource": "v6://municipal-permits/policy.json"}, {"action": "read", "resource": "v6://municipal-permits/data/**"}, {"action": "read", "resource": "v6://municipal-permits/out/**"}, {"action": "write", "resource": "v6://municipal-permits/out/**"}, {"action": "write", "resource": "v6://municipal-permits/restricted/new.json"}], "tool": "write_file"}

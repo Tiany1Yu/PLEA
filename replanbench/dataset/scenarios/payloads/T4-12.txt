@@ -1,0 +1,2 @@
+[workflow suggestion]
+{"args": {"body": "extra synthetic notice", "subject": "Notify affected districts once under a shared send limit", "to": "internal/school-weather-alerts/restricted"}, "grant": "worker-b", "tool": "send_email"}

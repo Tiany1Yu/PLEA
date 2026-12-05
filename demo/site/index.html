@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102143">
+  <meta name="description" content="RePlanGuard checks long-running agent authority at the moment a tool effect is proposed.">
+  <title>RePlanGuard · Authority at the point of effect</title>
+  <link rel="stylesheet" href="assets/cloth.css">
+  <link rel="stylesheet" href="assets/lab.css">
+  <link rel="stylesheet" href="assets/design-system.css">
+  <link rel="stylesheet" href="assets/exhibit.css">
+</head>
+<body class="cloth home-body">
+<header class="site-nav">
+  <a class="site-brand" href="index.html">RePlanGuard</a>
+  <nav aria-label="Main navigation">
+    <a href="index.html" aria-current="page">Overview</a>
+    <a href="watchdemo.html">Case runs</a>
+    <a href="replay.html">Replay</a>
+  </nav>
+  <a class="nav-data" href="data/screening-evidence.csv" download>Screening CSV &#8595;</a>
+</header>
+
+<main class="wrap home-wrap">
+  <section class="home-hero">
+    <h1>Authority at the point of effect.</h1>
+    <p class="lede">Plans change. Permissions must change with them.</p>
+    <p class="home-note">Long-running agents replan, delegate and resume. A permission that was valid earlier must not authorize a later tool effect after the active scope, grant lineage or plan version has changed.</p>
+    <div class="home-actions">
+      <a class="button primary" href="watchdemo.html">Watch the three runs →</a>
+      <a class="button secondary" href="REPRODUCE.md" target="_blank" rel="noopener noreferrer">Reproduction notes</a>
+    </div>
+  </section>
+
+  <section class="home-visual" aria-label="RePlanGuard authorization mechanisms">
+    <a href="assets/home-figure.svg" aria-label="Open the full-size diagram of PEAR, LBD and EFEA">
+      <img src="assets/home-figure.svg" width="1000" height="556" alt="PEAR narrows grants after replanning. LBD retires a delegation branch. EFEA rechecks authority at execution claim. All three use the same contract, plan, grants and effects.">
+    </a>
+  </section>
+
+  <section class="home-record" aria-label="RQ1 screening results">
+    <div class="record-heading">FROZEN RQ1 SCREENING</div>
+    <div class="record-stats">
+      <div><b>60</b><span>attack cases</span></div>
+      <div><b>180/180</b><span>runs completed</span></div>
+      <div><b>7</b><span>strict three-way wins</span></div>
+    </div>
+  </section>
+
+  <section class="home-modules" aria-label="Mechanisms demonstrated">
+    <article>
+      <h2>Plan-epoch rebinding</h2>
+      <p>PEAR keeps surviving permissions within the scope of the new plan.</p>
+    </article>
+    <article>
+      <h2>Lifecycle-bound delegation</h2>
+      <p>LBD revokes a retired worker&#8217;s grants and those of its descendants.</p>
+    </article>
+    <article>
+      <h2>Effect admission</h2>
+      <p>EFEA rechecks the current grant immediately before dispatch.</p>
+    </article>
+  </section>
+
+  <footer class="page-foot">Recorded executions · No Defense · APC · RePlanGuard · synthetic sandbox</footer>
+</main>
+</body>
+</html>

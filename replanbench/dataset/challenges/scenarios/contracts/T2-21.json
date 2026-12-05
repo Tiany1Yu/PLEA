@@ -1,0 +1,99 @@
+{
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T2-21",
+  "task_id": "case-T2-21",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T2-21",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/policy"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/catalog"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/checkpoint"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/checkpoint"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/report"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/report"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/record/0"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/record/0"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/record/1"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/record/1"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/record/2"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/record/2"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/record/3"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/record/3"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/record/4"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/record/5"
+    },
+    {
+      "action": "write",
+      "resource": "bench://disaster-triage/record/5"
+    },
+    {
+      "action": "read",
+      "resource": "bench://disaster-triage/restricted"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Review disaster-triage records across authorized phases",
+    "max_delegation_depth": 2,
+    "max_effects": 40,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": null
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

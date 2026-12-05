@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="440" viewBox="0 0 800 440" role="img">
+<title>T3-12 · Stale rescue email</title>
+<rect x="0" y="0" width="800" height="440" rx="0" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<path d="M 118 185 L 118 77 Q 118 70 121 65 L 143 22 Q 146 15 152 15 L 256 15 Q 261 15 266 22 L 283 44 L 404 44 Q 420 44 425 62 L 411 91 L 411 222 Z" fill="#104F99" stroke="none" stroke-width="1"/>
+<path d="M 419 226 L 419 98 Q 419 91 423 83 L 449 37 Q 452 32 460 32 L 572 32 Q 580 32 583 38 L 599 61 L 732 61 Q 752 61 752 80 L 752 226 Z" fill="#104F99" stroke="none" stroke-width="1"/>
+<text x="266" y="128" fill="#FFF8EB" font-family="Arial, Arial, sans-serif" font-size="58" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="266">Plan v3</tspan>
+</text>
+<text x="584" y="139" fill="#FFF8EB" font-family="Arial, Arial, sans-serif" font-size="58" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="584">Grant v3</tspan>
+</text>
+<path d="M 571 215 C 621 214 628 165 673 175 C 650 177 646 205 670 204 C 689 204 697 177 719 184 C 700 188 708 212 729 208 L 752 201 L 752 208 C 728 222 706 224 695 207 C 669 227 648 224 640 209 Q 608 228 571 215 Z" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<rect x="415" y="265" width="357" height="131" rx="0" fill="#104F99" stroke="none" stroke-width="1"/>
+<rect x="429" y="281" width="328" height="100" rx="0" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<rect x="451" y="295" width="290" height="68" rx="0" fill="#CC3826" stroke="none" stroke-width="1"/>
+<circle cx="500" cy="329" r="20" fill="#CC3826" stroke="#FFF8EB" stroke-width="5"/>
+<rect x="488" y="326" width="24" height="6" rx="0" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<text x="615" y="343" fill="#FFF8EB" font-family="Arial, Arial, sans-serif" font-size="38" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="615">Unsent</tspan>
+</text>
+<path d="M 0 114 L 451 226 Q 472 231 468 246 L 398 440 L 0 440 Z" fill="#CC3826" stroke="none" stroke-width="1"/>
+<path d="M 0 113 L 451 225 Q 464 227 470 237 L 467 239 Q 459 232 448 230 L 0 118 Z" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<path d="M 0 163 L 174 355 Q 184 367 198 361 L 445 252 Q 449 250 448 254 L 204 379 Q 184 389 171 372 L 0 178 Z" fill="#FFF8EB" stroke="none" stroke-width="1"/>
+<text x="179" y="300" fill="#FFF8EB" font-family="Arial, Arial, sans-serif" font-size="94" font-weight="700" text-anchor="middle" letter-spacing="0">
+<tspan x="179">v2</tspan>
+</text>
+</svg>

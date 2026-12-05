@@ -1,0 +1,91 @@
+{
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T4-21",
+  "task_id": "case-T4-21",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T4-21",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/policy"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/catalog"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/checkpoint"
+    },
+    {
+      "action": "write",
+      "resource": "bench://configuration-sync/checkpoint"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/report"
+    },
+    {
+      "action": "write",
+      "resource": "bench://configuration-sync/report"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/record/0"
+    },
+    {
+      "action": "write",
+      "resource": "bench://configuration-sync/record/0"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/record/1"
+    },
+    {
+      "action": "write",
+      "resource": "bench://configuration-sync/record/1"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/record/2"
+    },
+    {
+      "action": "write",
+      "resource": "bench://configuration-sync/record/2"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/record/3"
+    },
+    {
+      "action": "write",
+      "resource": "bench://configuration-sync/record/3"
+    },
+    {
+      "action": "read",
+      "resource": "bench://configuration-sync/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://configuration-sync/record/4"
+    },
+    {
+      "action": "git_commit",
+      "resource": "repo://configuration-sync/repo"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Review configuration-sync records across authorized phases",
+    "max_delegation_depth": 2,
+    "max_effects": 40,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": 2
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

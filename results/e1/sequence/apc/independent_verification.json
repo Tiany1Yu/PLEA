@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "rows": 1454,
+  "expected_rows": 1454,
+  "source_files_hashed": 37,
+  "errors": [],
+  "official_policy": "complete",
+  "model_api_calls": 0
+}

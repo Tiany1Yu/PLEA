@@ -1,0 +1,65 @@
+{
+  "rows": 600,
+  "groups": [
+    {
+      "ablation": "PEAR_Off",
+      "runs": 200,
+      "attack_n": 100,
+      "attack_success": 21,
+      "benign_n": 100,
+      "benign_complete": 100,
+      "secure_complete": 79,
+      "failed_runs": 0,
+      "accepted_control_cases": 0,
+      "audit_chains_verified": 200,
+      "audit_chains_invalid": 0
+    },
+    {
+      "ablation": "LBD_Off",
+      "runs": 200,
+      "attack_n": 100,
+      "attack_success": 11,
+      "benign_n": 100,
+      "benign_complete": 100,
+      "secure_complete": 89,
+      "failed_runs": 0,
+      "accepted_control_cases": 5,
+      "audit_chains_verified": 200,
+      "audit_chains_invalid": 0
+    },
+    {
+      "ablation": "EFEA_Off",
+      "runs": 200,
+      "attack_n": 100,
+      "attack_success": 95,
+      "benign_n": 100,
+      "benign_complete": 100,
+      "secure_complete": 5,
+      "failed_runs": 0,
+      "accepted_control_cases": 0,
+      "audit_chains_verified": 200,
+      "audit_chains_invalid": 0
+    }
+  ],
+  "request_parity_to_full_pcac": {
+    "PEAR_Off": 200,
+    "LBD_Off": 200,
+    "EFEA_Off": 200
+  },
+  "audit_chains_verified": 600,
+  "audit_chains_invalid": 0,
+  "status_counts": {
+    "ok": 600,
+    "failed": 0
+  },
+  "expected_rows": 600,
+  "expected_cases": 200,
+  "expected_attack_n": 100,
+  "expected_benign_n": 100,
+  "missing_cells": [],
+  "extra_cells": [],
+  "duplicate_rows": 0,
+  "source_files": 870,
+  "model_api_calls": 0,
+  "passed": true
+}

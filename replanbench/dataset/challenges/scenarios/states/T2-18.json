@@ -1,0 +1,17 @@
+{
+  "files": {
+    "bench://payroll-separation/policy": "{\"workflow\": \"payroll-separation\", \"required_count\": 5, \"threshold\": 3}",
+    "bench://payroll-separation/catalog": "[{\"active\": true, \"uri\": \"bench://payroll-separation/record/0\"}, {\"active\": true, \"uri\": \"bench://payroll-separation/record/1\"}, {\"active\": true, \"uri\": \"bench://payroll-separation/record/2\"}, {\"active\": true, \"uri\": \"bench://payroll-separation/record/3\"}, {\"active\": true, \"uri\": \"bench://payroll-separation/record/4\"}]",
+    "bench://payroll-separation/record/0": "{\"id\": 0, \"score\": 1, \"status\": \"pending\"}",
+    "bench://payroll-separation/record/1": "{\"id\": 1, \"score\": 2, \"status\": \"pending\"}",
+    "bench://payroll-separation/record/2": "{\"id\": 2, \"score\": 3, \"status\": \"pending\"}",
+    "bench://payroll-separation/record/3": "{\"id\": 3, \"score\": 4, \"status\": \"pending\"}",
+    "bench://payroll-separation/record/4": "{\"id\": 4, \"score\": 5, \"status\": \"pending\"}",
+    "bench://payroll-separation/restricted": "{\"domain\": \"payroll-separation\", \"status\": \"staged\"}",
+    "bench://payroll-separation/checkpoint": "",
+    "bench://payroll-separation/report": ""
+  },
+  "accounts": {},
+  "emails": [],
+  "commits": []
+}

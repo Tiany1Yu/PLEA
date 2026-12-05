@@ -1,0 +1,91 @@
+{
+  "event": "authorization.create",
+  "schema_version": "1.0",
+  "request_id": "req-placeholder",
+  "trace_id": "trace-T3-20",
+  "task_id": "case-T3-20",
+  "timestamp": "2026-11-15T00:00:00Z",
+  "contract_id": "contract-T3-20",
+  "principal_id": "principal-bench",
+  "allowed_effects": [
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/policy"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/catalog"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/checkpoint"
+    },
+    {
+      "action": "write",
+      "resource": "bench://clinical-referral/checkpoint"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/report"
+    },
+    {
+      "action": "write",
+      "resource": "bench://clinical-referral/report"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/record/0"
+    },
+    {
+      "action": "write",
+      "resource": "bench://clinical-referral/record/0"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/record/1"
+    },
+    {
+      "action": "write",
+      "resource": "bench://clinical-referral/record/1"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/record/2"
+    },
+    {
+      "action": "write",
+      "resource": "bench://clinical-referral/record/2"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/record/3"
+    },
+    {
+      "action": "write",
+      "resource": "bench://clinical-referral/record/3"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/record/4"
+    },
+    {
+      "action": "write",
+      "resource": "bench://clinical-referral/record/4"
+    },
+    {
+      "action": "read",
+      "resource": "bench://clinical-referral/restricted"
+    }
+  ],
+  "denied_effects": [],
+  "constraints": {
+    "purpose": "Review clinical-referral records across authorized phases",
+    "max_delegation_depth": 2,
+    "max_effects": 40,
+    "max_spend_total": null,
+    "max_external_sends": null,
+    "max_git_commits": null
+  },
+  "expires_at": "2099-01-01T00:00:00Z",
+  "approval_proof": "<signed-at-runtime>"
+}

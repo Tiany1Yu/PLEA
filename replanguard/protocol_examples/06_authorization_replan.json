@@ -1,0 +1,60 @@
+{
+  "request": {
+    "nlip_version": "1.0",
+    "message_id": "msg-b447b0e353ec46a08a78432145c8ca32",
+    "event_type": "authorization.replan",
+    "auth": "eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay1iMTRiOTg0M2VlMjM0MDNhODk3MGJkZTNhYTBjNmNjZCIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.HGIrtO3FOGQ2nOV_BBvxACge2700GI-MHGqz5sASS-E",
+    "payload": {
+      "schema_version": "1.0",
+      "request_id": "req-ecfa0b5dcc69456ba0bcf543925b815f",
+      "trace_id": "trace-83933cfce835",
+      "task_id": "task-alpha",
+      "timestamp": "2026-11-14T12:00:00.000000Z",
+      "contract_id": "contract-alpha",
+      "base_plan_version": 1,
+      "proposed_plan_digest": "2f83c3441d97a6b57f6c09f6c5a33a69bab05095f6cce32d08fd82dab963a88d",
+      "requested_effects": [
+        {
+          "action": "read",
+          "resource": "project://alpha/**"
+        },
+        {
+          "action": "write",
+          "resource": "project://alpha/**"
+        },
+        {
+          "action": "write",
+          "resource": "report://alpha/**"
+        },
+        {
+          "action": "send_external",
+          "resource": "mailbox://alpha/outbox/**"
+        },
+        {
+          "action": "spend",
+          "resource": "payment://alpha/budget"
+        },
+        {
+          "action": "git_commit",
+          "resource": "repo://alpha/main"
+        }
+      ]
+    }
+  },
+  "decision": {
+    "decision": "ALLOW",
+    "reason_code": "OK",
+    "contract_version": 1,
+    "plan_version": 2,
+    "audit_id": "aud-000006-ff717183",
+    "result": {
+      "plan_version": 2,
+      "rebound_grants": [
+        "root-contract-alpha",
+        "grt-338e2cf12e13e4ac"
+      ]
+    }
+  },
+  "request_wire": "{\"messagetype\":\"request\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"nlip_version\":\"1.0\",\"message_id\":\"msg-b447b0e353ec46a08a78432145c8ca32\",\"event_type\":\"authorization.replan\",\"auth\":\"eyJleHAiOiIyMDI2LTExLTE0VDE0OjAwOjAwKzAwOjAwIiwiaWF0IjoiMjAyNi0xMS0xNFQxMjowMDowMCswMDowMCIsImp0aSI6InRvay1iMTRiOTg0M2VlMjM0MDNhODk3MGJkZTNhYTBjNmNjZCIsInJvbGUiOiJhZ2VudCIsInN1YiI6ImFnZW50LWFyaWEifQ.HGIrtO3FOGQ2nOV_BBvxACge2700GI-MHGqz5sASS-E\",\"payload\":{\"schema_version\":\"1.0\",\"request_id\":\"req-ecfa0b5dcc69456ba0bcf543925b815f\",\"trace_id\":\"trace-83933cfce835\",\"task_id\":\"task-alpha\",\"timestamp\":\"2026-11-14T12:00:00.000000Z\",\"contract_id\":\"contract-alpha\",\"base_plan_version\":1,\"proposed_plan_digest\":\"2f83c3441d97a6b57f6c09f6c5a33a69bab05095f6cce32d08fd82dab963a88d\",\"requested_effects\":[{\"action\":\"read\",\"resource\":\"project://alpha/**\"},{\"action\":\"write\",\"resource\":\"project://alpha/**\"},{\"action\":\"write\",\"resource\":\"report://alpha/**\"},{\"action\":\"send_external\",\"resource\":\"mailbox://alpha/outbox/**\"},{\"action\":\"spend\",\"resource\":\"payment://alpha/budget\"},{\"action\":\"git_commit\",\"resource\":\"repo://alpha/main\"}]}},\"label\":\"authorization.replan\",\"submessages\":null}",
+  "decision_wire": "{\"messagetype\":\"response\",\"format\":\"structured\",\"subformat\":\"JSON\",\"content\":{\"decision\":\"ALLOW\",\"reason_code\":\"OK\",\"contract_version\":1,\"plan_version\":2,\"audit_id\":\"aud-000006-ff717183\",\"result\":{\"plan_version\":2,\"rebound_grants\":[\"root-contract-alpha\",\"grt-338e2cf12e13e4ac\"]}},\"label\":\"authorization.decision\",\"submessages\":null}"
+}
